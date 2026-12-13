@@ -1,30 +1,23 @@
-import { MetadataRoute } from 'next'
-import { getAllPostSlugs } from '@/lib/blog'
+import { MetadataRoute } from "next"
+import { getAllPosts } from "@/lib/blog"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bedomax.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
 
-  const routes = [
-    '',
-    '/about',
-    '/projects',
-    '/blog',
-    '/contact',
-  ]
+  const routes = ["", "/about", "/projects", "/photography", "/blog", "/contact"]
 
   const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: (route === '' ? 'weekly' : 'monthly') as 'weekly' | 'monthly',
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: (route === "" || route === "/blog" ? "weekly" : "monthly") as "weekly" | "monthly",
+    priority: route === "" ? 1 : route === "/blog" ? 0.9 : 0.8,
   }))
 
-  // Add blog post routes
-  const postSlugs = await getAllPostSlugs()
-  const blogRoutes: MetadataRoute.Sitemap = postSlugs.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
+  const posts = await getAllPosts()
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(`${post.date}T00:00:00`),
+    changeFrequency: "monthly",
     priority: 0.7,
   }))
 

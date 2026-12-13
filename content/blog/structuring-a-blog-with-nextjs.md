@@ -4,7 +4,7 @@ date: "2025-01-15"
 excerpt: "Learn how to create a scalable blog system using Markdown files and Next.js with the App Router."
 author: "Bedo"
 tags: ["Next.js", "React", "Tutorial", "Web Development"]
-published: true
+published: false
 ---
 
 # Introduction

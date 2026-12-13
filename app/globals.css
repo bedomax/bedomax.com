@@ -89,9 +89,12 @@
 }
 
 @theme inline {
-  /* Lato for body/UI, Montserrat for headings (per Figma) */
+  /* Lato for UI, Inter Black for the homepage title, Source Serif 4 for the homepage bio.
+     Montserrat stays for interior-page headings. */
   --font-sans: var(--font-lato);
   --font-heading: var(--font-montserrat);
+  --font-display: var(--font-inter);
+  --font-serif: var(--font-source-serif);
   --font-mono: var(--font-geist-mono);
   --color-brand-500: var(--brand-500);
   --color-brand-700: var(--brand-700);
