@@ -5,20 +5,20 @@ import { ProjectsContent } from "@/components/projects-content"
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "A selection of products, experiments and businesses I've helped bring to life.",
+  description: "Legaltech and agriculture products I've helped bring to life.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
     title: "Projects | Bedo - Software Engineer",
-    description: "A selection of products, experiments and businesses I've helped bring to life.",
+    description: "Legaltech and agriculture products I've helped bring to life.",
     url: "/projects",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Projects | Bedo - Software Engineer",
-    description: "A selection of products, experiments and businesses I've helped bring to life.",
+    description: "Legaltech and agriculture products I've helped bring to life.",
   },
 }
 

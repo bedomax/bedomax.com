@@ -7,9 +7,8 @@ import { useLocale } from "@/components/locale-provider"
 
 const filters = [
   { id: "all" },
-  { id: "products" },
-  { id: "experiments" },
-  { id: "open-source" },
+  { id: "legaltech" },
+  { id: "agriculture" },
 ] as const
 
 type FilterId = (typeof filters)[number]["id"]
@@ -30,11 +29,24 @@ function ProjectIndex({ number, label }: { number: string; label: string }) {
   )
 }
 
-function ExploreLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link href={href} className="group inline-flex flex-col gap-1">
+function ExploreLink({ href, label, external = false }: { href: string; label: string; external?: boolean }) {
+  const className = "group inline-flex flex-col gap-1"
+  const content = (
+    <>
       <span className="font-sans text-base font-bold leading-5">{label} ↗</span>
       <span className="h-1 w-[60px] bg-brand-accent transition-opacity group-hover:opacity-70" />
+    </>
+  )
+  if (external) {
+    return (
+      <a href={href} target="_blank" rel="noreferrer" className={className}>
+        {content}
+      </a>
+    )
+  }
+  return (
+    <Link href={href} className={className}>
+      {content}
     </Link>
   )
 }
@@ -43,9 +55,9 @@ export function ProjectsContent() {
   const { m } = useLocale()
   const copy = m.projects
   const [filter, setFilter] = useState<FilterId>("all")
-  const showFieldnotes = filter === "all" || filter === "products"
-  const showSmallTools = filter === "all" || filter === "experiments"
-  const showOpenTrails = filter === "all" || filter === "open-source"
+  const showLexgo = filter === "all" || filter === "legaltech"
+  const showAgrocertiva = filter === "all" || filter === "agriculture"
+  const showAgrapp = filter === "all" || filter === "agriculture"
 
   return (
     <div className="relative z-10">
@@ -98,78 +110,78 @@ export function ProjectsContent() {
         </div>
       </div>
 
-      {showFieldnotes ? (
-        <section id="fieldnotes" className="px-4 py-8 sm:px-6 lg:px-12 lg:py-8">
+      {showLexgo ? (
+        <section id="lexgo" className="px-4 py-8 sm:px-6 lg:px-12 lg:py-8">
           <div className="flex min-w-0 flex-col gap-8 lg:flex-row lg:items-start lg:gap-6">
             <div className="min-w-0 lg:w-[356px] lg:shrink-0 lg:pt-2.5">
-              <ProjectIndex number="01" label={copy.concept} />
+              <ProjectIndex number="01" label={copy.live} />
               <h2 className="mt-3 font-heading text-[36px] font-extrabold leading-[1.05] tracking-[-1px] sm:text-[44px] lg:text-[49px] lg:leading-[52px] lg:tracking-[-1.8px]">
-                Fieldnotes
+                Lexgo
               </h2>
               <p className="mt-3 max-w-[360px] font-serif text-[20px] leading-[1.2] tracking-[-0.2px] lg:text-[25px] lg:leading-[29px]">
-                {copy.fieldnotes.summary}
+                {copy.lexgo.summary}
               </p>
-              <p className="mt-4 font-sans text-xs tracking-[1.8px]">{copy.fieldnotes.meta}</p>
+              <p className="mt-4 font-sans text-xs tracking-[1.8px]">{copy.lexgo.meta}</p>
               <div className="mt-7">
-                <ExploreLink href="#fieldnotes" label={copy.explore} />
+                <ExploreLink href="https://lexgo.cl/" label={copy.explore} external />
               </div>
             </div>
             <Image
-              src="/images/project-fieldnotes.png"
-              alt="Fieldnotes, a notes app with a sidebar, a list of notes, and an open note titled A calmer internet."
-              width={646}
-              height={330}
+              src="/images/project-lexgo.jpg"
+              alt="Lexgo, a legal workspace for signatures, contracts, and pending lawyer services."
+              width={1024}
+              height={682}
               className="h-auto w-full min-w-0 max-w-full rounded-lg lg:w-[646px] lg:max-w-none"
             />
           </div>
         </section>
       ) : null}
 
-      {showSmallTools || showOpenTrails ? (
+      {showAgrocertiva || showAgrapp ? (
         <section className="border-t border-white/40 px-4 py-6 sm:px-6 lg:px-12 lg:py-6">
           <div className="grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-[1fr_1px_1fr] lg:gap-8">
-            {showSmallTools ? (
-              <article id="small-tools" className="min-w-0">
+            {showAgrocertiva ? (
+              <article id="agrocertiva" className="min-w-0">
                 <Image
-                  src="/images/project-small-tools.png"
-                  alt="Small Tools, a yellow utility app with text, image, data, and color tools."
-                  width={481}
-                  height={243}
+                  src="/images/project-agrocertiva.jpg"
+                  alt="Agrocertiva, a certification dashboard with organic progress, pending inspections, and an AI assistant."
+                  width={1024}
+                  height={682}
                   className="mb-3 h-auto w-full min-w-0 max-w-full rounded-lg"
                 />
-                <ProjectIndex number="02" label={copy.concept} />
-                <h2 className="mt-1 font-heading text-[32px] font-bold leading-none sm:text-[40px]">Small Tools</h2>
+                <ProjectIndex number="02" label={copy.agent} />
+                <h2 className="mt-1 font-heading text-[32px] font-bold leading-none sm:text-[40px]">Agrocertiva</h2>
                 <p className="mt-1 font-serif text-[20px] leading-[26px] tracking-[-0.15px] lg:text-[23px]">
-                  {copy.smallTools.summary}
+                  {copy.agrocertiva.summary}
                 </p>
-                <p className="mt-2 font-sans text-xs tracking-[1.65px]">{copy.smallTools.meta}</p>
+                <p className="mt-2 font-sans text-xs tracking-[1.65px]">{copy.agrocertiva.meta}</p>
                 <div className="mt-1">
-                  <ExploreLink href="#small-tools" label={copy.explore} />
+                  <ExploreLink href="https://agrocertiva.com/" label={copy.explore} external />
                 </div>
               </article>
             ) : (
               <div className="hidden lg:block" />
             )}
 
-            {showSmallTools && showOpenTrails ? <div className="hidden bg-white/40 lg:block" aria-hidden="true" /> : null}
+            {showAgrocertiva && showAgrapp ? <div className="hidden bg-white/40 lg:block" aria-hidden="true" /> : null}
 
-            {showOpenTrails ? (
-              <article id="open-trails" className="min-w-0">
+            {showAgrapp ? (
+              <article id="agrapp" className="min-w-0">
                 <Image
-                  src="/images/project-open-trails.png"
-                  alt="Open Trails map of Cerro Blanco, with a yellow route, elevation 3,842 m, and a 5 to 6 hour hike."
-                  width={482}
-                  height={243}
-                  className="mb-3 h-auto w-full min-w-0 max-w-full rounded-lg object-cover"
+                  src="/images/project-agrapp.jpg"
+                  alt="Agrapp, a field notebook calendar of agricultural work, supplies, and invoices."
+                  width={1024}
+                  height={682}
+                  className="mb-3 h-auto w-full min-w-0 max-w-full rounded-lg"
                 />
-                <ProjectIndex number="03" label={copy.concept} />
-                <h2 className="mt-1 font-heading text-[32px] font-bold leading-none sm:text-[40px]">Open Trails</h2>
+                <ProjectIndex number="03" label={copy.field} />
+                <h2 className="mt-1 font-heading text-[32px] font-bold leading-none sm:text-[40px]">Agrapp</h2>
                 <p className="mt-1 font-serif text-[20px] leading-[26px] tracking-[-0.15px] lg:text-[23px]">
-                  {copy.openTrails.summary}
+                  {copy.agrapp.summary}
                 </p>
-                <p className="mt-2 font-sans text-xs tracking-[1.65px]">{copy.openTrails.meta}</p>
+                <p className="mt-2 font-sans text-xs tracking-[1.65px]">{copy.agrapp.meta}</p>
                 <div className="mt-1">
-                  <ExploreLink href="#open-trails" label={copy.explore} />
+                  <ExploreLink href="https://agrapp.cl/" label={copy.explore} external />
                 </div>
               </article>
             ) : (

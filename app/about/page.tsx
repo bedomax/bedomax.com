@@ -1,5 +1,7 @@
 import { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
+import { BeliefRotator } from "@/components/belief-rotator"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { getLocale } from "@/lib/locale"
@@ -7,21 +9,40 @@ import { messages } from "@/lib/messages"
 
 export const metadata: Metadata = {
   title: "About Me",
-  description: "Learn more about Bedo - Software Engineer, Entrepreneur, and Growth Hacker. 20 years building software, startups and ideas across Ecuador, Chile and beyond.",
+  description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Me | Bedo - Software Engineer",
-    description: "20 years building software, startups and ideas across Ecuador, Chile and beyond.",
+    description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
     url: "/about",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "About Me | Bedo - Software Engineer",
-    description: "20 years building software, startups and ideas across Ecuador, Chile and beyond.",
+    description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
   },
+}
+
+function LinkedText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g)
+  return parts.map((part, index) => {
+    const match = /^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/.exec(part)
+    if (!match) return part
+    return (
+      <a
+        key={index}
+        href={match[2]}
+        target="_blank"
+        rel="noreferrer"
+        className="underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white"
+      >
+        {match[1]}
+      </a>
+    )
+  })
 }
 
 export default function AboutPage() {
@@ -41,7 +62,7 @@ export default function AboutPage() {
 
         <Header overlay />
 
-        <div className="relative z-10 flex flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 lg:gap-12 lg:px-[76px] lg:pb-[26px] lg:pt-[139px]">
+        <div className="relative z-10 flex flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 lg:gap-12 lg:px-[76px] lg:pb-20 lg:pt-[139px]">
           <h1 className="max-w-[690px] font-heading text-[36px] font-extrabold leading-[0.96] tracking-[-1px] text-white sm:text-[52px] lg:text-[66px] lg:leading-[63px] lg:tracking-[-2px]">
             {copy.title.map((line) => (
               <span key={line} className="block">
@@ -58,7 +79,7 @@ export default function AboutPage() {
               height={106}
               className="size-[88px] shrink-0 rounded-full object-cover sm:size-[106px]"
             />
-            <p className="max-w-[590px] font-serif text-[22px] font-normal leading-[1.15] tracking-[-0.2px] text-white sm:text-[26px] lg:text-[32px] lg:leading-[36px]">
+            <p className="max-w-[36rem] font-serif text-[22px] font-normal leading-[1.15] tracking-[-0.2px] text-white sm:max-w-[40rem] sm:text-[26px] lg:max-w-[840px] lg:text-[32px] lg:leading-[36px]">
               <span className="lg:block">
                 {copy.intro[0]}
                 <span className="font-display font-bold">{copy.intro[1]}</span>
@@ -69,28 +90,63 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="relative">
-            <div
-              className="absolute left-1.5 top-[5px] hidden h-[1.25px] w-[calc(75%+6px)] bg-white/[0.76] lg:block"
-              aria-hidden="true"
-            />
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[22px]">
-              {copy.milestones.map((milestone) => (
-                <div key={milestone.year} className="flex flex-col gap-2">
-                  <div className="relative z-10 size-3 rounded-full bg-white" aria-hidden="true" />
-                  <h2 className="font-heading text-[22px] font-bold leading-[31px] tracking-[-0.6px] text-white lg:text-[27px]">
-                    {milestone.year}
-                  </h2>
-                  <p className="font-serif text-[17px] font-semibold leading-[23px] text-white lg:text-[19px]">
-                    {milestone.title}
-                  </p>
-                  <p className="font-serif text-base font-normal leading-[21.5px] tracking-[-0.13px] text-white lg:text-[18px]">
-                    {milestone.description}
-                  </p>
-                </div>
-              ))}
+          <div className="-mt-3 lg:-mt-4 lg:pr-[150px]">
+            <div className="relative">
+              <div
+                className="absolute left-1.5 top-[5px] hidden h-[1.25px] w-[calc(80%+18px)] bg-white/[0.76] lg:block"
+                aria-hidden="true"
+              />
+              <div className="flex flex-col lg:grid lg:grid-cols-5 lg:gap-[22px]">
+                {copy.milestones.map((milestone, index) => (
+                  <div key={milestone.year} className="relative flex gap-4 pb-8 last:pb-0 lg:flex-col lg:gap-2 lg:pb-0">
+                    {index < copy.milestones.length - 1 && (
+                      <div
+                        className="absolute left-[5px] top-3 h-full w-[1.25px] bg-white/[0.76] lg:hidden"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <div className="relative z-10 mt-1.5 size-3 shrink-0 rounded-full bg-white lg:mt-0" aria-hidden="true" />
+                    <div className="flex min-w-0 flex-col gap-0.5 lg:gap-1">
+                      <h2 className="font-heading text-[18px] font-bold leading-[24px] tracking-[-0.4px] text-white lg:text-[20px] lg:leading-[26px]">
+                        {milestone.year}
+                      </h2>
+                      <p className="font-serif text-[15px] font-semibold leading-[19px] text-white lg:text-[16px] lg:leading-[20px]">
+                        {milestone.title}
+                      </p>
+                      <p className="font-serif text-[14px] font-normal leading-[18px] tracking-[-0.1px] text-white lg:text-[15px] lg:leading-[19px]">
+                        <LinkedText text={milestone.description} />
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-brand-500">
+        <div className="flex flex-col gap-16 px-4 py-14 sm:px-6 lg:gap-20 lg:px-[76px] lg:py-16">
+          {copy.chapters.map((chapter) => (
+            <article key={chapter.title} className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-16">
+              <header className="lg:w-[280px] lg:shrink-0">
+                <div className="h-1.5 w-[69px] bg-brand-accent" aria-hidden="true" />
+                <h2 className="mt-5 font-heading text-[32px] font-extrabold leading-[0.98] tracking-[-1px] text-white lg:text-[40px] lg:leading-[42px]">
+                  {chapter.title}
+                </h2>
+                <p className="mt-3 font-serif text-[17px] italic leading-[23px] text-white/80 lg:text-[19px]">
+                  {chapter.range}
+                </p>
+              </header>
+              <div className="flex max-w-[720px] flex-col gap-5">
+                {chapter.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="font-serif text-[17px] font-normal leading-[1.45] text-white lg:text-[19px] lg:leading-[27px]">
+                    <LinkedText text={paragraph} />
+                  </p>
+                ))}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -98,13 +154,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-10 px-4 py-12 sm:px-6 lg:flex-row lg:items-start lg:gap-16 lg:px-[76px] lg:pb-[49px] lg:pt-8">
           <div className="lg:w-[440px] lg:shrink-0">
             <div className="h-1.5 w-[69px] bg-brand-accent" aria-hidden="true" />
-            <h2 className="mt-5 font-heading text-[36px] font-extrabold leading-[0.98] tracking-[-1px] text-white sm:text-[48px] lg:text-[61px] lg:leading-[59px] lg:tracking-[-1.8px]">
-              {copy.belief.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </h2>
+            <BeliefRotator phrases={copy.beliefs} />
           </div>
 
           <div className="flex flex-col gap-5 lg:flex-1 lg:pt-[17px]">
@@ -114,9 +164,11 @@ export default function AboutPage() {
             <p className="font-serif text-[18px] font-normal leading-[1.25] text-white lg:text-[21px] lg:leading-[25.5px]">
               {copy.body2}
             </p>
-            <p className="flex items-center gap-3.5 font-serif text-[17px] font-semibold leading-[23px] text-white lg:text-[19px]">
-              <span className="inline-block h-1 w-[26px] origin-center -rotate-45 bg-brand-accent" aria-hidden="true" />
-              {copy.tagline}
+            <p className="font-serif text-[17px] font-semibold leading-[23px] text-white lg:text-[19px]">
+              <Link href="/contact" className="inline-flex items-center gap-3.5 underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white">
+                <span className="inline-block h-1 w-[26px] origin-center -rotate-45 bg-brand-accent" aria-hidden="true" />
+                {copy.tagline}
+              </Link>
             </p>
           </div>
         </div>
