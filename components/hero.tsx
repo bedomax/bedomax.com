@@ -1,20 +1,34 @@
-export function Hero() {
-  return (
-    <main className="relative z-10 flex flex-1 items-center px-4 pb-16 pt-6 sm:px-6 sm:pb-24 md:px-16 md:pt-10">
-      <div className="w-full max-w-[421px]">
-        <h1 className="font-heading text-[36px] font-bold leading-tight text-white sm:text-[40px] md:text-[64px]">
-          I&apos;m Bedo
-        </h1>
+import { getLocale } from "@/lib/locale"
+import { messages } from "@/lib/messages"
 
-        <p className="mt-3 text-[11px] leading-normal tracking-wide text-white sm:text-sm">
-          SOFTWARE ENGINEER / ENTREPRENEUR / GROWTH HACKER
+export function Hero() {
+  const copy = messages(getLocale()).hero
+
+  return (
+    <main className="relative z-10 flex flex-1 flex-col px-4 pb-12 pt-6 sm:px-6 lg:px-[68px] lg:pb-16 lg:pt-[165px]">
+      <h1 className="font-display text-[52px] font-black leading-[0.82] tracking-[-2px] text-white sm:text-[72px] sm:tracking-[-3px] lg:text-[148px] lg:leading-[122px] lg:tracking-[-5px]">
+        <span className="block">{copy.line1}</span>
+        <span className="block">{copy.line2}</span>
+      </h1>
+
+      <div className="lg:pl-[15px]">
+        <p className="mt-4 font-sans text-[12px] leading-[18px] tracking-[2px] text-white sm:text-[13px] lg:mt-[11px] lg:text-[15px] lg:leading-[22px] lg:tracking-[2.6px]">
+          {copy.eyebrow}
         </p>
 
-        <div className="mt-3 h-px w-full max-w-[280px] bg-white/[0.58] sm:max-w-none" aria-hidden="true" />
+        <div className="mt-4 h-1 w-[72px] bg-brand-accent lg:mt-5 lg:w-[90px]" aria-hidden="true" />
 
-        <p className="mt-3 text-sm leading-normal text-white sm:text-base">
-          Hey! Welcome to my personal space. This is where I share my projects, ideas, and everything that keeps me
-          creating.
+        <p className="mt-4 max-w-[18rem] font-serif text-[26px] font-normal leading-[30px] tracking-[-0.6px] text-white sm:max-w-[24rem] sm:text-[32px] sm:leading-[36px] lg:mt-4 lg:max-w-none lg:text-[48px] lg:leading-[47px] lg:tracking-[-1.15px]">
+          <span className="block">
+            {copy.before}
+            <span className="relative inline-block">
+              {copy.word}
+              <span className="absolute -bottom-1 left-0 h-1 w-full bg-brand-accent" aria-hidden="true" />
+            </span>
+            {copy.after}
+          </span>
+          <span className="block">{copy.line3}</span>
+          <span className="block">{copy.line4}</span>
         </p>
       </div>
     </main>

@@ -1,8 +1,11 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Lato, Montserrat } from "next/font/google"
+import { Inter, Lato, Montserrat } from "next/font/google"
+import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+import { LocaleProvider } from "@/components/locale-provider"
+import { getLocale } from "@/lib/locale"
 import "./globals.css"
 
 const lato = Lato({
@@ -15,8 +18,24 @@ const lato = Lato({
 
 const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "700", "800"],
   variable: "--font-montserrat",
+  display: "swap",
+})
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["700", "900"],
+  variable: "--font-inter",
+  display: "swap",
+})
+
+const sourceSerif = localFont({
+  src: [
+    { path: "./fonts/source-serif-4-latin-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/source-serif-4-latin-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-source-serif",
   display: "swap",
 })
 
@@ -48,6 +67,11 @@ export const metadata: Metadata = {
   authors: [{ name: "Bedo", url: siteUrl }],
   creator: "Bedo",
   publisher: "Bedo",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -112,6 +136,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const locale = getLocale()
   // Structured Data (JSON-LD) for SEO
   const personSchema = {
     "@context": "https://schema.org",
@@ -148,8 +173,9 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${lato.variable} ${montserrat.variable} font-sans antialiased`}>
+    <html lang={locale} suppressHydrationWarning>
+      <body className={`${lato.variable} ${montserrat.variable} ${inter.variable} ${sourceSerif.variable} font-sans antialiased`}>
+        <LocaleProvider locale={locale}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -160,6 +186,7 @@ export default function RootLayout({
         />
         <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
         <Analytics />
+        </LocaleProvider>
       </body>
     </html>
   )

@@ -27,20 +27,20 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-brand-500">
-      <Image
-        src="/images/hero-background.png"
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="pointer-events-none object-cover"
-        aria-hidden="true"
-      />
-
-      <Header />
-      <Hero />
-      <Footer />
+    <div className="relative flex min-h-screen flex-col bg-brand-500">
+      <div className="relative flex flex-1 flex-col overflow-hidden bg-brand-500">
+        <Image
+          src="/images/hero-background.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="pointer-events-none object-cover mix-blend-luminosity"
+        />
+        <Header overlay />
+        <Hero />
+      </div>
+      <Footer variant="home" />
     </div>
   )
 }

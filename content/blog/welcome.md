@@ -4,7 +4,7 @@ date: "2025-01-10"
 excerpt: "The first post on this blog. Here I'll share my thoughts on development, entrepreneurship, and growth hacking."
 author: "Bedo"
 tags: ["Personal", "Announcement"]
-published: true
+published: false
 ---
 
 # Hello! 👋

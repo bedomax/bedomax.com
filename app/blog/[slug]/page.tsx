@@ -1,16 +1,30 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
 import Link from "next/link"
-import { Calendar, ArrowLeft, Tag } from "lucide-react"
+import { Header } from "@/components/header"
 import { getPostBySlug, getAllPostSlugs } from "@/lib/blog"
+import { getLocale } from "@/lib/locale"
+import { messages } from "@/lib/messages"
 
 interface BlogPostPageProps {
   params: Promise<{
     slug: string
   }>
 }
+
+const socialLinks = [
+  { name: "GITHUB", href: "https://github.com/bedomax" },
+  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
+  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
+]
+
+function formatDate(date: string, locale: "en" | "es") {
+  return new Date(`${date.slice(0, 10)}T00:00:00`)
+    .toLocaleDateString(locale === "es" ? "es-CL" : "en-US", { month: "long", day: "numeric", year: "numeric" })
+    .toUpperCase()
+}
+
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs()
@@ -23,32 +37,35 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const { slug } = await params
   const post = await getPostBySlug(slug)
 
-  if (!post) {
-    return {
-      title: "Post Not Found",
-    }
-  }
+  if (!post) notFound()
+
+  const locale = getLocale()
+  const title = locale === "es" && post.titleEs ? post.titleEs : post.title
+  const description = (locale === "es" && post.excerptEs ? post.excerptEs : post.excerpt).slice(0, 160)
+  const image = post.image || "/og-image.png"
 
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
+    authors: [{ name: post.author || "Bedo" }],
     alternates: {
       canonical: `/blog/${slug}`,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
+      title,
+      description,
       url: `/blog/${slug}`,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated || post.date,
       authors: post.author ? [post.author] : undefined,
-      images: post.image ? [post.image] : undefined,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt,
-      images: post.image ? [post.image] : undefined,
+      title,
+      description,
+      images: [image],
     },
   }
 }
@@ -61,95 +78,145 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound()
   }
 
+  const locale = getLocale()
+  const blog = messages(locale).blog
+  const translated = blog.posts[slug as keyof typeof blog.posts]
+  const spanish = locale === "es"
+  const category =
+    post.category in blog.filters
+      ? blog.filters[post.category as keyof typeof blog.filters]
+      : post.categoryLabel
+  const titleLines = spanish ? post.titleLinesEs || translated?.lines : post.titleLines
+  const excerptLines = spanish ? post.excerptLinesEs || translated?.excerptLines : post.excerptLines
+  const title = spanish ? post.titleEs || translated?.title || post.title : post.title
+  const excerpt = spanish ? post.excerptEs || translated?.excerpt || post.excerpt : post.excerpt
+  const note = spanish ? post.noteEs || post.note : post.note
+  const body = spanish && post.contentEs ? post.contentEs : post.content
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
+  const pageUrl = `${siteUrl}/blog/${slug}`
   const articleSchema = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt,
+    "@type": "BlogPosting",
+    headline: title,
+    description: excerpt,
     datePublished: post.date,
-    url: `${siteUrl}/blog/${slug}`,
-    ...(post.image && { image: post.image }),
+    dateModified: post.updated || post.date,
+    inLanguage: spanish ? "es" : "en",
+    articleSection: category,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    image: post.image || `${siteUrl}/og-image.png`,
     author: {
       "@type": "Person",
-      name: post.author || "Bedo",
+      name: post.author || "Bedo Maximiliano Cáceres",
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Bedo Maximiliano Cáceres",
       url: siteUrl,
     },
   }
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: spanish ? "Inicio" : "Home", item: siteUrl },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 3, name: title, item: pageUrl },
+    ],
+  }
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-brand-500">
+    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <Header overlay />
 
-      <Header />
+      <article className="relative z-10 px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[104px]">
+        <header>
+          <nav aria-label="Breadcrumb">
+            <Link href="/blog" className="inline-flex flex-col gap-1">
+              <span className="font-sans text-[15px] font-bold leading-5">{blog.back}</span>
+              <span className="h-1 w-full bg-brand-accent" />
+            </Link>
+          </nav>
 
-      <main className="relative z-10 flex-1 px-4 py-10 sm:px-6 sm:py-16 md:px-8 md:py-20">
-        <article className="mx-auto max-w-4xl">
-          <Link
-            href="/blog"
-            className="mb-6 inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white sm:mb-8"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to blog
-          </Link>
+          <p className="mt-4 font-sans text-xs tracking-[1.8px]">
+            {String(category).toUpperCase()} · <time dateTime={post.date}>{formatDate(post.date, locale)}</time> ·{" "}
+            {post.minutes} {blog.min}
+          </p>
 
-          <header className="mb-8 sm:mb-12">
-            <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-white/60 sm:mb-6">
-              <Calendar className="h-4 w-4 shrink-0" />
-              <time dateTime={post.date}>
-                {new Date(post.date).toLocaleDateString("en-US", {
-                  year: "numeric",
-                  month: "long",
-                  day: "numeric",
-                })}
-              </time>
-              {post.author && (
-                <>
-                  <span className="text-white/40">•</span>
-                  <span>{post.author}</span>
-                </>
-              )}
-            </div>
-
-            <h1 className="mb-4 font-heading text-3xl font-bold leading-tight tracking-tight text-white sm:mb-6 sm:text-5xl md:text-6xl">
-              {post.title}
-            </h1>
-
-            <p className="text-base leading-relaxed text-white/80 sm:text-xl">{post.excerpt}</p>
-
-            {post.tags && post.tags.length > 0 && (
-              <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6">
-                <Tag className="h-4 w-4 text-white/60" />
-                {post.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-sm text-white/70 backdrop-blur-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+          <h1 className="mt-2 max-w-[820px] font-heading text-[36px] font-extrabold leading-[0.96] tracking-[-1.2px] sm:text-[48px] lg:text-[56px] lg:leading-[52px] lg:tracking-[-2px]">
+            {titleLines ? (
+              titleLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))
+            ) : (
+              title
             )}
-          </header>
+          </h1>
 
-          <div
-            className="prose prose-invert prose-base sm:prose-lg max-w-none
-              prose-headings:font-heading prose-headings:font-bold prose-headings:text-white
-              prose-p:leading-relaxed prose-p:text-white/90
-              prose-a:text-brand-accent prose-a:no-underline hover:prose-a:text-brand-accent/80
-              prose-strong:font-semibold prose-strong:text-white
-              prose-code:rounded prose-code:bg-white/10 prose-code:px-1 prose-code:py-0.5 prose-code:text-brand-accent
-              prose-pre:border prose-pre:border-white/20 prose-pre:bg-white/10
-              prose-ul:text-white/90 prose-ol:text-white/90
-              prose-li:text-white/90
-              prose-blockquote:border-l-brand-accent prose-blockquote:text-white/80
-              prose-img:rounded-lg prose-img:border prose-img:border-white/20"
-            dangerouslySetInnerHTML={{ __html: post.content || "" }}
-          />
-        </article>
-      </main>
+          <p className="mt-3 max-w-[760px] font-serif text-[20px] leading-[1.2] tracking-[-0.2px] sm:text-[24px] lg:text-[27px] lg:leading-[31px] lg:tracking-[-0.32px]">
+            {excerptLines ? (
+              excerptLines.map((line) => (
+                <span key={line} className="lg:block">
+                  {line.endsWith(",") ? `${line} ` : line}
+                </span>
+              ))
+            ) : (
+              excerpt
+            )}
+          </p>
 
-      <Footer />
+          <p className="mt-4 font-sans text-[15px] font-bold leading-5">
+            {blog.by}{" "}
+            <Link href="/about" rel="author" className="underline decoration-brand-accent underline-offset-4">
+              {post.author || "Bedo"}
+            </Link>
+          </p>
+          {note ? <p className="font-serif text-[15px] italic leading-6">{note}</p> : null}
+        </header>
+
+        <div
+          className="article-body mt-6 max-w-[820px] font-serif text-[18px] leading-[28px] lg:text-[20px] lg:leading-[30px]
+            [&_p]:mb-5
+            [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:text-[26px] [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-[-0.4px] sm:[&_h2]:text-[30px]
+            [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-bold
+            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[30px]
+            [&_figure]:my-6
+            [&_img]:h-auto [&_img]:w-full
+            [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5
+            [&_a]:underline [&_a]:underline-offset-4
+            [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5
+            [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5
+            [&_li]:mb-1
+            [&_pre]:mb-5 [&_pre]:overflow-x-auto [&_pre]:bg-black/20 [&_pre]:p-4
+            [&_code]:font-sans [&_code]:text-[0.92em]"
+          dangerouslySetInnerHTML={{ __html: body }}
+        />
+      </article>
+
+      <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12">
+        <Link href="/" className="font-sans text-xs">
+          @bedomax
+        </Link>
+        <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
+          {socialLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+      </div>
     </div>
   )
 }

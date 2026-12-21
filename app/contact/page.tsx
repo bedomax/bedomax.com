@@ -1,133 +1,150 @@
 import { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
 import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
-import { Mail, MessageSquare, Send } from "lucide-react"
+import { ContactForm } from "@/components/contact-form"
+import { getLocale } from "@/lib/locale"
+import { messages } from "@/lib/messages"
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Bedo. Whether you have a project in mind, a question, or just want to connect, I'd love to hear from you.",
+  description: "Have a project in mind, a question, or just something to share? Send a note.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact | Bedo - Software Engineer",
-    description: "Get in touch with Bedo. Whether you have a project in mind or just want to connect, I'd love to hear from you.",
+    description: "Have a project in mind, a question, or just something to share? Send a note.",
     url: "/contact",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact | Bedo - Software Engineer",
-    description: "Get in touch with Bedo. Whether you have a project in mind or just want to connect, I'd love to hear from you.",
+    description: "Have a project in mind, a question, or just something to share? Send a note.",
   },
 }
 
+const elsewhere = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/bedomax/" },
+  { name: "GitHub", href: "https://github.com/bedomax" },
+  { name: "Instagram", href: "https://instagram.com/bedomax" },
+]
+
+const socialLinks = [
+  { name: "GITHUB", href: "https://github.com/bedomax" },
+  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
+  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
+]
+
 export default function ContactPage() {
+  const copy = messages(getLocale()).contact
+
   return (
-    <div className="relative flex min-h-screen flex-col overflow-hidden bg-brand-500">
-      <Header />
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-500 text-white">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] overflow-hidden bg-brand-500" aria-hidden="true">
+        <Image
+          src="/images/hero-background.png"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-bottom mix-blend-luminosity"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-500 from-10% via-brand-500/75 via-45% to-transparent" />
+      </div>
 
-      <main className="relative z-10 flex flex-1 items-start justify-center px-4 py-10 sm:px-6 sm:py-16 md:items-center md:px-8 md:py-20">
-        <div className="w-full max-w-2xl">
-          <h1 className="mb-3 font-heading text-4xl font-bold tracking-tight text-white sm:mb-4 sm:text-5xl md:text-6xl">
-            Get In Touch
-          </h1>
-          <p className="mb-8 max-w-xl text-base text-white/70 sm:mb-12 sm:text-lg">
-            Whether you have a project in mind, a question, or just want to connect, I&apos;d love to hear from you.
-            Let&apos;s build something amazing together.
-          </p>
+      <Header overlay />
 
-          <div className="space-y-6 sm:space-y-8">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
-              <a
-                href="mailto:i@bedomax.com"
-                className="flex items-center gap-4 rounded-lg border border-white/20 bg-white/10 p-5 backdrop-blur-sm transition-all duration-300 hover:bg-white/15 sm:p-6"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-accent/20">
-                  <Mail className="h-6 w-6 text-brand-accent" />
-                </div>
-                <div>
-                  <h2 className="mb-1 text-lg font-semibold text-white">Email</h2>
-                  <p className="text-sm text-white/70">i@bedomax.com</p>
-                </div>
-              </a>
+      <main className="relative z-10 flex-1 px-4 pb-16 pt-4 sm:px-6 lg:px-12 lg:pb-20 lg:pr-[150px] lg:pt-[108px]">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-20">
+          <div>
+            <p className="font-sans text-xs font-medium tracking-[2.35px]">{copy.eyebrow}</p>
+            <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
 
-              <a
-                href="https://www.linkedin.com/in/bedomax/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-4 rounded-lg border border-white/20 bg-white/10 p-5 backdrop-blur-sm transition-all duration-300 hover:bg-white/15 sm:p-6"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-accent/20">
-                  <MessageSquare className="h-6 w-6 text-brand-accent" />
-                </div>
-                <div>
-                  <h2 className="mb-1 text-lg font-semibold text-white">LinkedIn</h2>
-                  <p className="text-sm text-white/70">Connect with me</p>
-                </div>
+            <h1 className="mt-4 font-heading text-[44px] font-extrabold leading-[0.92] tracking-[-1.6px] sm:text-[56px] lg:text-[68px] lg:leading-[62px] lg:tracking-[-2.6px]">
+              {copy.title.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </h1>
+
+            <p className="mt-4 max-w-[420px] font-serif text-[18px] leading-[1.35] sm:text-[20px] lg:text-[22px] lg:leading-[30px]">
+              {copy.intro}
+            </p>
+
+            <div className="mt-8">
+              <p className="font-sans text-xs tracking-[1.8px]">{copy.email}</p>
+              <a href="mailto:i@bedomax.com" className="mt-2 inline-flex flex-col gap-1">
+                <span className="font-serif text-[28px] leading-8 sm:text-[32px]">i@bedomax.com</span>
+                <span className="h-1 w-full bg-brand-accent" />
               </a>
             </div>
 
-            <form className="space-y-5 rounded-lg border border-white/20 bg-white/10 p-5 backdrop-blur-sm sm:space-y-6 sm:p-8">
-              <div className="space-y-2">
-                <label htmlFor="name" className="block text-sm font-medium text-white">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-accent"
-                  placeholder="Your name"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="email" className="block text-sm font-medium text-white">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  className="w-full rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-accent"
-                  placeholder="your@email.com"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <label htmlFor="message" className="block text-sm font-medium text-white">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  className="w-full resize-none rounded-lg border border-white/20 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-brand-accent"
-                  placeholder="Tell me about your project or just say hello..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand-accent px-6 py-3 font-semibold text-brand-navy transition-colors hover:bg-brand-accent/90"
+            <div className="mt-8">
+              <p className="font-sans text-xs tracking-[1.8px]">{copy.whatsapp}</p>
+              <a
+                href="https://wa.me/56956134306"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
-                <Send className="h-5 w-5" />
-                Send Message
-              </button>
-            </form>
+                {copy.whatsappAction} ↗
+              </a>
+              <p className="mt-2 font-serif text-[18px] leading-6">+56 9 5613 4306</p>
+            </div>
 
-            <p className="text-center text-sm text-white/60">
-              I typically respond within 24-48 hours. Looking forward to hearing from you!
-            </p>
+            <div className="mt-8">
+              <p className="font-sans text-xs tracking-[1.8px]">{copy.elsewhere}</p>
+              <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
+                {elsewhere.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex flex-col gap-1 font-sans text-[16px] font-bold leading-5"
+                  >
+                    {link.name} ↗
+                    <span className="h-px w-full bg-white" />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-6 font-serif text-[16px] leading-6">{copy.based}</p>
+          </div>
+
+          <div className="lg:pt-[52px]">
+            <h2 className="font-heading text-[32px] font-extrabold leading-none tracking-[-0.8px] sm:text-[40px]">
+              {copy.noteTitle}
+            </h2>
+            <p className="mt-2 font-serif text-[20px] leading-7 sm:text-[22px]">{copy.noteIntro}</p>
+            <ContactForm />
           </div>
         </div>
       </main>
 
-      <Footer />
+      <div className="relative z-10 mt-8 border-t border-white px-4 py-4 sm:px-6 lg:px-12">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="font-sans text-xs">
+            @bedomax
+          </Link>
+          <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
     </div>
   )
 }
