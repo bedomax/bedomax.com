@@ -9,22 +9,56 @@ const fieldClass =
 export function ContactForm() {
   const { m } = useLocale()
   const copy = m.contact
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle")
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get("name") || "").trim()
-    const email = String(data.get("email") || "").trim()
-    const message = String(data.get("message") || "").trim()
-    const body = `${message}\n\n— ${name}\n${email}`
-    const href = `mailto:i@bedomax.com?subject=${encodeURIComponent(`Note from ${name}`)}&body=${encodeURIComponent(body)}`
-    setSent(true)
-    window.location.href = href
+    const form = event.currentTarget
+    const data = new FormData(form)
+    setStatus("sending")
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: String(data.get("name") || ""),
+          email: String(data.get("email") || ""),
+          message: String(data.get("message") || ""),
+          company: String(data.get("company") || ""),
+        }),
+      })
+      const result = (await response.json()) as { ok?: boolean }
+      if (!response.ok || !result.ok) {
+        setStatus("error")
+        return
+      }
+      form.reset()
+      setStatus("sent")
+    } catch {
+      setStatus("error")
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <div className="mt-6 max-w-[460px]" role="status" aria-live="polite">
+        <p className="font-heading text-[32px] font-extrabold leading-none tracking-[-0.8px] sm:text-[40px]">
+          {copy.sentTitle}
+        </p>
+        <div className="mt-3 h-1 w-14 bg-brand-accent" aria-hidden="true" />
+        <p className="mt-4 font-serif text-[20px] leading-7 sm:text-[22px]">{copy.sent}</p>
+      </div>
+    )
   }
 
   return (
     <form onSubmit={onSubmit} className="mt-6 max-w-[460px]">
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="company">Company</label>
+        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <div>
         <label htmlFor="name" className="font-sans text-[13px] leading-5">
           {copy.name}
@@ -63,11 +97,14 @@ export function ContactForm() {
 
       <button
         type="submit"
-        className="mt-5 bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        disabled={status === "sending"}
+        className="mt-5 bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:opacity-60"
       >
-        {copy.send} ↗
+        {status === "sending" ? copy.sending : `${copy.send} ↗`}
       </button>
-      <p className="mt-3 font-serif text-[15px] leading-6">{sent ? copy.sent : copy.reply}</p>
+      <p className="mt-3 font-serif text-[15px] leading-6" role={status === "error" ? "alert" : undefined}>
+        {status === "error" ? copy.error : copy.reply}
+      </p>
     </form>
   )
 }

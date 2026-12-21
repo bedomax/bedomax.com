@@ -82,6 +82,19 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-8">
+              <p className="font-sans text-xs tracking-[1.8px]">{copy.whatsapp}</p>
+              <a
+                href="https://wa.me/56956134306"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {copy.whatsappAction} ↗
+              </a>
+              <p className="mt-2 font-serif text-[18px] leading-6">+56 9 5613 4306</p>
+            </div>
+
+            <div className="mt-8">
               <p className="font-sans text-xs tracking-[1.8px]">{copy.elsewhere}</p>
               <div className="mt-3 flex flex-wrap gap-x-8 gap-y-3">
                 {elsewhere.map((link) => (
