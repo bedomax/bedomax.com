@@ -1,8 +1,6 @@
 import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://bedomax.com'
-  
   return {
     name: 'Bedo - Software Engineer',
     short_name: 'Bedo',

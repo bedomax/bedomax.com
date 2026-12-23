@@ -2,12 +2,14 @@ import { Metadata } from "next"
 import { Header } from "@/components/header"
 import { BlogContent } from "@/components/blog-content"
 import { getAllPosts } from "@/lib/blog"
+import { socialMetadata } from "@/lib/seo"
+import { SITE_URL } from "@/lib/site"
 
 const description =
-  "Notes on building products, technology, and staying curious. Stories from Bedo about shipping work, choosing tools, and paying attention."
+  "Notes on building products, technology, and staying curious. Read stories about shipping work, choosing tools, and paying attention, then get in touch."
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Stories on Building and Tech",
   description,
   alternates: {
     canonical: "/blog",
@@ -15,22 +17,16 @@ export const metadata: Metadata = {
       "application/rss+xml": "/feed.xml",
     },
   },
-  openGraph: {
-    title: "Blog | Bedo - Software Engineer",
+  ...socialMetadata({
+    title: "Stories on Building and Tech | Bedo - Software Engineer",
     description,
     url: "/blog",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Blog | Bedo - Software Engineer",
-    description,
-  },
+  }),
 }
 
 export default async function BlogPage() {
   const posts = await getAllPosts()
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
+  const siteUrl = SITE_URL
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",

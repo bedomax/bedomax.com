@@ -72,7 +72,7 @@ See [PROJECT_STRUCTURE.md](./PROJECT_STRUCTURE.md) for detailed documentation.
 Create a `.env.local` file in the project root:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://bedomax.com
+NEXT_PUBLIC_SITE_URL=https://www.bedomax.com
 ```
 
 ### Optional Variables

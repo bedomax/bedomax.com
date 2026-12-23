@@ -3,26 +3,25 @@ import Image from "next/image"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { Footer } from "@/components/footer"
+import { socialMetadata } from "@/lib/seo"
+
+const title = "Bedo - Software Engineer, Entrepreneur & Growth Hacker"
+const description =
+  "Software engineer in Santiago building apps and platforms. See my projects, stories, and photography, then get in touch if you want to work together now."
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Bedo - Software Engineer, Entrepreneur & Growth Hacker",
+    absolute: title,
   },
-  description: "Welcome to Bedo's personal website - Software Engineer, Entrepreneur, and Growth Hacker building apps and platforms. Discover my projects, stories, and photography.",
+  description,
   alternates: {
     canonical: "/",
   },
-  openGraph: {
-    title: "Bedo - Software Engineer, Entrepreneur & Growth Hacker",
-    description: "Software Engineer building apps and platforms. Discover my projects, stories, and photography.",
+  ...socialMetadata({
+    title,
+    description,
     url: "/",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Bedo - Software Engineer, Entrepreneur & Growth Hacker",
-    description: "Software Engineer building apps and platforms. Discover my projects, stories, and photography.",
-  },
+  }),
 }
 
 export default function Home() {

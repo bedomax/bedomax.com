@@ -2,24 +2,23 @@ import { Metadata } from "next"
 import Image from "next/image"
 import { Header } from "@/components/header"
 import { ProjectsContent } from "@/components/projects-content"
+import { socialMetadata } from "@/lib/seo"
+
+const title = "Legaltech and Agtech Projects"
+const description =
+  "Legaltech and agriculture products I'm building now, including Lexgo and Agrapp. See the work and get in touch if you want to build a product together."
 
 export const metadata: Metadata = {
-  title: "Projects",
-  description: "Legaltech and agriculture products I'm working on now.",
+  title,
+  description,
   alternates: {
     canonical: "/projects",
   },
-  openGraph: {
-    title: "Projects | Bedo - Software Engineer",
-    description: "Legaltech and agriculture products I'm working on now.",
+  ...socialMetadata({
+    title: `${title} | Bedo - Software Engineer`,
+    description,
     url: "/projects",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Projects | Bedo - Software Engineer",
-    description: "Legaltech and agriculture products I'm working on now.",
-  },
+  }),
 }
 
 export default function ProjectsPage() {

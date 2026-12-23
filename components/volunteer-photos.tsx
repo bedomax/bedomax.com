@@ -211,7 +211,7 @@ export function VolunteerPhotos() {
               >
                 <Image
                   src={photo.src}
-                  alt=""
+                  alt={item.alt}
                   fill
                   className="object-cover"
                   sizes={photo.sizes}

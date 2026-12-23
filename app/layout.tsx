@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { LocaleProvider } from "@/components/locale-provider"
 import { getLocale } from "@/lib/locale"
+import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
 import "./globals.css"
 
 const lato = Lato({
@@ -39,9 +40,10 @@ const sourceSerif = localFont({
   display: "swap",
 })
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
-const siteName = "Bedo - Software Engineer"
-const siteDescription = "Personal website of Bedo - Software Engineer, Entrepreneur, and Growth Hacker. Sharing projects, ideas, and everything that keeps me creating."
+const siteUrl = SITE_URL
+const siteName = SITE_NAME
+const siteDescription =
+  "Personal website of Bedo, a software engineer in Santiago. I build apps and platforms, and share projects, photography, and notes from the work."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -84,21 +86,14 @@ export const metadata: Metadata = {
     siteName: siteName,
     title: siteName,
     description: siteDescription,
-    images: [
-      {
-        url: `${siteUrl}/og-image.png`,
-        width: 1200,
-        height: 630,
-        alt: siteName,
-      },
-    ],
+    images: [DEFAULT_OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
     description: siteDescription,
     creator: "@bedomax",
-    images: [`${siteUrl}/og-image.png`],
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
     index: true,

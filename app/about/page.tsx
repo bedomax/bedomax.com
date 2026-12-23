@@ -8,24 +8,23 @@ import { VolunteerPhotos } from "@/components/volunteer-photos"
 import { SelfieAvatar } from "@/components/selfie-avatar"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
+import { socialMetadata } from "@/lib/seo"
+
+const title = "About Me, Career, and Work"
+const description =
+  "I've spent more than 20 years building technology. Read my story, current work at Lexgo and Agrapp, and how I still solve real problems. Let's talk soon."
 
 export const metadata: Metadata = {
-  title: "About Me",
-  description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
+  title,
+  description,
   alternates: {
     canonical: "/about",
   },
-  openGraph: {
-    title: "About Me | Bedo - Software Engineer",
-    description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
+  ...socialMetadata({
+    title: `${title} | Bedo - Software Engineer`,
+    description,
     url: "/about",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Me | Bedo - Software Engineer",
-    description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
-  },
+  }),
 }
 
 function LinkedText({ text }: { text: string }) {

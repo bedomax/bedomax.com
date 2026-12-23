@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/blog"
+import { SITE_URL } from "@/lib/site"
 
 function escapeXml(value: string) {
   return value
@@ -9,7 +10,7 @@ function escapeXml(value: string) {
 }
 
 export async function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
+  const siteUrl = SITE_URL
   const posts = await getAllPosts()
   const items = posts
     .map((post) => {
