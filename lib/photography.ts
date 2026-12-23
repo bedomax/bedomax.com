@@ -1,0 +1,428 @@
+export const photoFilters = ["all", "mountains", "cities"] as const
+
+export type PhotoFilter = (typeof photoFilters)[number]
+export type PhotoCategory = Exclude<PhotoFilter, "all">
+
+export type Photo = {
+  id: string
+  title: string
+  label: string
+  alt: string
+  src: string
+  width: number
+  height: number
+  category: PhotoCategory
+  date?: string
+}
+
+export const PHOTO_PAGE_SIZE = 6
+
+export const photos: Photo[] = [
+  {
+    id: "snow-light",
+    title: "Climbing Chimborazo, 5:50 am, I felt like I was on another planet",
+    label: "LANDSCAPES",
+    alt: "Warm light crossing a cracked snow ridge on Chimborazo under a dark sky.",
+    src: "/images/photo-snow-light.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2023-07-22",
+  },
+  {
+    id: "rock-spire",
+    title: "El Meteorito, a climbing area near Zumbahua. Visiting it with Quilotoa makes a good trip",
+    label: "LANDSCAPES",
+    alt: "El Meteorito, a tall rock spire rising from a grassy mountain slope under a blue sky.",
+    src: "/images/photo-rock-spire.jpg",
+    width: 1500,
+    height: 2000,
+    category: "mountains",
+    date: "2023-09-02",
+  },
+  {
+    id: "ridge-camp",
+    title: "Camp on the ridge",
+    label: "LANDSCAPES",
+    alt: "An orange tent and a person on a rocky ridge above a misty mountain valley.",
+    src: "/images/photo-ridge-camp.jpg",
+    width: 2000,
+    height: 1125,
+    category: "mountains",
+    date: "2018-10-20",
+  },
+  {
+    id: "above-clouds",
+    title: "Above the clouds",
+    label: "LANDSCAPES",
+    alt: "A person sitting on a rocky summit above a sea of clouds, with the sun breaking through.",
+    src: "/images/photo-above-clouds.jpg",
+    width: 2000,
+    height: 1506,
+    category: "mountains",
+  },
+  {
+    id: "seated-ridge",
+    title: "Facing the range",
+    label: "LANDSCAPES",
+    alt: "A person in a blue jacket sitting on rocks in front of snow-covered peaks.",
+    src: "/images/photo-seated-ridge.jpg",
+    width: 1280,
+    height: 720,
+    category: "mountains",
+  },
+  {
+    id: "volcano-slope",
+    title: "The volcano",
+    label: "LANDSCAPES",
+    alt: "A snow-capped volcano rising beyond a dry mountain slope.",
+    src: "/images/photo-volcano-slope.jpg",
+    width: 2000,
+    height: 1125,
+    category: "mountains",
+    date: "2025-12-02",
+  },
+  {
+    id: "volcano-town",
+    title: "Town below the volcano",
+    label: "LANDSCAPES",
+    alt: "A town and green valley beneath a large conical volcano.",
+    src: "/images/photo-volcano-town.jpg",
+    width: 2000,
+    height: 1125,
+    category: "mountains",
+    date: "2026-07-17",
+  },
+  {
+    id: "stone-peak",
+    title: "Stone mountain",
+    label: "LANDSCAPES",
+    alt: "A broad rocky mountain above fields, houses, and a small town.",
+    src: "/images/photo-stone-peak.jpg",
+    width: 2000,
+    height: 1125,
+    category: "mountains",
+    date: "2026-10-08",
+  },
+  {
+    id: "snow-meadow",
+    title: "Snow and meadow",
+    label: "LANDSCAPES",
+    alt: "A snow-streaked mountain rising above a golden meadow under heavy clouds.",
+    src: "/images/photo-snow-meadow.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2025-10-26",
+  },
+  {
+    id: "detroit-skyline",
+    title: "Detroit from the river",
+    label: "CITIES",
+    alt: "The Detroit skyline across the river under a blue sky with scattered clouds.",
+    src: "/images/photo-detroit-skyline.jpg",
+    width: 2000,
+    height: 1500,
+    category: "cities",
+    date: "2024-12-28",
+  },
+  {
+    id: "venice-canal",
+    title: "Canal in Venice",
+    label: "CITIES",
+    alt: "A stone walkway beside a Venice canal, with boats, a bridge, and weathered buildings.",
+    src: "/images/photo-venice-canal.jpg",
+    width: 1000,
+    height: 667,
+    category: "cities",
+  },
+  {
+    id: "montevideo-salvo",
+    title: "Palacio Salvo",
+    label: "CITIES",
+    alt: "Palacio Salvo rising above palm trees and a green square in Montevideo.",
+    src: "/images/photo-montevideo-salvo.jpg",
+    width: 1500,
+    height: 2000,
+    category: "cities",
+    date: "2018-06-16",
+  },
+  {
+    id: "santiago-metro",
+    title: "Metro station",
+    label: "CITIES",
+    alt: "A train arriving at Vicuña Mackenna station on the Santiago Metro.",
+    src: "/images/photo-santiago-metro.jpg",
+    width: 2000,
+    height: 1125,
+    category: "cities",
+    date: "2019-04-26",
+  },
+  {
+    id: "philly-mural",
+    title: "The mural",
+    label: "CITIES",
+    alt: "A large colorful mural of a smiling man covering the side of a Philadelphia building.",
+    src: "/images/photo-philly-mural.jpg",
+    width: 1500,
+    height: 2000,
+    category: "cities",
+    date: "2023-10-15",
+  },
+  {
+    id: "philly-night",
+    title: "City at night",
+    label: "CITIES",
+    alt: "The Philadelphia skyline at night, reflected in the river.",
+    src: "/images/photo-philly-night.jpg",
+    width: 2000,
+    height: 1500,
+    category: "cities",
+    date: "2023-10-18",
+  },
+  {
+    id: "napoli-street",
+    title: "Street in Naples",
+    label: "CITIES",
+    alt: "A narrow Naples street lined with shops, flags, and blue Napoli banners.",
+    src: "/images/photo-napoli-street.jpg",
+    width: 1500,
+    height: 2000,
+    category: "cities",
+    date: "2024-02-14",
+  },
+  {
+    id: "bamberg-rathaus",
+    title: "Town hall on the river",
+    label: "CITIES",
+    alt: "The half-timbered town hall of Bamberg standing on a bridge over the river.",
+    src: "/images/photo-bamberg-rathaus.jpg",
+    width: 1500,
+    height: 2000,
+    category: "cities",
+    date: "2024-02-25",
+  },
+  {
+    id: "detroit-market",
+    title: "Eastern Market",
+    label: "CITIES",
+    alt: "A brown vintage car parked in front of Eastern Market in Detroit under a cloudy sky.",
+    src: "/images/photo-detroit-market.jpg",
+    width: 1500,
+    height: 2000,
+    category: "cities",
+    date: "2024-11-09",
+  },
+  {
+    id: "village-court",
+    title: "Court under the roof",
+    label: "LANDSCAPES",
+    alt: "An open-air basketball and soccer court under a metal pavilion in a rural village.",
+    src: "/images/photo-village-court.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2022-09-09",
+  },
+  {
+    id: "snow-trail",
+    title: "Snow trail in Catalonia",
+    label: "LANDSCAPES",
+    alt: "A lone hiker in a pink jacket walking a snowy mountain path.",
+    src: "/images/photo-snow-trail.jpg",
+    width: 2000,
+    height: 2667,
+    category: "mountains",
+    date: "2022-01-02",
+  },
+  {
+    id: "alpine-snow",
+    title: "Alpine snow and blue sky",
+    label: "LANDSCAPES",
+    alt: "A wide snowy alpine landscape with a central peak under deep blue sky.",
+    src: "/images/photo-alpine-snow.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2022-01-22",
+  },
+  {
+    id: "bar-tutxo",
+    title: "Night outside Bar Tutxo",
+    label: "CITIES",
+    alt: "A black-and-white night scene of people gathered outside Bar Tutxo in a European village.",
+    src: "/images/photo-bar-tutxo.jpg",
+    width: 2000,
+    height: 2667,
+    category: "cities",
+    date: "2022-01-23",
+  },
+  {
+    id: "summit-line",
+    title: "Line of climbers in the fog",
+    label: "LANDSCAPES",
+    alt: "A line of mountaineers hiking up a rocky path toward a snow-capped peak in fog.",
+    src: "/images/photo-summit-line.jpg",
+    width: 2000,
+    height: 2667,
+    category: "mountains",
+  },
+  {
+    id: "wallberg-chapel",
+    title: "Chapel on the Wallberg",
+    label: "LANDSCAPES",
+    alt: "A snowy path leading to a small wooden chapel on the Wallberg with mountains beyond.",
+    src: "/images/photo-wallberg-chapel.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2022-03-06",
+  },
+  {
+    id: "green-ridge",
+    title: "Cloud on the green ridge",
+    label: "LANDSCAPES",
+    alt: "A lush green tropical mountain ridge under blue sky with a cloud resting on the peak.",
+    src: "/images/photo-green-ridge.jpg",
+    width: 2000,
+    height: 2667,
+    category: "mountains",
+    date: "2022-09-09",
+  },
+  {
+    id: "volcano-dawn",
+    title: "Volcano at first light",
+    label: "LANDSCAPES",
+    alt: "A snow-capped volcano at golden hour above grassy hills.",
+    src: "/images/photo-volcano-dawn.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2022-09-09",
+  },
+  {
+    id: "andean-valley",
+    title: "Herd in the high valley",
+    label: "LANDSCAPES",
+    alt: "A rocky Andean valley with a herd driven on horseback under harsh midday light.",
+    src: "/images/photo-andean-valley.jpg",
+    width: 1440,
+    height: 1081,
+    category: "mountains",
+  },
+  {
+    id: "cusco",
+    title: "Cusco from the hill",
+    label: "CITIES",
+    alt: "Cusco seen from a green hillside, with red-tiled roofs filling the valley and mountains beyond.",
+    src: "/images/photo-cusco.jpg",
+    width: 2000,
+    height: 1500,
+    category: "cities",
+    date: "2013-12-29",
+  },
+  {
+    id: "cumbaya-castle",
+    title: "Castle lit for the Cumbayá festival",
+    label: "CITIES",
+    alt: "A wooden castle frame burning with fireworks and colored wheels during a night festival in Cumbayá.",
+    src: "/images/photo-cumbaya-castle.jpg",
+    width: 2000,
+    height: 2000,
+    category: "cities",
+    date: "2015-06-07",
+  },
+  {
+    id: "isla-del-sol",
+    title: "Isla del Sol",
+    label: "LANDSCAPES",
+    alt: "Isla del Sol on Lake Titicaca, with green fields, a village, boats, and mountains under bright clouds.",
+    src: "/images/photo-isla-del-sol.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2013-12-27",
+  },
+  {
+    id: "la-paz",
+    title: "La Paz from above",
+    label: "CITIES",
+    alt: "The La Paz skyline rising from a steep valley, with roads, a bridge, and mountains under a blue sky.",
+    src: "/images/photo-la-paz.jpg",
+    width: 2000,
+    height: 1500,
+    category: "cities",
+    date: "2013-12-26",
+  },
+  {
+    id: "titicaca-family",
+    title: "Family by Lake Titicaca",
+    label: "LANDSCAPES",
+    alt: "A woman, a child, and an older woman sitting by a stone wall, holding colorful woven textiles.",
+    src: "/images/photo-titicaca-family.jpg",
+    width: 2000,
+    height: 1500,
+    category: "mountains",
+    date: "2013-12-27",
+  },
+  {
+    id: "casa-moujou",
+    title: "Casa Moujou",
+    label: "CITIES",
+    alt: "A dim room at Casa Moujou with stacked glowing screens, red light, and two people standing in the back.",
+    src: "/images/photo-casa-moujou.jpg",
+    width: 2000,
+    height: 1500,
+    category: "cities",
+    date: "2015-05-16",
+  },
+  {
+    id: "amazon-boat",
+    title: "Traveling in the Amazon, that kid had a good view",
+    label: "LANDSCAPES",
+    alt: "A child in an orange life vest sitting at the bow of a boat on a wide Amazon river, facing the forested shore.",
+    src: "/images/photo-amazon-boat.jpg",
+    width: 571,
+    height: 1024,
+    category: "mountains",
+  },
+]
+
+export function isPhotoFilter(value: string | null): value is PhotoFilter {
+  return photoFilters.includes(value as PhotoFilter)
+}
+
+export function getPhotoById(id: string) {
+  return photos.find((photo) => photo.id === id) ?? null
+}
+
+export function getPhotosByFilter(filter: PhotoFilter) {
+  return filter === "all" ? photos : photos.filter((photo) => photo.category === filter)
+}
+
+export function getPhotoPage(filter: PhotoFilter, offset: number, limit: number) {
+  const items = getPhotosByFilter(filter)
+  const start = Math.max(0, offset)
+  const size = Math.min(Math.max(1, limit), 12)
+  const page = items.slice(start, start + size)
+  const nextOffset = start + page.length
+  return {
+    photos: page,
+    total: items.length,
+    nextOffset: nextOffset < items.length ? nextOffset : null,
+  }
+}
+
+export function getAdjacentPhotos(id: string) {
+  const index = photos.findIndex((photo) => photo.id === id)
+  if (index < 0) return { previous: null, next: null }
+  return {
+    previous: photos[(index - 1 + photos.length) % photos.length],
+    next: photos[(index + 1) % photos.length],
+  }
+}
+
+export function formatPhotoDate(date: string, locale: "en" | "es") {
+  const [year, month, day] = date.split("-")
+  return locale === "es" ? `${day}/${month}/${year}` : `${month}/${day}/${year}`
+}

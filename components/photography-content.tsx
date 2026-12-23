@@ -2,12 +2,16 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react"
 import { useLocale } from "@/components/locale-provider"
-
-const filters = [{ id: "all" }, { id: "mountains" }, { id: "cities" }, { id: "everyday" }] as const
-
-type FilterId = (typeof filters)[number]["id"]
+import { PhotoLightbox } from "@/components/photo-lightbox"
+import {
+  formatPhotoDate,
+  PHOTO_PAGE_SIZE,
+  photoFilters,
+  type Photo,
+  type PhotoFilter,
+} from "@/lib/photography"
 
 const socialLinks = [
   { name: "GITHUB", href: "https://github.com/bedomax" },
@@ -15,102 +19,191 @@ const socialLinks = [
   { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
 ]
 
-type Photo = {
-  id: string
-  title: string
-  label: string
-  alt: string
-  src: string
-  width: number
-  height: number
-  category: Exclude<FilterId, "all">
+type PhotoPage = {
+  photos: Photo[]
+  total: number
+  nextOffset: number | null
 }
 
-const photos: Photo[] = [
-  {
-    id: "mountain-silence",
-    title: "01 — Mountain silence",
-    label: "LANDSCAPES",
-    alt: "Two people walking across a snowy ridge toward a range of sharp, snow-covered peaks.",
-    src: "/images/photo-mountain-silence.png",
-    width: 948,
-    height: 274,
-    category: "mountains",
-  },
-  {
-    id: "still-water",
-    title: "02 — Still water",
-    label: "LANDSCAPES",
-    alt: "A turquoise alpine lake below rocky, snow-dusted peaks.",
-    src: "/images/photo-still-water.png",
-    width: 589,
-    height: 290,
-    category: "mountains",
-  },
-  {
-    id: "city",
-    title: "03 — The city slows down",
-    label: "CITIES",
-    alt: "A golden-hour avenue lined with stone buildings, with people walking toward a hill.",
-    src: "/images/photo-city.png",
-    width: 337,
-    height: 290,
-    category: "cities",
-  },
-  {
-    id: "afternoon",
-    title: "04 — Afternoon light",
-    label: "EVERYDAY",
-    alt: "Warm sunlight cutting across a textured terracotta wall and a stone step.",
-    src: "/images/photo-afternoon.png",
-    width: 464,
-    height: 220,
-    category: "everyday",
-  },
-  {
-    id: "in-between",
-    title: "05 — In between",
-    label: "EVERYDAY",
-    alt: "A person walking along a wet beach at sunset, with sea stacks on the horizon.",
-    src: "/images/photo-in-between.png",
-    width: 463,
-    height: 220,
-    category: "everyday",
-  },
-]
+function photoIdFromPath(pathname: string) {
+  const match = pathname.match(/^\/photography\/([^/]+)$/)
+  return match?.[1] ?? null
+}
 
-function PhotoFigure({ photo }: { photo: Photo }) {
+function subscribeDesktopGallery(onStoreChange: () => void) {
+  const media = window.matchMedia("(min-width: 1024px)")
+  media.addEventListener("change", onStoreChange)
+  return () => media.removeEventListener("change", onStoreChange)
+}
+
+function useDesktopGallery() {
+  return useSyncExternalStore(
+    subscribeDesktopGallery,
+    () => window.matchMedia("(min-width: 1024px)").matches,
+    () => false,
+  )
+}
+
+function PhotoFigure({
+  photo,
+  locale,
+  priority,
+  openLabel,
+  onOpen,
+}: {
+  photo: Photo
+  locale: "en" | "es"
+  priority: boolean
+  openLabel: string
+  onOpen: (photoId: string) => void
+}) {
+  function handleClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+    event.preventDefault()
+    onOpen(photo.id)
+  }
+
   return (
     <figure className="min-w-0">
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={photo.width}
-        height={photo.height}
-        className="h-auto w-full"
-        sizes="(min-width: 1024px) 948px, 100vw"
-      />
-      <figcaption className="mt-1 flex items-baseline justify-between gap-3 text-white">
-        <span className="font-serif text-base leading-6">{photo.title}</span>
-        <span className="shrink-0 font-sans text-xs tracking-[1.4px]">{photo.label}</span>
+      <Link
+        href={`/photography/${photo.id}`}
+        aria-label={`${openLabel}: ${photo.title}`}
+        onClick={handleClick}
+        className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+      >
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={photo.width}
+          height={photo.height}
+          className="h-auto w-full"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          priority={priority}
+          unoptimized
+        />
+      </Link>
+      <figcaption className="mt-1 text-white">
+        <p className="font-serif text-base leading-6">
+          {photo.date ? (
+            <>
+              <time dateTime={photo.date}>{formatPhotoDate(photo.date, locale)}</time>
+              {" — "}
+            </>
+          ) : null}
+          {photo.title}
+        </p>
       </figcaption>
     </figure>
   )
 }
 
-export function PhotographyContent() {
-  const { m } = useLocale()
+export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) {
+  const { locale, m } = useLocale()
   const copy = m.photography
-  const [filter, setFilter] = useState<FilterId>("all")
-  const localized = photos.map((photo) => {
-    const text = copy.photos[photo.id as keyof typeof copy.photos]
-    return { ...photo, title: text.title, label: text.label }
-  })
-  const [silence, water, city, afternoon, between] = localized
+  const [filter, setFilter] = useState<PhotoFilter>("all")
+  const [items, setItems] = useState(initialPage.photos)
+  const [nextOffset, setNextOffset] = useState(initialPage.nextOffset)
+  const [loading, setLoading] = useState(false)
+  const [activePhotoId, setActivePhotoId] = useState<string | null>(null)
+  const sentinelRef = useRef<HTMLDivElement>(null)
+  const requestId = useRef(0)
+  const lastTriggerRef = useRef<HTMLElement | null>(null)
+
+  const localize = useCallback(
+    (photo: Photo) => {
+      const text = copy.photos[photo.id as keyof typeof copy.photos]
+      return { ...photo, title: text.title }
+    },
+    [copy.photos],
+  )
+
+  const loadPage = useCallback(
+    async (nextFilter: PhotoFilter, offset: number, replace: boolean) => {
+      const currentRequest = requestId.current + 1
+      requestId.current = currentRequest
+      setLoading(true)
+      try {
+        const response = await fetch(
+          `/api/photography?filter=${nextFilter}&offset=${offset}&limit=${PHOTO_PAGE_SIZE}`,
+        )
+        if (!response.ok) return
+        const page = (await response.json()) as PhotoPage
+        if (requestId.current !== currentRequest) return
+        setItems((current) => (replace ? page.photos : [...current, ...page.photos]))
+        setNextOffset(page.nextOffset)
+      } finally {
+        if (requestId.current === currentRequest) setLoading(false)
+      }
+    },
+    [],
+  )
+
+  const openPhoto = useCallback((photoId: string) => {
+    lastTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    setActivePhotoId(photoId)
+    window.history.pushState({ ...window.history.state, photographyModal: true }, "", `/photography/${photoId}`)
+  }, [])
+
+  const showPhoto = useCallback((photoId: string) => {
+    setActivePhotoId(photoId)
+    window.history.replaceState({ ...window.history.state, photographyModal: true }, "", `/photography/${photoId}`)
+  }, [])
+
+  const closePhoto = useCallback(() => {
+    setActivePhotoId(null)
+    if (photoIdFromPath(window.location.pathname)) {
+      window.history.replaceState({ ...window.history.state, photographyModal: false }, "", "/photography")
+    }
+    lastTriggerRef.current?.focus()
+  }, [])
+
+  useEffect(() => {
+    function onPopState() {
+      setActivePhotoId(photoIdFromPath(window.location.pathname))
+    }
+    window.addEventListener("popstate", onPopState)
+    return () => window.removeEventListener("popstate", onPopState)
+  }, [])
+
+  useEffect(() => {
+    const sentinel = sentinelRef.current
+    if (!sentinel || nextOffset === null) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !loading) {
+          void loadPage(filter, nextOffset, false)
+        }
+      },
+      { rootMargin: "600px 0px" },
+    )
+    observer.observe(sentinel)
+    return () => observer.disconnect()
+  }, [filter, loadPage, loading, nextOffset])
+
+  function changeFilter(nextFilter: PhotoFilter) {
+    if (nextFilter === filter) return
+    setFilter(nextFilter)
+    setItems([])
+    setNextOffset(0)
+    setActivePhotoId(null)
+    if (photoIdFromPath(window.location.pathname)) {
+      window.history.replaceState({ ...window.history.state, photographyModal: false }, "", "/photography")
+    }
+    void loadPage(nextFilter, 0, true)
+  }
+
+  const visible = items.map(localize)
+  const complete = nextOffset === null && !loading
+  const desktopGallery = useDesktopGallery()
+  const columns = desktopGallery
+    ? [visible.filter((_, index) => index % 2 === 0), visible.filter((_, index) => index % 2 === 1)]
+    : [visible]
+
   return (
     <div className="relative z-10">
       <div className="px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[96px]">
-        <div>
+        <div className="mt-5 lg:mt-6">
           <p className="font-sans text-xs font-medium tracking-[2.35px] sm:text-sm">{copy.eyebrow}</p>
           <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
         </div>
@@ -128,15 +221,15 @@ export function PhotographyContent() {
 
         <div className="mt-6 border-b border-white lg:mt-8">
           <div className="flex max-w-full flex-wrap gap-x-6 gap-y-3 sm:gap-x-10 lg:gap-x-12" role="tablist" aria-label={copy.filterLabel}>
-            {filters.map((item) => {
-              const selected = filter === item.id
+            {photoFilters.map((item) => {
+              const selected = filter === item
               return (
                 <button
-                  key={item.id}
+                  key={item}
                   type="button"
                   role="tab"
                   aria-selected={selected}
-                  onClick={() => setFilter(item.id)}
+                  onClick={() => changeFilter(item)}
                   className="-mb-px flex flex-col items-start gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                 >
                   <span
@@ -146,7 +239,7 @@ export function PhotographyContent() {
                         : "font-serif text-[15px] font-normal leading-6"
                     }
                   >
-                    {copy.filters[item.id]}
+                    {copy.filters[item]}
                   </span>
                   <span className={`h-1 w-full bg-brand-accent ${selected ? "opacity-100" : "opacity-0"}`} />
                 </button>
@@ -159,77 +252,84 @@ export function PhotographyContent() {
       <div className="px-4 pb-2 pt-2 sm:px-6 lg:px-12">
         <p className="pb-3.5 pt-2 font-sans text-xs">{copy.note}</p>
 
-        {filter === "all" ? (
-          <div className="flex flex-col gap-4">
-            <PhotoFigure photo={silence} />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,585fr)_minmax(0,337fr)] lg:gap-[22px]">
-              <PhotoFigure photo={water} />
-              <PhotoFigure photo={city} />
-            </div>
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-[22px]">
-              <PhotoFigure photo={afternoon} />
-              <PhotoFigure photo={between} />
-            </div>
-          </div>
-        ) : (
-          <div
-            className={
-              filter === "everyday"
-                ? "grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-[22px]"
-                : "flex flex-col gap-4"
-            }
-          >
-            {localized
-              .filter((photo) => photo.category === filter)
-              .map((photo) => (
-                <PhotoFigure key={photo.id} photo={photo} />
+        <div className={desktopGallery ? "grid grid-cols-2 gap-x-[22px]" : "flex flex-col gap-4"}>
+          {columns.map((column, columnIndex) => (
+            <div key={columnIndex} className="flex min-w-0 flex-col gap-4 lg:gap-[22px]">
+              {column.map((photo, index) => (
+                <PhotoFigure
+                  key={photo.id}
+                  photo={photo}
+                  locale={locale}
+                  priority={desktopGallery ? columnIndex === 0 && index === 0 : index < 2}
+                  openLabel={copy.openPhoto}
+                  onOpen={openPhoto}
+                />
               ))}
-          </div>
-        )}
+            </div>
+          ))}
+        </div>
+
+        <div ref={sentinelRef} className="h-8" aria-hidden="true" />
+        {loading ? (
+          <p className="pb-4 font-sans text-xs text-white/80" aria-live="polite">
+            {copy.loadingMore}
+          </p>
+        ) : null}
       </div>
 
-      <section className="mt-8 flex flex-col gap-5 px-4 pb-8 sm:px-6 lg:px-12">
-        <div>
-          <p className="max-w-[920px] font-serif text-[22px] leading-[1.3] tracking-[-0.3px] sm:text-[28px] lg:text-[31px] lg:leading-[40px] lg:tracking-[-0.45px]">
-            {copy.closing}
-          </p>
-          <a
-            href="https://instagram.com/bedomax"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group mt-2 inline-flex flex-col gap-1"
-          >
-            <span className="font-sans text-base font-bold leading-5">{copy.instagram} ↗</span>
-            <span className="h-1 w-[164px] bg-brand-accent transition-opacity group-hover:opacity-70" />
-          </a>
-        </div>
+      {complete ? (
+        <section className="mt-8 flex flex-col gap-5 px-4 pb-8 sm:px-6 lg:px-12">
+          <div>
+            <p className="max-w-[920px] font-serif text-[22px] leading-[1.3] tracking-[-0.3px] sm:text-[28px] lg:text-[31px] lg:leading-[40px] lg:tracking-[-0.45px]">
+              {copy.closing}
+            </p>
+            <a
+              href="https://instagram.com/bedomax"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mt-2 inline-flex flex-col gap-1"
+            >
+              <span className="font-sans text-base font-bold leading-5">{copy.instagram} ↗</span>
+              <span className="h-1 w-[164px] bg-brand-accent transition-opacity group-hover:opacity-70" />
+            </a>
+          </div>
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="flex items-center gap-5">
-            <Image
-              src="/images/avatar.png"
-              alt="Bedo Maximiliano Cáceres"
-              width={44}
-              height={44}
-              className="size-11 rounded-full object-cover"
-            />
-            <span className="font-sans text-xs">@bedomax</span>
-          </Link>
-          <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
-            {socialLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <Link href="/" className="flex items-center gap-5">
+              <Image
+                src="/images/avatar.png"
+                alt="Bedo Maximiliano Cáceres"
+                width={44}
+                height={44}
+                className="size-11 rounded-full object-cover"
+              />
+              <span className="font-sans text-xs">@bedomax</span>
+            </Link>
+            <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
+              {socialLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                >
+                  {link.name}
+                </a>
+              ))}
+            </nav>
+          </div>
+        </section>
+      ) : null}
+
+      {activePhotoId ? (
+        <PhotoLightbox
+          photoId={activePhotoId}
+          variant="modal"
+          onClose={closePhoto}
+          onPhotoChange={showPhoto}
+        />
+      ) : null}
     </div>
   )
 }

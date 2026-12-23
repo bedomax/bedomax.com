@@ -4,25 +4,27 @@ import Link from "next/link"
 import { BeliefRotator } from "@/components/belief-rotator"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
+import { VolunteerPhotos } from "@/components/volunteer-photos"
+import { SelfieAvatar } from "@/components/selfie-avatar"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 
 export const metadata: Metadata = {
   title: "About Me",
-  description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
+  description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: "About Me | Bedo - Software Engineer",
-    description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
+    description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
     url: "/about",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "About Me | Bedo - Software Engineer",
-    description: "More than 20 years building technology. Two stages, different tools, and the same curiosity for solving problems.",
+    description: "I've spent more than 20 years building technology. The tools have changed, but I still solve real problems.",
   },
 }
 
@@ -62,31 +64,26 @@ export default function AboutPage() {
 
         <Header overlay />
 
-        <div className="relative z-10 flex flex-col gap-10 px-4 pb-16 pt-8 sm:px-6 lg:gap-12 lg:px-[76px] lg:pb-20 lg:pt-[139px]">
-          <h1 className="max-w-[690px] font-heading text-[36px] font-extrabold leading-[0.96] tracking-[-1px] text-white sm:text-[52px] lg:text-[66px] lg:leading-[63px] lg:tracking-[-2px]">
-            {copy.title.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </h1>
+        <div className="relative z-10 flex flex-col gap-10 px-4 pb-16 pt-4 sm:px-6 lg:gap-12 lg:px-[76px] lg:pb-20 lg:pt-[104px]">
+          <div>
+            <div className="mt-5 lg:mt-6">
+              <p className="font-sans text-xs font-medium tracking-[2.35px] text-white sm:text-sm">{copy.eyebrow}</p>
+              <div className="mt-2.5 h-1 w-14 bg-brand-accent" aria-hidden="true" />
+            </div>
+            <h1 className="mt-4 font-heading text-[36px] font-extrabold leading-[0.96] tracking-[-1px] text-white sm:text-[52px] lg:text-[66px] lg:leading-[63px] lg:tracking-[-2px]">
+              {copy.title[0]}
+            </h1>
+          </div>
 
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center lg:gap-[63px]">
-            <Image
-              src="/images/about-avatar.png"
-              alt="Bedo Maximiliano Cáceres"
-              width={107}
-              height={106}
-              className="size-[88px] shrink-0 rounded-full object-cover sm:size-[106px]"
+            <SelfieAvatar
+              className="size-[88px] shrink-0 sm:size-[106px]"
+              sizes="106px"
             />
             <p className="max-w-[36rem] font-serif text-[22px] font-normal leading-[1.15] tracking-[-0.2px] text-white sm:max-w-[40rem] sm:text-[26px] lg:max-w-[840px] lg:text-[32px] lg:leading-[36px]">
-              <span className="lg:block">
-                {copy.intro[0]}
-                <span className="font-display font-bold">{copy.intro[1]}</span>
-                {copy.intro[2]}
-              </span>
-              <span className="lg:block">{copy.intro[3]}</span>
-              <span className="lg:block">{copy.intro[4]}</span>
+              {copy.intro[0]}
+              <span className="font-display font-bold">{copy.intro[1]}</span>
+              {copy.intro[2]}
             </p>
           </div>
 
@@ -127,23 +124,28 @@ export default function AboutPage() {
 
       <section className="bg-brand-500">
         <div className="flex flex-col gap-16 px-4 py-14 sm:px-6 lg:gap-20 lg:px-[76px] lg:py-16">
-          {copy.chapters.map((chapter) => (
-            <article key={chapter.title} className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-16">
-              <header className="lg:w-[280px] lg:shrink-0">
-                <div className="h-1.5 w-[69px] bg-brand-accent" aria-hidden="true" />
-                <h2 className="mt-5 font-heading text-[32px] font-extrabold leading-[0.98] tracking-[-1px] text-white lg:text-[40px] lg:leading-[42px]">
-                  {chapter.title}
-                </h2>
-                <p className="mt-3 font-serif text-[17px] italic leading-[23px] text-white/80 lg:text-[19px]">
-                  {chapter.range}
-                </p>
-              </header>
-              <div className="flex max-w-[720px] flex-col gap-5">
-                {chapter.paragraphs.map((paragraph) => (
-                  <p key={paragraph} className="font-serif text-[17px] font-normal leading-[1.45] text-white lg:text-[19px] lg:leading-[27px]">
-                    <LinkedText text={paragraph} />
-                  </p>
-                ))}
+          {copy.chapters.map((chapter, index) => (
+            <article key={chapter.title} className="flex flex-col gap-6">
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-16">
+                <header className="lg:w-[280px] lg:shrink-0">
+                  <div className="h-1.5 w-[69px] bg-brand-accent" aria-hidden="true" />
+                  <h2 className="mt-5 font-heading text-[32px] font-extrabold leading-[0.98] tracking-[-1px] text-white lg:text-[40px] lg:leading-[42px]">
+                    {chapter.title}
+                  </h2>
+                  {chapter.range ? (
+                    <p className="mt-3 font-serif text-[17px] italic leading-[23px] text-white/80 lg:text-[19px]">
+                      {chapter.range}
+                    </p>
+                  ) : null}
+                </header>
+                <div className="flex w-full max-w-[720px] flex-col gap-5">
+                  {chapter.paragraphs.map((paragraph) => (
+                    <p key={paragraph} className="font-serif text-[17px] font-normal leading-[1.45] text-white lg:text-[19px] lg:leading-[27px]">
+                      <LinkedText text={paragraph} />
+                    </p>
+                  ))}
+                  {index === copy.chapters.length - 1 ? <VolunteerPhotos /> : null}
+                </div>
               </div>
             </article>
           ))}

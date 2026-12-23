@@ -134,7 +134,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <Header overlay />
 
       <article className="relative z-10 px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[104px]">
-        <header>
+        <header className="mt-5 lg:mt-6">
           <nav aria-label="Breadcrumb">
             <Link href="/blog" className="inline-flex flex-col gap-1">
               <span className="font-sans text-[15px] font-bold leading-5">{blog.back}</span>

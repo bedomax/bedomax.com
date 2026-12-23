@@ -101,7 +101,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
   return (
     <main className="relative z-10">
       <div className="px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[112px]">
-        <h1 className="font-heading text-[42px] font-extrabold leading-[0.88] tracking-[-1.8px] sm:text-[60px] lg:text-[82px] lg:leading-[70px] lg:tracking-[-3.8px]">
+        <h1 className="mt-5 font-heading text-[42px] font-extrabold leading-[0.88] tracking-[-1.8px] sm:text-[60px] lg:mt-6 lg:text-[82px] lg:leading-[70px] lg:tracking-[-3.8px]">
           {copy.title.map((line) => (
             <span key={line} className="block">
               {line}

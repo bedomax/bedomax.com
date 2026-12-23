@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { SelfieAvatar } from "@/components/selfie-avatar"
 
 const socialLinks = [
   { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
@@ -31,13 +32,7 @@ export function Footer({ variant = "default" }: FooterProps) {
             : "flex flex-wrap items-center gap-x-6 gap-y-4 sm:gap-x-10 md:gap-x-14"
         }
       >
-        <Image
-          src="/images/avatar.png"
-          alt="Bedo Maximiliano Cáceres"
-          width={58}
-          height={58}
-          className={home ? "size-10 rounded-full sm:size-12 lg:size-[58px]" : "size-10 rounded-full sm:size-12"}
-        />
+        <SelfieAvatar className={home ? "size-10 sm:size-12 lg:size-[58px]" : "size-10 sm:size-12"} />
 
         <nav
           aria-label="Social links"

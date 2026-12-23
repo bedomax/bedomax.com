@@ -62,7 +62,7 @@ export function ProjectsContent() {
   return (
     <div className="relative z-10">
       <div className="px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[104px]">
-        <div className="pb-4">
+        <div className="mt-5 pb-4 lg:mt-6">
           <p className="font-sans text-xs font-medium tracking-[2.35px] sm:text-sm">{copy.eyebrow}</p>
           <div className="mt-2.5 h-1 w-14 bg-brand-accent" aria-hidden="true" />
         </div>

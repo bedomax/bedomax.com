@@ -58,10 +58,10 @@ export default function ContactPage() {
       <main className="relative z-10 flex-1 px-4 pb-16 pt-4 sm:px-6 lg:px-12 lg:pb-20 lg:pr-[150px] lg:pt-[108px]">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-20">
           <div>
-            <p className="font-sans text-xs font-medium tracking-[2.35px]">{copy.eyebrow}</p>
+            <p className="mt-5 font-sans text-xs font-medium tracking-[2.35px] lg:mt-6">{copy.eyebrow}</p>
             <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
 
-            <h1 className="mt-4 font-heading text-[44px] font-extrabold leading-[0.92] tracking-[-1.6px] sm:text-[56px] lg:text-[68px] lg:leading-[62px] lg:tracking-[-2.6px]">
+            <h1 className="mt-4 font-heading text-[36px] font-extrabold leading-[0.95] tracking-[-1.2px] sm:text-[44px] lg:text-[48px] lg:leading-[46px] lg:tracking-[-1.8px]">
               {copy.title.map((line) => (
                 <span key={line} className="block">
                   {line}

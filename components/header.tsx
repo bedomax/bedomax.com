@@ -11,6 +11,7 @@ const navHrefs = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
   { key: "projects", href: "/projects" },
+  { key: "photography", href: "/photography" },
   { key: "contact", href: "/contact" },
 ] as const
 

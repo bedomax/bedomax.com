@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
+import { photos } from "@/lib/photography"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
@@ -21,5 +22,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  return [...staticRoutes, ...blogRoutes]
+  const photoRoutes: MetadataRoute.Sitemap = photos.map((photo) => ({
+    url: `${baseUrl}/photography/${photo.id}`,
+    lastModified: photo.date ? new Date(`${photo.date}T00:00:00`) : new Date(),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }))
+
+  return [...staticRoutes, ...blogRoutes, ...photoRoutes]
 }
