@@ -3,10 +3,12 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react"
+import { LoadingPhoto } from "@/components/loading-photo"
 import { useLocale } from "@/components/locale-provider"
 import { PhotoLightbox } from "@/components/photo-lightbox"
 import {
   formatPhotoDate,
+  gallerySrc,
   PHOTO_PAGE_SIZE,
   photoFilters,
   type Photo,
@@ -49,12 +51,14 @@ function PhotoFigure({
   locale,
   priority,
   openLabel,
+  loadingLabel,
   onOpen,
 }: {
   photo: Photo
   locale: "en" | "es"
   priority: boolean
   openLabel: string
+  loadingLabel: string
   onOpen: (photoId: string) => void
 }) {
   function handleClick(event: MouseEvent<HTMLAnchorElement>) {
@@ -71,15 +75,15 @@ function PhotoFigure({
         onClick={handleClick}
         className="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
       >
-        <Image
-          src={photo.src}
+        <LoadingPhoto
+          key={photo.id}
+          src={gallerySrc(photo.src)}
           alt={photo.alt}
           width={photo.width}
           height={photo.height}
-          className="h-auto w-full"
           sizes="(min-width: 1024px) 50vw, 100vw"
           priority={priority}
-          unoptimized
+          loadingLabel={loadingLabel}
         />
       </Link>
       <figcaption className="mt-1 text-white">
@@ -262,6 +266,7 @@ export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) 
                   locale={locale}
                   priority={desktopGallery ? columnIndex === 0 && index === 0 : index < 2}
                   openLabel={copy.openPhoto}
+                  loadingLabel={copy.loadingPhoto}
                   onOpen={openPhoto}
                 />
               ))}

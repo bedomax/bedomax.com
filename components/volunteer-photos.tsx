@@ -2,7 +2,12 @@
 
 import Image from "next/image"
 import { useEffect, useId, useRef, useState } from "react"
+import { LoadingPhoto } from "@/components/loading-photo"
 import { useLocale } from "@/components/locale-provider"
+
+function volunteerPreviewSrc(src: string) {
+  return src.replace("/images/volunteer-", "/images/volunteer-preview/volunteer-")
+}
 
 const photos = [
   {
@@ -117,6 +122,14 @@ const photos = [
     collage: "col-span-2 row-span-2 col-start-1 row-start-19 md:col-span-2 md:col-start-1 md:row-start-10 md:row-span-2",
     sizes: "(min-width: 768px) 276px, 92vw",
   },
+  {
+    id: "diabolo",
+    src: "/images/volunteer-cheveramas-diabolo.jpg",
+    width: 1024,
+    height: 682,
+    collage: "col-span-2 row-span-2 col-start-1 row-start-21 md:col-span-2 md:col-start-3 md:row-start-10 md:row-span-2",
+    sizes: "(min-width: 768px) 276px, 92vw",
+  },
 ] as const
 
 type PhotoId = (typeof photos)[number]["id"]
@@ -160,6 +173,26 @@ export function VolunteerPhotos() {
     }
   }, [isOpen])
 
+  useEffect(() => {
+    if (activeIndex === null) return
+    const neighbors = [
+      photos[(activeIndex + 1) % photos.length],
+      photos[(activeIndex - 1 + photos.length) % photos.length],
+    ]
+    const loaders = neighbors.flatMap((photo) =>
+      [volunteerPreviewSrc(photo.src), photo.src].map((href) => {
+        const image = new window.Image()
+        image.src = href
+        return image
+      }),
+    )
+    return () => {
+      loaders.forEach((image) => {
+        image.src = ""
+      })
+    }
+  }, [activeIndex])
+
   return (
     <>
       <ul className="mt-2 ml-auto grid w-full max-w-[560px] grid-cols-2 auto-rows-[18vw] gap-1.5 sm:auto-rows-[14vw] md:grid-cols-4 md:auto-rows-[68px] md:gap-1.5">
@@ -191,7 +224,7 @@ export function VolunteerPhotos() {
 
       {activePhoto && activeCopy ? (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1a3d]/92 px-12 py-10 sm:px-16"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#0b1a3d] px-12 py-10 sm:px-16"
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -237,19 +270,17 @@ export function VolunteerPhotos() {
             className="flex max-h-full w-[min(1100px,calc(100vw-6rem))] flex-col items-center gap-3"
             onClick={(event) => event.stopPropagation()}
           >
-            <div
-              className="relative w-full max-h-[78vh]"
-              style={{ aspectRatio: `${activePhoto.width} / ${activePhoto.height}` }}
-            >
-              <Image
-                src={activePhoto.src}
-                alt={activeCopy.alt}
-                fill
-                className="object-contain"
-                sizes="(max-width: 640px) 76vw, 80vw"
-                priority
-              />
-            </div>
+            <LoadingPhoto
+              key={activePhoto.id}
+              src={activePhoto.src}
+              previewSrc={volunteerPreviewSrc(activePhoto.src)}
+              alt={activeCopy.alt}
+              width={activePhoto.width}
+              height={activePhoto.height}
+              className="max-h-[78vh] bg-transparent"
+              imageClassName="object-contain"
+              loadingLabel={copy.loading}
+            />
             <figcaption id={titleId} className="max-w-[36rem] text-center font-serif text-sm leading-5 text-white/85 sm:text-base">
               {activeCopy.caption}
             </figcaption>

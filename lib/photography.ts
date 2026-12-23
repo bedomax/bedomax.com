@@ -17,6 +17,10 @@ export type Photo = {
 
 export const PHOTO_PAGE_SIZE = 6
 
+export function gallerySrc(src: string) {
+  return src.replace("/images/photo-", "/images/gallery/photo-")
+}
+
 export const photos: Photo[] = [
   {
     id: "snow-light",

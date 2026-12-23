@@ -1,12 +1,12 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import { LoadingPhoto } from "@/components/loading-photo"
 import { useLocale } from "@/components/locale-provider"
-import { formatPhotoDate, getAdjacentPhotos, getPhotoById } from "@/lib/photography"
+import { formatPhotoDate, gallerySrc, getAdjacentPhotos, getPhotoById } from "@/lib/photography"
 
 type PhotoLightboxProps = {
   photoId: string
@@ -35,6 +35,24 @@ export function PhotoLightbox({
   useEffect(() => {
     setMounted(true)
   }, [])
+
+  useEffect(() => {
+    if (!photo) return
+    const neighbors = [adjacent.previous, adjacent.next].filter(Boolean)
+    const loaders = neighbors.flatMap((item) => {
+      if (!item) return []
+      return [gallerySrc(item.src), item.src].map((href) => {
+        const image = new window.Image()
+        image.src = href
+        return image
+      })
+    })
+    return () => {
+      loaders.forEach((image) => {
+        image.src = ""
+      })
+    }
+  }, [adjacent.next, adjacent.previous, photo])
 
   useEffect(() => {
     if (!photo) return
@@ -94,15 +112,18 @@ export function PhotoLightbox({
   )
 
   const image = (
-    <Image
+    <LoadingPhoto
+      key={photo.id}
       src={photo.src}
+      previewSrc={gallerySrc(photo.src)}
       alt={photo.alt}
       width={photo.width}
       height={photo.height}
-      className="mx-auto h-auto max-h-[78vh] w-[min(1100px,calc(100vw-6rem))] object-contain"
+      className="mx-auto max-h-[78vh] w-full bg-transparent"
+      imageClassName="object-contain"
       sizes="(max-width: 640px) 92vw, 80vw"
       priority
-      unoptimized
+      loadingLabel={copy.loadingPhoto}
     />
   )
 

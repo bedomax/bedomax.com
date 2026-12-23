@@ -72,6 +72,7 @@ const en = {
       close: "Close",
       previous: "Previous photo",
       next: "Next photo",
+      loading: "Loading photograph",
       photos: {
         library: {
           alt: "A group of people standing together in a community library.",
@@ -129,6 +130,10 @@ const en = {
           alt: "A group photo indoors with Richard Stallman seated in front and six other people standing behind him.",
           caption: "With Richard Stallman.",
         },
+        diabolo: {
+          alt: "A man helping a girl spin a blue diabolo in a sunny courtyard, with other children watching.",
+          caption: "Learning the diabolo with Cheveramas.",
+        },
       },
     },
     belief: ["I believe in", "solving real", "problems."],
@@ -167,6 +172,7 @@ const en = {
     filterLabel: "Photograph filters",
     note: "A selection of photographs",
     loadingMore: "Loading more photographs",
+    loadingPhoto: "Loading photograph",
     openPhoto: "Open photo",
     closePhoto: "Close",
     previousPhoto: "Previous photo",
@@ -377,6 +383,7 @@ const es: Dictionary = {
       close: "Cerrar",
       previous: "Foto anterior",
       next: "Foto siguiente",
+      loading: "Cargando fotografía",
       photos: {
         library: {
           alt: "Un grupo de personas de pie en una biblioteca comunitaria.",
@@ -434,6 +441,10 @@ const es: Dictionary = {
           alt: "Foto de grupo en una sala, con Richard Stallman sentado al frente y otras seis personas de pie detrás.",
           caption: "Con Richard Stallman.",
         },
+        diabolo: {
+          alt: "Un hombre ayuda a una niña a girar un diábolo azul en un patio soleado, mientras otros niños miran.",
+          caption: "Aprendiendo diábolo con Cheveramas.",
+        },
       },
     },
     belief: ["Creo en", "resolver problemas", "reales."],
@@ -472,6 +483,7 @@ const es: Dictionary = {
     filterLabel: "Filtros de fotos",
     note: "Una selección de fotografías",
     loadingMore: "Cargando más fotografías",
+    loadingPhoto: "Cargando fotografía",
     openPhoto: "Abrir foto",
     closePhoto: "Cerrar",
     previousPhoto: "Foto anterior",
