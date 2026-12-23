@@ -24,7 +24,7 @@ export function gallerySrc(src: string) {
 export const photos: Photo[] = [
   {
     id: "snow-light",
-    title: "Climbing Chimborazo, 5:50 am, I felt like I was on another planet",
+    title: "Climbing Chimborazo, 5:50 am, I felt like I was on another planet.",
     label: "LANDSCAPES",
     alt: "Warm light crossing a cracked snow ridge on Chimborazo under a dark sky.",
     src: "/images/photo-snow-light.jpg",
@@ -35,7 +35,7 @@ export const photos: Photo[] = [
   },
   {
     id: "rock-spire",
-    title: "El Meteorito, a climbing area near Zumbahua. Visiting it with Quilotoa makes a good trip",
+    title: "El Meteorito, a climbing area near Zumbahua. Visiting it with Quilotoa makes a good trip.",
     label: "LANDSCAPES",
     alt: "El Meteorito, a tall rock spire rising from a grassy mountain slope under a blue sky.",
     src: "/images/photo-rock-spire.jpg",
@@ -46,7 +46,7 @@ export const photos: Photo[] = [
   },
   {
     id: "ridge-camp",
-    title: "Walking in the Elqui Valley, we went as far as we could with my friend Iñigo, and camped in the mountains",
+    title: "Walking in the Elqui Valley, we went as far as we could with my friend Iñigo, and camped in the mountains.",
     label: "LANDSCAPES",
     alt: "An orange tent and a person on a rocky ridge above a misty mountain valley in the Elqui Valley.",
     src: "/images/photo-ridge-camp.jpg",
@@ -57,7 +57,7 @@ export const photos: Photo[] = [
   },
   {
     id: "above-clouds",
-    title: "The day before Chimborazo, before reaching base camp, a good view to think about going for the summit.",
+    title: "The day before Chimborazo, before reaching base camp. A good view to think about going for the summit.",
     label: "LANDSCAPES",
     alt: "A person sitting on a rocky summit above a sea of clouds, with the sun breaking through, the day before Chimborazo.",
     src: "/images/photo-above-clouds.jpg",
@@ -67,7 +67,7 @@ export const photos: Photo[] = [
   },
   {
     id: "seated-ridge",
-    title: "Making the most of a mini-summer after many rains in Quito, with the back of Rucu Pichincha in the background",
+    title: "Making the most of a mini-summer after many rains in Quito, with the back of Rucu Pichincha in the background.",
     label: "LANDSCAPES",
     alt: "A person in a blue jacket sitting on rocks in front of the snow-covered back of Rucu Pichincha.",
     src: "/images/photo-seated-ridge.jpg",
@@ -100,7 +100,7 @@ export const photos: Photo[] = [
   },
   {
     id: "stone-peak",
-    title: "El Cojitambo, my favorite rock, a beautiful town around the best climbing spot in Ecuador",
+    title: "El Cojitambo, my favorite rock, a beautiful town around the best climbing spot in Ecuador.",
     label: "LANDSCAPES",
     alt: "El Cojitambo, a broad rocky mountain above fields, houses, and a small town.",
     src: "/images/photo-stone-peak.jpg",
@@ -111,7 +111,7 @@ export const photos: Photo[] = [
   },
   {
     id: "detroit-skyline",
-    title: "Detroit from the river. I have been to the United States five times, but my ESTA was canceled because of my remote work. I went to Windsor to visit my beautiful Kayla. This was the view from a place where I was, and now I cannot be.",
+    title: "Detroit from the river. I have been to the United States five times, but my ESTA was canceled because of my remote work. I went to Windsor to visit my beautiful Kayla. This was the view from a place where I was, and now I cannot go back.",
     label: "CITIES",
     alt: "The Detroit skyline across the river under a blue sky with scattered clouds.",
     src: "/images/photo-detroit-skyline.jpg",
@@ -133,7 +133,7 @@ export const photos: Photo[] = [
   },
   {
     id: "montevideo-salvo",
-    title: "In Montevideo, visiting tech friends with my friend Andrés. We were surprised by Uruguay's quality of life; it is very good.",
+    title: "In Montevideo, visiting tech friends with Andrés. We were surprised by Uruguay's quality of life; it is very good.",
     label: "CITIES",
     alt: "Palacio Salvo rising above palm trees and a green square in Montevideo.",
     src: "/images/photo-montevideo-salvo.jpg",
@@ -155,7 +155,7 @@ export const photos: Photo[] = [
   },
   {
     id: "philly-mural",
-    title: "The mural. I was in Philadelphia for 3 months, I had a bicycle, and I saw a lot of street art that reminded me of Valparaíso.",
+    title: "The Philly murals. I was in Philadelphia for 3 months, I had a bicycle, and I saw a lot of street art that reminded me of Valparaíso.",
     label: "CITIES",
     alt: "A large colorful mural of a smiling man covering the side of a Philadelphia building.",
     src: "/images/photo-philly-mural.jpg",
@@ -166,9 +166,9 @@ export const photos: Photo[] = [
   },
   {
     id: "philly-night",
-    title: "City at night",
+    title: "I always rode my bike to the climbing gym and crossed a bridge. I always had this view at night.",
     label: "CITIES",
-    alt: "The Philadelphia skyline at night, reflected in the river.",
+    alt: "The Philadelphia skyline at night, seen from a bridge over the river.",
     src: "/images/photo-philly-night.jpg",
     width: 2000,
     height: 1500,
@@ -199,7 +199,7 @@ export const photos: Photo[] = [
   },
   {
     id: "detroit-market",
-    title: "Eastern Market",
+    title: "I was living in Detroit near a climbing gym, and I was lucky to be very close to Eastern Market. The area has a lot of history, and I enjoyed market Saturdays. This was my last photo, and I just captured an old American car.",
     label: "CITIES",
     alt: "A brown vintage car parked in front of Eastern Market in Detroit under a cloudy sky.",
     src: "/images/photo-detroit-market.jpg",
@@ -210,9 +210,9 @@ export const photos: Photo[] = [
   },
   {
     id: "village-court",
-    title: "Court under the roof",
+    title: "A trip to the Sinangoe community in Sucumbíos, near the Aguarico River. We played soccer with the people there. Afterward we spent time with the community, sharing together. I have many memories of playing soccer with a community in the Amazon.",
     label: "LANDSCAPES",
-    alt: "An open-air basketball and soccer court under a metal pavilion in a rural village.",
+    alt: "People on a covered court in the Sinangoe community in the Amazon, with wooden houses behind the field.",
     src: "/images/photo-village-court.jpg",
     width: 2000,
     height: 1500,
@@ -221,7 +221,7 @@ export const photos: Photo[] = [
   },
   {
     id: "snow-trail",
-    title: "Snow trail in Catalonia",
+    title: "Come on, Sunny, we're going for the summit of Puigmal, at 2,909 meters.",
     label: "LANDSCAPES",
     alt: "A lone hiker in a pink jacket walking a snowy mountain path.",
     src: "/images/photo-snow-trail.jpg",
@@ -232,9 +232,9 @@ export const photos: Photo[] = [
   },
   {
     id: "alpine-snow",
-    title: "Alpine snow and blue sky",
+    title: "A trip to the Basque Pyrenees. I have a deep friendship with the Basque people, and visiting those mountains was like a dream. The snow was incredible.",
     label: "LANDSCAPES",
-    alt: "A wide snowy alpine landscape with a central peak under deep blue sky.",
+    alt: "A snow-covered peak in the Basque Pyrenees under a deep blue sky, with small figures crossing the slope.",
     src: "/images/photo-alpine-snow.jpg",
     width: 2000,
     height: 1500,
@@ -243,7 +243,7 @@ export const photos: Photo[] = [
   },
   {
     id: "bar-tutxo",
-    title: "Night outside Bar Tutxo",
+    title: "After a long day in the mountains, we ended up drinking outside a bar and eating pintxos. I was surprised to find such a beautiful town so close to the mountains.",
     label: "CITIES",
     alt: "A black-and-white night scene of people gathered outside Bar Tutxo in a European village.",
     src: "/images/photo-bar-tutxo.jpg",
@@ -254,7 +254,7 @@ export const photos: Photo[] = [
   },
   {
     id: "summit-line",
-    title: "Line of climbers in the fog",
+    title: "With the Barcelona mountain club I took courses to improve my mountain skills, enjoying the Catalan Pyrenees.",
     label: "LANDSCAPES",
     alt: "A line of mountaineers hiking up a rocky path toward a snow-capped peak in fog.",
     src: "/images/photo-summit-line.jpg",
@@ -264,7 +264,7 @@ export const photos: Photo[] = [
   },
   {
     id: "wallberg-chapel",
-    title: "Chapel on the Wallberg",
+    title: "Trekking in the German winter. A hiking culture different from what I knew, and another ecosystem for me.",
     label: "LANDSCAPES",
     alt: "A snowy path leading to a small wooden chapel on the Wallberg with mountains beyond.",
     src: "/images/photo-wallberg-chapel.jpg",
@@ -275,9 +275,9 @@ export const photos: Photo[] = [
   },
   {
     id: "green-ridge",
-    title: "Cloud on the green ridge",
+    title: "I traveled a lot through the Amazon. Here I captured the moment when Reventador volcano sends a plume of volcanic ash.",
     label: "LANDSCAPES",
-    alt: "A lush green tropical mountain ridge under blue sky with a cloud resting on the peak.",
+    alt: "A white plume of volcanic ash rising from Reventador behind a lush green forested ridge under a blue sky.",
     src: "/images/photo-green-ridge.jpg",
     width: 2000,
     height: 2667,
@@ -286,9 +286,9 @@ export const photos: Photo[] = [
   },
   {
     id: "volcano-dawn",
-    title: "Volcano at first light",
+    title: "I woke up at 5:30 am to go to the Amazon. On the way, Antisana says good morning.",
     label: "LANDSCAPES",
-    alt: "A snow-capped volcano at golden hour above grassy hills.",
+    alt: "Antisana, a snow-capped volcano at golden hour above grassy hills.",
     src: "/images/photo-volcano-dawn.jpg",
     width: 2000,
     height: 1500,
@@ -297,7 +297,7 @@ export const photos: Photo[] = [
   },
   {
     id: "andean-valley",
-    title: "Herd in the high valley",
+    title: "El Cabrerío. I have a lot of affection for this place, in the Cajón del Maipo in the Andes, near San José volcano, where they sell excellent cheese and there are good hot springs.",
     label: "LANDSCAPES",
     alt: "A rocky Andean valley with a herd driven on horseback under harsh midday light.",
     src: "/images/photo-andean-valley.jpg",
@@ -307,7 +307,7 @@ export const photos: Photo[] = [
   },
   {
     id: "cusco",
-    title: "Cusco from the hill",
+    title: "Cusco, my backpacking trip, walking without hurry.",
     label: "CITIES",
     alt: "Cusco seen from a green hillside, with red-tiled roofs filling the valley and mountains beyond.",
     src: "/images/photo-cusco.jpg",
@@ -318,7 +318,7 @@ export const photos: Photo[] = [
   },
   {
     id: "cumbaya-castle",
-    title: "Castle lit for the Cumbayá festival",
+    title: "Light up the castle. An Andean festival where the fireworks make you dance.",
     label: "CITIES",
     alt: "A wooden castle frame burning with fireworks and colored wheels during a night festival in Cumbayá.",
     src: "/images/photo-cumbaya-castle.jpg",
@@ -329,7 +329,7 @@ export const photos: Photo[] = [
   },
   {
     id: "isla-del-sol",
-    title: "Isla del Sol",
+    title: "Isla del Sol, the best place to disconnect and live without luxuries. I hope to return with my family, Kayla and Anello Sol.",
     label: "LANDSCAPES",
     alt: "Isla del Sol on Lake Titicaca, with green fields, a village, boats, and mountains under bright clouds.",
     src: "/images/photo-isla-del-sol.jpg",
@@ -340,7 +340,7 @@ export const photos: Photo[] = [
   },
   {
     id: "la-paz",
-    title: "La Paz from above",
+    title: "La Paz, my grandmother lived here and worked selling gold. I had many memories of her in this city, and I tried to visit the places where she had been.",
     label: "CITIES",
     alt: "The La Paz skyline rising from a steep valley, with roads, a bridge, and mountains under a blue sky.",
     src: "/images/photo-la-paz.jpg",
@@ -373,7 +373,7 @@ export const photos: Photo[] = [
   },
   {
     id: "amazon-boat",
-    title: "Traveling in the Amazon, that kid had a good view",
+    title: "Traveling in the Amazon, that kid had a good view.",
     label: "LANDSCAPES",
     alt: "A child in an orange life vest sitting at the bow of a boat on a wide Amazon river, facing the forested shore.",
     src: "/images/photo-amazon-boat.jpg",
