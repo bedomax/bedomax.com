@@ -191,7 +191,7 @@ About me page with personal information, skills, and experience.
 Portfolio of projects with descriptions and links.
 
 ### Blog (/blog)
-Blog with file-based CMS. Write posts in Markdown in `content/blog/` and push to GitHub.
+Blog with file-based CMS. Write one Markdown file per post in `content/blog/YYYY/MM/` and push to GitHub.
 
 ### Contact (/contact)
 Contact form and contact methods.
@@ -247,16 +247,17 @@ This project is private and personal.
 
 ## 📝 How to Add Blog Posts
 
-1. Create a new `.md` file in `content/blog/`:
+1. Create a new `.md` file in the year and month folder that matches the post date:
 ```bash
-touch content/blog/my-new-post.md
+mkdir -p content/blog/2026/12
+touch content/blog/2026/12/my-new-post.md
 ```
 
 2. Add frontmatter and content:
 ```markdown
 ---
 title: "My New Post"
-date: "2025-01-15"
+date: "2026-12-12"
 excerpt: "Brief description of the post"
 author: "Bedo"
 tags: ["JavaScript", "Tutorial"]
@@ -268,7 +269,7 @@ published: true
 
 3. Commit and push to GitHub:
 ```bash
-git add content/blog/my-new-post.md
+git add content/blog/2026/12/my-new-post.md
 git commit -m "feat: add new blog post"
 git push
 ```

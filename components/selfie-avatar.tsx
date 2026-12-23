@@ -5,7 +5,6 @@ import { useEffect, useState } from "react"
 
 const selfies = [
   "/images/selfie-original.jpg",
-  "/images/selfie-1.jpg",
   "/images/selfie-2.jpg",
   "/images/selfie-3.jpg",
   "/images/selfie-4.jpg",

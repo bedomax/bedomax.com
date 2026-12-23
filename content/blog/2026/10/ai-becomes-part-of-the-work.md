@@ -9,7 +9,7 @@ tags: ["Technology"]
 category: "Technology"
 minutes: 6
 note: "Sample article"
-published: true
+published: false
 ---
 
 Less about the tools. More about the decisions we make with them.

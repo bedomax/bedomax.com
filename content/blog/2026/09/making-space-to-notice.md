@@ -9,7 +9,7 @@ tags: ["Life"]
 category: "Life"
 minutes: 3
 note: "Sample article"
-published: true
+published: false
 ---
 
 Walking, taking photographs, and finding ideas away from the screen.
