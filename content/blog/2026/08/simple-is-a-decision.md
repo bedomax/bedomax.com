@@ -9,7 +9,7 @@ tags: ["Building"]
 category: "Building"
 minutes: 5
 note: "Sample article"
-published: true
+published: false
 ---
 
 On removing friction from products, code, and everyday work.

@@ -1,11 +1,13 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { useLocale } from "@/components/locale-provider"
 import type { BlogListItem } from "@/lib/blog"
 
 type Article = BlogListItem
+const BLOG_PAGE_SIZE = 5
 
 const socialLinks = [
   { name: "GITHUB", href: "https://github.com/bedomax" },
@@ -54,6 +56,30 @@ function groupByYearMonth(articles: Article[]) {
   return years
 }
 
+function TimelineItem({
+  children,
+  last = false,
+  tone,
+}: {
+  children: ReactNode
+  last?: boolean
+  tone: "year" | "month" | "post"
+}) {
+  const markerOffset = tone === "month" ? "mt-[10.5px]" : tone === "post" ? "mt-[8.5px]" : "mt-[4.5px]"
+  const lineStart = tone === "month" ? "top-[14px]" : tone === "post" ? "top-[12px]" : "top-[8px]"
+
+  return (
+    <div className={`relative grid grid-cols-[7px_minmax(0,1fr)] gap-x-5 ${last ? "" : tone === "post" ? "pb-12" : "pb-8"}`}>
+      {last ? null : <span className={`absolute bottom-0 left-[3px] w-px bg-white/25 ${lineStart}`} aria-hidden="true" />}
+      <span
+        className={`relative z-10 h-[7px] w-[7px] ${markerOffset} ${tone === "month" ? "bg-white/55" : "bg-brand-accent"}`}
+        aria-hidden="true"
+      />
+      <div className="min-w-0">{children}</div>
+    </div>
+  )
+}
+
 function ReadLink({ href, label }: { href: string; label: string }) {
   return (
     <Link href={href} className="group inline-flex flex-col gap-1">
@@ -66,9 +92,28 @@ function ReadLink({ href, label }: { href: string; label: string }) {
 export function BlogContent({ articles }: { articles: Article[] }) {
   const { locale, m } = useLocale()
   const copy = m.blog
-  const [filter, setFilter] = useState("all")
-  const [query, setQuery] = useState("")
-  const [archive, setArchive] = useState<string | null>(null)
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const filter = searchParams.get("category") || "all"
+  const archive = searchParams.get("month")
+  const queryParam = searchParams.get("q") || ""
+  const requestedPage = Math.max(1, Number(searchParams.get("page") || "1") || 1)
+  const [query, setQuery] = useState(queryParam)
+
+  useEffect(() => {
+    setQuery(queryParam)
+  }, [queryParam])
+
+  function updateParams(updates: Record<string, string | null>) {
+    const params = new URLSearchParams(searchParams.toString())
+    for (const [key, value] of Object.entries(updates)) {
+      if (!value) params.delete(key)
+      else params.set(key, value)
+    }
+    const next = params.toString()
+    router.replace(next ? `${pathname}?${next}` : pathname, { scroll: false })
+  }
 
   function textFor(article: Article) {
     const translated = copy.posts[article.slug as keyof typeof copy.posts]
@@ -124,7 +169,10 @@ export function BlogContent({ articles }: { articles: Article[] }) {
     return groups
   }, [])
   const visible = archive ? matching.filter((article) => article.date.startsWith(archive)) : matching
-  const groupedVisible = groupByYearMonth(visible)
+  const totalPages = Math.max(1, Math.ceil(visible.length / BLOG_PAGE_SIZE))
+  const page = Math.min(requestedPage, totalPages)
+  const pageItems = visible.slice((page - 1) * BLOG_PAGE_SIZE, page * BLOG_PAGE_SIZE)
+  const groupedVisible = groupByYearMonth(pageItems)
 
   function categoryName(id: string) {
     if (id in copy.filters) return copy.filters[id as keyof typeof copy.filters]
@@ -133,64 +181,73 @@ export function BlogContent({ articles }: { articles: Article[] }) {
 
   return (
     <main className="relative z-10">
-      <div className="px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[112px]">
-        <h1 className="mt-5 font-heading text-[42px] font-extrabold leading-[0.88] tracking-[-1.8px] sm:text-[60px] lg:mt-6 lg:text-[82px] lg:leading-[70px] lg:tracking-[-3.8px]">
+      <div className="px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[96px]">
+        <div className="mt-5 lg:mt-6">
+          <p className="font-sans text-xs font-medium tracking-[2.35px] sm:text-sm">{copy.eyebrow}</p>
+          <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
+        </div>
+        <h1 className="mt-4 font-heading text-[42px] font-extrabold leading-[0.95] tracking-[-1.6px] sm:text-[60px] lg:text-[82px] lg:leading-[0.94] lg:tracking-[-3.2px]">
           {copy.title.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h1>
-        <p className="mt-2 max-w-[640px] font-serif text-[22px] leading-[1.15] tracking-[-0.3px] sm:text-[28px] lg:text-[32px] lg:leading-[36px] lg:tracking-[-0.45px]">
-          <span className="lg:block">{copy.intro[0]}</span>
-          <span className="lg:block">{copy.intro[1]}</span>
+        <p className="mt-3 max-w-[40rem] font-serif text-[20px] leading-[1.45] sm:text-[22px] lg:text-[24px] lg:leading-[1.45]">
+          {copy.intro[0]}
+          {copy.intro[1]}
         </p>
 
       </div>
 
-      <div className="px-4 pb-6 pt-4 sm:px-6 lg:pl-12 lg:pr-[200px]">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+      <div className="px-4 pb-6 pt-8 sm:px-6 lg:pl-12 lg:pr-[200px] lg:pt-12">
+        <div className="flex flex-col gap-10 xl:flex-row xl:items-start xl:justify-between xl:gap-16">
           <div className="min-w-0 flex-1">
-        {visible.length > 0 ? (
-          <div className="flex flex-col gap-12">
-            {groupedVisible.map((yearGroup) => (
+        {pageItems.length > 0 ? (
+          <div>
+            {groupedVisible.map((yearGroup, yearIndex) => (
               <section key={yearGroup.year} aria-labelledby={`blog-year-${yearGroup.year}`}>
-                <h2
-                  id={`blog-year-${yearGroup.year}`}
-                  className="font-sans text-xs font-bold tracking-[2.4px]"
-                >
-                  {yearGroup.year}
-                </h2>
-                <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
-                <div className="mt-8 flex flex-col gap-10">
-                  {yearGroup.months.map((monthGroup) => (
-                    <section key={monthGroup.key} aria-labelledby={`blog-month-${monthGroup.key}`}>
+                <TimelineItem tone="year">
+                  <h2 id={`blog-year-${yearGroup.year}`} className="font-sans text-xs font-bold tracking-[2.4px]">
+                    {yearGroup.year}
+                  </h2>
+                </TimelineItem>
+                {yearGroup.months.map((monthGroup, monthIndex) => (
+                  <section key={monthGroup.key} aria-labelledby={`blog-month-${monthGroup.key}`}>
+                    <TimelineItem tone="month">
                       <h3
                         id={`blog-month-${monthGroup.key}`}
-                        className="mb-6 font-serif text-[22px] leading-7 tracking-[-0.2px] sm:text-[26px]"
+                        className="font-serif text-[22px] leading-7 tracking-[-0.2px] sm:text-[26px]"
                       >
                         {monthName(`${monthGroup.key}-01`, locale)}
                       </h3>
-                      <div className="flex flex-col gap-10">
-                        {monthGroup.articles.map((article) => {
-                          const text = textFor(article)
-                          const featured = article.featured
-                          return (
-                            <article key={article.slug}>
+                    </TimelineItem>
+                    <ol>
+                      {monthGroup.articles.map((article, articleIndex) => {
+                        const text = textFor(article)
+                        const featured = article.featured
+                        const last =
+                          yearIndex === groupedVisible.length - 1 &&
+                          monthIndex === yearGroup.months.length - 1 &&
+                          articleIndex === monthGroup.articles.length - 1
+                        return (
+                          <li key={article.slug}>
+                            <TimelineItem tone="post" last={last}>
+                            <article>
                               {featured ? (
                                 <p className="mb-2 font-sans text-[13px] font-bold tracking-[2.5px] text-brand-accent">
                                   {copy.featured}
                                 </p>
                               ) : null}
-                              <p className="font-sans text-xs tracking-[1.4px]">
+                              <p className="font-serif text-[15px] leading-6 text-white/80">
                                 <time dateTime={article.date}>{formatPostDate(article.date, locale)}</time>
                                 {` · ${text.category} · ${article.minutes} ${copy.readTime}`}
                               </p>
                               <h4
                                 className={
                                   featured
-                                    ? "mt-1.5 font-heading text-[32px] font-extrabold leading-[1.05] tracking-[-0.8px] sm:text-[40px] lg:text-[51px] lg:leading-[49px] lg:tracking-[-1.85px]"
-                                    : "mt-1.5 font-heading text-[26px] font-extrabold leading-[1.15] tracking-[-0.5px] sm:text-[32px] sm:leading-[37px] sm:tracking-[-0.75px]"
+                                    ? "mt-3 font-heading text-[32px] font-extrabold leading-[1.08] tracking-[-0.8px] sm:text-[42px] lg:text-[52px] lg:tracking-[-1.6px]"
+                                    : "mt-2 font-heading text-[28px] font-extrabold leading-[1.08] tracking-[-0.6px] sm:text-[36px] sm:tracking-[-0.9px]"
                                 }
                               >
                                 <Link href={`/blog/${article.slug}`} className="transition-opacity hover:opacity-80">
@@ -206,8 +263,8 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                               <p
                                 className={
                                   featured
-                                    ? "mt-1.5 max-w-[820px] font-serif text-[20px] leading-[1.2] tracking-[-0.2px] sm:text-[23px] lg:text-[27px] lg:leading-[31px] lg:tracking-[-0.32px]"
-                                    : "mt-1.5 font-serif text-[18px] leading-[1.25] sm:text-[23px] sm:leading-[28px] sm:tracking-[-0.12px]"
+                                    ? "mt-3 max-w-[40rem] font-serif text-[20px] leading-[1.45] sm:text-[22px]"
+                                    : "mt-3 max-w-[40rem] font-serif text-[18px] leading-[1.45] sm:text-[20px]"
                                 }
                               >
                                 {featured
@@ -218,40 +275,68 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                                     ))
                                   : text.excerpt}
                               </p>
-                              <div className="mt-2">
+                              <div className="mt-4">
                                 <ReadLink href={`/blog/${article.slug}`} label={featured ? copy.readStory : copy.readMore} />
                               </div>
                             </article>
-                          )
-                        })}
-                      </div>
-                    </section>
-                  ))}
-                </div>
+                            </TimelineItem>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  </section>
+                ))}
               </section>
             ))}
           </div>
         ) : (
           <p className="font-serif text-[23px] leading-7">{copy.empty}</p>
         )}
+        {totalPages > 1 ? (
+          <nav className="mt-16 flex flex-wrap items-center gap-6" aria-label={copy.pagination}>
+            <button
+              type="button"
+              disabled={page <= 1}
+              onClick={() => updateParams({ page: page <= 2 ? null : String(page - 1) })}
+              className="font-sans text-[15px] font-bold leading-6 disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+            >
+              {copy.previous}
+            </button>
+            <p className="font-serif text-[17px] leading-6">
+              {copy.page} {page} / {totalPages}
+            </p>
+            <button
+              type="button"
+              disabled={page >= totalPages}
+              onClick={() => updateParams({ page: String(page + 1) })}
+              className="font-sans text-[15px] font-bold leading-6 disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+            >
+              {copy.next}
+            </button>
+          </nav>
+        ) : null}
           </div>
 
-          <aside className="w-full shrink-0 max-lg:order-first lg:sticky lg:top-28 lg:w-56">
+          <aside className="w-full shrink-0 xl:sticky xl:top-28 xl:w-56">
             <form role="search" onSubmit={(event) => event.preventDefault()}>
-              <label className="flex items-center gap-2 text-white">
+              <label className="flex items-center gap-2 border border-white/25 bg-white/10 px-3 py-2.5 text-white">
                 <img src="/icons/search.svg" alt="" width={22} height={22} />
                 <input
                   type="search"
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={(event) => {
+                    const value = event.target.value
+                    setQuery(value)
+                    updateParams({ q: value.trim() ? value : null, page: null })
+                  }}
                   placeholder={copy.search}
                   aria-label={copy.searchLabel}
-                  className="w-full bg-transparent font-serif text-[17px] leading-6 text-white placeholder:text-white focus:outline-none"
+                  className="w-full bg-transparent font-serif text-[17px] leading-6 text-white placeholder:text-white/70 focus:outline-none"
                 />
               </label>
             </form>
 
-            <nav className="mt-8" aria-labelledby="blog-categories">
+            <nav className="mt-8 hidden lg:block" aria-labelledby="blog-categories">
             <h2 id="blog-categories" className="font-sans text-xs font-bold tracking-[2.4px]">{copy.categories}</h2>
             <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
             <ul className="mt-5 flex flex-col gap-3">
@@ -259,7 +344,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                 <button
                   type="button"
                   aria-pressed={filter === "all"}
-                  onClick={() => setFilter("all")}
+                  onClick={() => updateParams({ category: null, page: null })}
                   className="flex flex-col items-start gap-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                 >
                   <span className={`whitespace-nowrap ${filter === "all" ? "font-sans text-[15px] font-bold leading-6" : "font-serif text-[17px] leading-6"}`}>
@@ -275,7 +360,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                     <button
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => setFilter(selected ? "all" : item.id)}
+                      onClick={() => updateParams({ category: selected ? null : item.id, page: null })}
                       className="flex flex-col items-start gap-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                     >
                       <span className={`whitespace-nowrap ${selected ? "font-sans text-[15px] font-bold leading-6" : "font-serif text-[17px] leading-6"}`}>
@@ -290,7 +375,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
             </ul>
             </nav>
 
-            <nav className="mt-10" aria-labelledby="blog-archives">
+            <nav className="mt-10 hidden lg:block" aria-labelledby="blog-archives">
             <h2 id="blog-archives" className="font-sans text-xs font-bold tracking-[2.4px]">{copy.archives}</h2>
             <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
             <div className="mt-5 flex flex-col gap-6">
@@ -307,7 +392,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                             type="button"
                             aria-pressed={selected}
                             aria-label={archiveTitle(`${month.key}-01`, locale)}
-                            onClick={() => setArchive(selected ? null : month.key)}
+                            onClick={() => updateParams({ month: selected ? null : month.key, page: null })}
                             className="flex flex-col items-start gap-1 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                           >
                             <span className={`whitespace-nowrap ${selected ? "font-sans text-[15px] font-bold leading-6" : "font-serif text-[17px] leading-6"}`}>

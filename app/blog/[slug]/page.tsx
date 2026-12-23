@@ -20,9 +20,11 @@ const socialLinks = [
 ]
 
 function formatDate(date: string, locale: "en" | "es") {
-  return new Date(`${date.slice(0, 10)}T00:00:00`)
-    .toLocaleDateString(locale === "es" ? "es-CL" : "en-US", { month: "long", day: "numeric", year: "numeric" })
-    .toUpperCase()
+  return new Date(`${date.slice(0, 10)}T00:00:00`).toLocaleDateString(locale === "es" ? "es-CL" : "en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  })
 }
 
 export const dynamicParams = false
@@ -88,7 +90,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       ? blog.filters[post.category as keyof typeof blog.filters]
       : post.categoryLabel
   const titleLines = spanish ? post.titleLinesEs || translated?.lines : post.titleLines
-  const excerptLines = spanish ? post.excerptLinesEs || translated?.excerptLines : post.excerptLines
   const title = spanish ? post.titleEs || translated?.title || post.title : post.title
   const excerpt = spanish ? post.excerptEs || translated?.excerpt || post.excerpt : post.excerpt
   const note = spanish ? post.noteEs || post.note : post.note
@@ -134,8 +135,8 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
 
-      <article className="relative z-10 px-4 pt-4 sm:px-6 lg:px-12 lg:pt-[104px]">
-        <header className="mt-5 lg:mt-6">
+      <article className="relative z-10 px-4 pt-4 sm:px-6 lg:pl-12 lg:pr-[200px] lg:pt-[136px]">
+        <header className="mt-5 lg:mt-8">
           <nav aria-label="Breadcrumb">
             <Link href="/blog" className="inline-flex flex-col gap-1">
               <span className="font-sans text-[15px] font-bold leading-5">{blog.back}</span>
@@ -143,12 +144,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </Link>
           </nav>
 
-          <p className="mt-4 font-sans text-xs tracking-[1.8px]">
-            {String(category).toUpperCase()} · <time dateTime={post.date}>{formatDate(post.date, locale)}</time> ·{" "}
-            {post.minutes} {blog.min}
-          </p>
-
-          <h1 className="mt-2 max-w-[820px] font-heading text-[36px] font-extrabold leading-[0.96] tracking-[-1.2px] sm:text-[48px] lg:text-[56px] lg:leading-[52px] lg:tracking-[-2px]">
+          <h1 className="mt-5 max-w-[52rem] font-heading text-[36px] font-extrabold leading-[1.05] tracking-[-1.2px] sm:text-[52px] lg:text-[64px] lg:leading-[1.02] lg:tracking-[-2px]">
             {titleLines ? (
               titleLines.map((line) => (
                 <span key={line} className="block">
@@ -160,19 +156,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             )}
           </h1>
 
-          <p className="mt-3 max-w-[760px] font-serif text-[20px] leading-[1.2] tracking-[-0.2px] sm:text-[24px] lg:text-[27px] lg:leading-[31px] lg:tracking-[-0.32px]">
-            {excerptLines ? (
-              excerptLines.map((line) => (
-                <span key={line} className="lg:block">
-                  {line.endsWith(",") ? `${line} ` : line}
-                </span>
-              ))
-            ) : (
-              excerpt
-            )}
+          <p className="mt-4 font-serif text-[16px] leading-6 text-white/80">
+            {category} · <time dateTime={post.date}>{formatDate(post.date, locale)}</time> · {post.minutes} {blog.min}
           </p>
 
-          <p className="mt-4 font-sans text-[15px] font-bold leading-5">
+          <p className="mt-3 font-serif text-[16px] leading-6">
             {blog.by}{" "}
             <Link href="/about" rel="author" className="underline decoration-brand-accent underline-offset-4">
               {post.author || "Bedo"}
@@ -182,11 +170,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         </header>
 
         <div
-          className="article-body mt-6 max-w-[820px] font-serif text-[18px] leading-[28px] lg:text-[20px] lg:leading-[30px]
-            [&_p]:mb-5
-            [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:text-[26px] [&_h2]:font-extrabold [&_h2]:leading-tight [&_h2]:tracking-[-0.4px] sm:[&_h2]:text-[30px]
-            [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-bold
-            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[30px]
+          className="article-body mt-8 max-w-[52rem] font-serif text-[19px] leading-[1.65] lg:text-[21px] lg:leading-[1.65]
+            [&_p]:mb-6
+            [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-heading [&_h2]:text-[26px] [&_h2]:font-extrabold [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.4px] sm:[&_h2]:text-[30px]
+            [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-bold
+            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[1.45]
             [&_figure]:my-6
             [&_img]:h-auto [&_img]:w-full
             [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5
@@ -200,7 +188,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
       </article>
 
-      <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12">
+      <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pl-12 lg:pr-[200px]">
         <Link href="/" className="font-sans text-xs">
           @bedomax
         </Link>

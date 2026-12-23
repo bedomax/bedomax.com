@@ -16,6 +16,8 @@ const navHrefs = [
   { key: "contact", href: "/contact" },
 ] as const
 
+const blogCategoryIds = ["building", "technology", "life"] as const
+
 type HeaderProps = {
   overlay?: boolean
 }
@@ -53,10 +55,17 @@ export function Header({ overlay = false }: HeaderProps) {
   const pathname = usePathname()
   const { m } = useLocale()
   const [open, setOpen] = useState(false)
+  const [category, setCategory] = useState<string | null>(null)
   const navItems = navHrefs.map((item) => ({ ...item, name: m.nav[item.key] }))
+  const blogCategories = blogCategoryIds.map((id) => ({
+    id,
+    href: `/blog?category=${id}`,
+    name: m.blog.filters[id],
+  }))
 
   useEffect(() => {
     setOpen(false)
+    setCategory(new URLSearchParams(window.location.search).get("category"))
   }, [pathname])
 
   useEffect(() => {
@@ -78,10 +87,12 @@ export function Header({ overlay = false }: HeaderProps) {
   return (
     <header
       className={`z-50 flex items-start justify-between gap-4 px-4 pt-6 sm:px-6 sm:pt-8 md:px-14 ${
-        overlay ? "relative lg:absolute lg:inset-x-0 lg:top-0 lg:py-0 lg:pl-[70px] lg:pr-[61px] lg:pt-[31px]" : "relative"
+        overlay
+          ? "relative lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:py-0 lg:pl-[70px] lg:pr-[61px] lg:pt-[31px]"
+          : "relative"
       }`}
     >
-      <Link href="/" className="relative z-50 flex shrink-0 items-end gap-[3px]">
+      <Link href="/" className="relative z-50 flex shrink-0 items-end gap-[3px] lg:pointer-events-auto">
         <Image
           src="/images/logo-icon.svg"
           alt="Bedomax logo"
@@ -93,7 +104,7 @@ export function Header({ overlay = false }: HeaderProps) {
         <span className="text-sm text-white/[0.86]">@bedomax</span>
       </Link>
 
-      <div className="hidden flex-col items-end lg:flex">
+      <div className="hidden flex-col items-end lg:pointer-events-auto lg:flex">
       <nav aria-label="Main navigation" className="flex flex-col items-end gap-y-[15px] pt-5">
         {navItems.map((item, index) => {
           const isActive = isCurrent(pathname, item.href)
@@ -121,14 +132,17 @@ export function Header({ overlay = false }: HeaderProps) {
       </div>
       </div>
 
-      <div className="relative z-50 flex items-center gap-3 lg:hidden">
+      <div className="relative z-50 flex items-center gap-3 lg:pointer-events-auto lg:hidden">
         <LanguageSwitch />
       <button
         type="button"
         className="relative z-50 flex h-11 w-11 items-center justify-center text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent lg:hidden"
         aria-expanded={open}
         aria-controls="mobile-navigation"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          setCategory(new URLSearchParams(window.location.search).get("category"))
+          setOpen((value) => !value)
+        }}
       >
         <span className="sr-only">{open ? m.nav.close : m.nav.open}</span>
         <span className="flex w-6 flex-col gap-1.5" aria-hidden="true">
@@ -145,18 +159,44 @@ export function Header({ overlay = false }: HeaderProps) {
             {navItems.map((item) => {
               const isActive = isCurrent(pathname, item.href)
               return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className="group relative py-2 text-right font-sans text-sm font-medium tracking-[2px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                  onClick={() => setOpen(false)}
-                >
-                  {item.name}
-                  <span
-                    className={`absolute bottom-1 right-0 h-1 w-16 bg-brand-accent ${isActive ? "opacity-100" : "opacity-0"}`}
-                  />
-                </Link>
+                <div key={item.name} className="flex flex-col items-end">
+                  <Link
+                    href={item.href}
+                    aria-current={isActive && !(item.key === "blog" && category) ? "page" : undefined}
+                    className="group relative py-2 text-right font-sans text-sm font-medium tracking-[2px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                    onClick={() => setOpen(false)}
+                  >
+                    {item.name}
+                    <span
+                      className={`absolute bottom-1 right-0 h-1 w-16 bg-brand-accent ${
+                        isActive && !(item.key === "blog" && category) ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
+                  </Link>
+                  {item.key === "blog" ? (
+                    <div className="mb-1 flex flex-col items-end gap-1">
+                      {blogCategories.map((entry) => {
+                        const selected = pathname.startsWith("/blog") && category === entry.id
+                        return (
+                          <Link
+                            key={entry.id}
+                            href={entry.href}
+                            aria-current={selected ? "page" : undefined}
+                            className="group relative py-1 text-right font-sans text-xs font-medium tracking-[1.6px] text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                            onClick={() => setOpen(false)}
+                          >
+                            {entry.name}
+                            <span
+                              className={`absolute bottom-0 right-0 h-0.5 w-10 bg-brand-accent ${
+                                selected ? "opacity-100" : "opacity-0"
+                              }`}
+                            />
+                          </Link>
+                        )
+                      })}
+                    </div>
+                  ) : null}
+                </div>
               )
             })}
             <div className="mt-6">

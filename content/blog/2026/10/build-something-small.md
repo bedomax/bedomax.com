@@ -23,7 +23,7 @@ minutes: 5
 featured: true
 note: "Sample article · Illustrative photographs"
 noteEs: "Artículo de muestra · Fotos ilustrativas"
-published: true
+published: false
 ---
 
 There is a moment in every project when the idea becomes bigger than the problem. The feature list grows. The roadmap fills up. And the first useful version starts to feel further away.
