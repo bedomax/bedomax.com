@@ -177,7 +177,7 @@ export const photos: Photo[] = [
   },
   {
     id: "napoli-street",
-    title: "Street in Naples",
+    title: "Street in Naples. After climbing, or before, we would go into the city for coffee or to buy a pizza or calzone.",
     label: "CITIES",
     alt: "A narrow Naples street lined with shops, flags, and blue Napoli banners.",
     src: "/images/photo-napoli-street.jpg",
