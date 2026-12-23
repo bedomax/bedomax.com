@@ -57,7 +57,7 @@ The site has two goals:
 ```
 app/            # App Router pages: /, /about, /projects, /blog, /contact
 components/     # header, footer, hero, theme-provider
-content/blog/   # Markdown blog posts (frontmatter: title, date, excerpt, tags, published)
+content/blog/   # Markdown blog posts in YYYY/MM/ (frontmatter: title, date, excerpt, tags, published)
 lib/            # blog.ts (post loading), seo.ts, utils.ts
 public/         # static assets
 ```
@@ -74,7 +74,7 @@ npm run lint    # lint
 
 - Keep the design **minimalist** — resist adding visual complexity, animations, or extra UI libraries.
 - All user-facing copy must exist in **both English and Spanish** once i18n is in place.
-- Blog posts live in `content/blog/*.md` with frontmatter (`title`, `date`, `excerpt`, `author`, `tags`, `published`).
+- Blog posts live in `content/blog/YYYY/MM/*.md` with frontmatter (`title`, `date`, `excerpt`, `author`, `tags`, `published`). The year and month folders must match the post date. The filename is the `/blog/[slug]` URL.
 - Preserve SEO setup: metadata, sitemap, robots, Open Graph (see `lib/seo.ts`, `app/sitemap.ts`).
 - Prefer server components and SSG; the site should stay fast and static where possible.
 

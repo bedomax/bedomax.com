@@ -77,7 +77,7 @@ bedomax.com/
 ## 📝 Blog System
 
 ### How it works
-1. Posts are written in Markdown in `content/blog/`
+1. Posts are written in Markdown in `content/blog/YYYY/MM/`
 2. File name becomes the URL slug (e.g., `hello-world.md` → `/blog/hello-world`)
 3. Each post has YAML frontmatter with metadata
 4. Posts are read from filesystem at build time (SSG)
@@ -85,12 +85,13 @@ bedomax.com/
 
 ### Creating a new post
 ```bash
-# 1. Create file in content/blog/
-touch content/blog/my-new-post.md
+# 1. Create file in the matching year and month folder
+mkdir -p content/blog/2026/12
+touch content/blog/2026/12/my-new-post.md
 
 # 2. Add frontmatter and content
 # 3. Commit and push to GitHub
-git add content/blog/my-new-post.md
+git add content/blog/2026/12/my-new-post.md
 git commit -m "feat: add new blog post"
 git push
 

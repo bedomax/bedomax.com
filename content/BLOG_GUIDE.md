@@ -1,6 +1,6 @@
-# 📝 Blog Posts Guide
+# Blog Posts Guide
 
-This guide will help you create and publish blog posts.
+Each post is one Markdown file under `content/blog/YYYY/MM/`. The year and month folders must match the post date. The filename is the public URL.
 
 ## Post Structure
 
@@ -9,103 +9,69 @@ Each post must have YAML frontmatter at the beginning:
 ```markdown
 ---
 title: "Your post title"
-date: "2025-01-15"
+titleEs: "El título en español"
+date: "2026-12-12"
 excerpt: "Brief description of the post (for SEO and listings)"
-author: "Your name"
-tags: ["Tag1", "Tag2", "Tag3"]
+excerptEs: "El mismo resumen en español."
+author: "Bedo"
+category: "Building"
 published: true
 ---
 
-# Your content here...
+Write the post in Markdown. Start headings at ##.
+
+<!-- es -->
+
+El cuerpo en español va después de este comentario.
 ```
 
 ## Frontmatter Fields
 
-- **title** (required): Post title
+- **title** (required): Post title in English
+- **titleEs** (optional): Post title in Spanish
 - **date** (required): Date in YYYY-MM-DD format
 - **excerpt** (required): Brief summary for SEO and cards
+- **excerptEs** (optional): Summary in Spanish
 - **author** (optional): Author name
-- **tags** (optional): Array of tags/categories
+- **category** (optional): Building, Technology, Life, or a new label
+- **tags** (optional): Array of tags
 - **image** (optional): Featured image URL
-- **published** (optional): true/false - Defaults to true
-
-## Supported Markdown Syntax
-
-### Headings
-```markdown
-# H1
-## H2
-### H3
-```
-
-### Text
-```markdown
-**bold**
-*italic*
-`inline code`
-```
-
-### Lists
-```markdown
-- Item 1
-- Item 2
-
-1. Item 1
-2. Item 2
-```
-
-### Code
-````markdown
-```typescript
-const hello = "world"
-```
-````
-
-### Links and Images
-```markdown
-[link text](https://url.com)
-![alt text](image-url.jpg)
-```
-
-### Quotes
-```markdown
-> This is a quote
-```
+- **published** (optional): true/false. Defaults to true
+- **featured** (optional): true marks the story on the index
 
 ## Publishing Workflow
 
-1. **Create the file**:
+1. **Create the file** in the matching year and month folder:
+
 ```bash
-touch content/blog/my-new-post.md
+mkdir -p content/blog/2026/12
+touch content/blog/2026/12/my-new-post.md
 ```
 
-2. **Write your content** with frontmatter
+2. **Write your content** with frontmatter. Keep `date` in the same year and month as the folder.
 
 3. **Test locally**:
+
 ```bash
-npm run dev
-# Visit http://localhost:3000/blog
+npm run dev -- -p 3002
+# Visit http://localhost:3002/blog
 ```
 
 4. **Publish**:
+
 ```bash
-git add content/blog/my-new-post.md
+git add content/blog/2026/12/my-new-post.md
 git commit -m "feat: add new blog post - my-new-post"
 git push
 ```
 
-5. **Vercel automatically deploys** ✨
+5. **Vercel automatically deploys**
 
 ## Tips
 
 - File name becomes the URL (e.g., `hello-world.md` → `/blog/hello-world`)
 - Use descriptive names without spaces (use hyphens)
-- Posts with `published: false` won't show in production
-- You can use HTML inside Markdown if you need more control
-- Images can be uploaded to `/public/blog/` and referenced as `/blog/image.jpg`
-
-## Examples
-
-Check the example posts in this folder:
-- `ejemplo-post.md` - Shows all Markdown features
-- `bienvenida.md` - Simple welcome post
+- Keep each slug unique across the whole blog
+- Posts with `published: false` stay out of the site, sitemap, and feed
+- Images can be uploaded to `/public/` and referenced from the post
+- See [content/blog/README.md](./blog/README.md) for the current frontmatter example

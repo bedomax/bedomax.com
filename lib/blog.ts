@@ -10,6 +10,14 @@ import rehypeStringify from "rehype-stringify"
 
 const postsDirectory = path.join(process.cwd(), "content/blog")
 const localeMarker = "<!-- es -->"
+const yearPattern = /^\d{4}$/
+const monthPattern = /^(0[1-9]|1[0-2])$/
+const slugPattern = /^[a-z0-9-]+$/
+
+interface PostFile {
+  slug: string
+  relativePath: string
+}
 
 const articleSchema = {
   ...defaultSchema,
@@ -113,34 +121,75 @@ async function renderMarkdown(markdown: string) {
   return String(file)
 }
 
-function listFiles() {
-  if (!fs.existsSync(postsDirectory)) return []
-  return fs
-    .readdirSync(postsDirectory)
-    .filter((fileName) => fileName.endsWith(".md") && !fileName.startsWith("README"))
+function folderMatchesDate(relativePath: string, date: string) {
+  const [year, month] = relativePath.split(path.sep)
+  return Boolean(year && month && date.startsWith(`${year}-${month}`))
 }
 
-function readFrontmatter(fileName: string) {
-  const slug = fileName.replace(/\.md$/, "")
-  const raw = fs.readFileSync(path.join(postsDirectory, fileName), "utf8")
+function listFiles(): PostFile[] {
+  if (!fs.existsSync(postsDirectory)) return []
+
+  const files: PostFile[] = []
+  const years = fs.readdirSync(postsDirectory, { withFileTypes: true })
+
+  for (const yearEntry of years) {
+    if (!yearEntry.isDirectory() || !yearPattern.test(yearEntry.name)) continue
+    const yearPath = path.join(postsDirectory, yearEntry.name)
+    const months = fs.readdirSync(yearPath, { withFileTypes: true })
+
+    for (const monthEntry of months) {
+      if (!monthEntry.isDirectory() || !monthPattern.test(monthEntry.name)) continue
+      const monthPath = path.join(yearPath, monthEntry.name)
+      const monthFiles = fs.readdirSync(monthPath, { withFileTypes: true })
+
+      for (const fileEntry of monthFiles) {
+        if (!fileEntry.isFile() || !fileEntry.name.endsWith(".md")) continue
+        const slug = fileEntry.name.replace(/\.md$/, "")
+        if (!slugPattern.test(slug)) continue
+        files.push({
+          slug,
+          relativePath: path.join(yearEntry.name, monthEntry.name, fileEntry.name),
+        })
+      }
+    }
+  }
+
+  const seen = new Map<string, string>()
+  for (const file of files) {
+    const previous = seen.get(file.slug)
+    if (previous) {
+      throw new Error(`Duplicate blog slug "${file.slug}" in ${previous} and ${file.relativePath}`)
+    }
+    seen.set(file.slug, file.relativePath)
+  }
+
+  return files
+}
+
+function findFileBySlug(slug: string) {
+  return listFiles().find((file) => file.slug === slug) || null
+}
+
+function readFrontmatter(file: PostFile) {
+  const raw = fs.readFileSync(path.join(postsDirectory, file.relativePath), "utf8")
   const { data, content } = matter(raw)
   const bodies = splitBodies(content)
   const categoryLabel = String(data.category || data.tags?.[0] || "Notes")
   const date = asDate(data.date)
 
   return {
-    slug,
+    slug: file.slug,
     data,
     bodies,
     date,
     categoryLabel,
     category: categoryId(categoryLabel) || "notes",
-    published: data.published !== false && Boolean(date),
+    published: data.published !== false && Boolean(date) && folderMatchesDate(file.relativePath, date),
   }
 }
 
-function toListItem(fileName: string): BlogListItem | null {
-  const post = readFrontmatter(fileName)
+function toListItem(file: PostFile): BlogListItem | null {
+  const post = readFrontmatter(file)
   if (!post.published) return null
 
   return {
@@ -166,18 +215,18 @@ export async function getAllPosts(): Promise<BlogListItem[]> {
   return listFiles()
     .map(toListItem)
     .filter((post): post is BlogListItem => post !== null)
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug.localeCompare(b.slug)))
 }
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
-  if (!/^[a-z0-9-]+$/i.test(slug)) return null
-  const fileName = `${slug}.md`
-  if (!listFiles().includes(fileName)) return null
+  if (!slugPattern.test(slug)) return null
+  const file = findFileBySlug(slug)
+  if (!file) return null
 
-  const post = readFrontmatter(fileName)
+  const post = readFrontmatter(file)
   if (!post.published) return null
 
-  const item = toListItem(fileName)
+  const item = toListItem(file)
   if (!item) return null
 
   return {
