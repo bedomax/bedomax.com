@@ -5,24 +5,23 @@ import { Header } from "@/components/header"
 import { ContactForm } from "@/components/contact-form"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
+import { socialMetadata } from "@/lib/seo"
+
+const title = "Contact Me to Work Together"
+const description =
+  "Have a project in mind, a question, or something to share? Write by email, WhatsApp, or the contact form, and let's work together on your next product."
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Have a project in mind, a question, or just something to share? Send a note.",
+  title,
+  description,
   alternates: {
     canonical: "/contact",
   },
-  openGraph: {
-    title: "Contact | Bedo - Software Engineer",
-    description: "Have a project in mind, a question, or just something to share? Send a note.",
+  ...socialMetadata({
+    title: `${title} | Bedo - Software Engineer`,
+    description,
     url: "/contact",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact | Bedo - Software Engineer",
-    description: "Have a project in mind, a question, or just something to share? Send a note.",
-  },
+  }),
 }
 
 const elsewhere = [

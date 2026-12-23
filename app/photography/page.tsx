@@ -1,34 +1,31 @@
 import { Metadata } from "next"
 import { Header } from "@/components/header"
 import { PhotographyContent } from "@/components/photography-content"
-import { getPhotoPage, PHOTO_PAGE_SIZE } from "@/lib/photography"
+import { photos } from "@/lib/photography"
+import { socialMetadata } from "@/lib/seo"
+
+const title = "Mountain and City Photography"
+const description =
+  "Photographs from mountains, cities, and travel. Pause to keep the moment, open a photo to read the story behind it, and follow more work on Instagram."
 
 export const metadata: Metadata = {
-  title: "Photography",
-  description: "Pause to keep the moment.",
+  title,
+  description,
   alternates: {
     canonical: "/photography",
   },
-  openGraph: {
-    title: "Photography | Bedo - Software Engineer",
-    description: "Pause to keep the moment.",
+  ...socialMetadata({
+    title: `${title} | Bedo - Software Engineer`,
+    description,
     url: "/photography",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Photography | Bedo - Software Engineer",
-    description: "Pause to keep the moment.",
-  },
+  }),
 }
 
 export default function PhotographyPage() {
-  const initialPage = getPhotoPage("all", 0, PHOTO_PAGE_SIZE)
-
   return (
     <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
       <Header overlay />
-      <PhotographyContent initialPage={initialPage} />
+      <PhotographyContent photos={photos} />
     </div>
   )
 }

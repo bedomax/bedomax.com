@@ -201,7 +201,11 @@ export function PhotoLightbox({
         <span className="h-1 w-14 bg-brand-accent" aria-hidden="true" />
       </Link>
 
-      <figure className="mx-auto mt-8 flex w-full max-w-full flex-col items-center gap-4 lg:max-w-[min(1100px,calc(100vw-11rem))]">
+      <h1 className="mx-auto mt-6 max-w-[40rem] text-center font-heading text-[28px] font-extrabold leading-tight tracking-[-0.6px] text-white sm:text-[36px]">
+        {text.seoTitle}
+      </h1>
+
+      <figure className="mx-auto mt-6 flex w-full max-w-full flex-col items-center gap-4 lg:max-w-[min(1100px,calc(100vw-11rem))]">
         {image}
         <figcaption className="max-w-[40rem] text-center font-serif text-base leading-6 text-white sm:text-lg">
           {caption}

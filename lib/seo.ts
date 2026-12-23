@@ -3,6 +3,53 @@
  * Helper functions for SEO and structured data
  */
 
+import { DEFAULT_OG_IMAGE } from "@/lib/site"
+
+type SocialImage = {
+  url: string
+  width?: number
+  height?: number
+  alt?: string
+}
+
+export function clipMeta(text: string, max = 160) {
+  const value = text.trim().replace(/\s+/g, " ")
+  if (value.length <= max) return value
+  const sliced = value.slice(0, max - 1)
+  const lastSpace = sliced.lastIndexOf(" ")
+  return `${(lastSpace > 80 ? sliced.slice(0, lastSpace) : sliced).trim()}…`
+}
+
+export function socialMetadata({
+  title,
+  description,
+  url,
+  type = "website",
+  images = [DEFAULT_OG_IMAGE],
+}: {
+  title: string
+  description: string
+  url: string
+  type?: "website" | "article"
+  images?: SocialImage[]
+}) {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      type,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: images.map((image) => image.url),
+    },
+  }
+}
+
 export interface PersonSchema {
   "@context": string
   "@type": string
@@ -86,5 +133,39 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
       name: item.name,
       item: item.url,
     })),
+  }
+}
+
+export function generateImageObjectSchema({
+  name,
+  description,
+  url,
+  contentUrl,
+  width,
+  height,
+  datePublished,
+}: {
+  name: string
+  description: string
+  url: string
+  contentUrl: string
+  width: number
+  height: number
+  datePublished?: string
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ImageObject",
+    name,
+    description,
+    url,
+    contentUrl,
+    width,
+    height,
+    ...(datePublished && { datePublished }),
+    author: {
+      "@type": "Person",
+      name: "Bedo Maximiliano Cáceres",
+    },
   }
 }

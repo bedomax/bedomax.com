@@ -5,6 +5,8 @@ import { PhotoLightbox } from "@/components/photo-lightbox"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { getPhotoById, photos } from "@/lib/photography"
+import { clipMeta, generateBreadcrumbSchema, generateImageObjectSchema, socialMetadata } from "@/lib/seo"
+import { SITE_URL } from "@/lib/site"
 
 type PhotoPageProps = {
   params: Promise<{ slug: string }>
@@ -24,8 +26,13 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
   const locale = getLocale()
   const copy = messages(locale).photography
   const text = copy.photos[photo.id as keyof typeof copy.photos]
-  const title = text.title
-  const description = photo.alt
+  const title = text.seoTitle
+  const caption = text.title.replace(/\.$/, "")
+  const description = clipMeta(
+    text.title.length >= 140
+      ? text.title
+      : `${caption}. ${photo.alt} A photograph by Bedo Maximiliano Cáceres.`,
+  )
 
   return {
     title,
@@ -33,19 +40,13 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
     alternates: {
       canonical: `/photography/${photo.id}`,
     },
-    openGraph: {
-      title,
+    ...socialMetadata({
+      title: `${title} | Bedo - Software Engineer`,
       description,
       url: `/photography/${photo.id}`,
       type: "article",
       images: [{ url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [photo.src],
-    },
+    }),
   }
 }
 
@@ -54,8 +55,29 @@ export default async function PhotographyPhotoPage({ params }: PhotoPageProps) {
   const photo = getPhotoById(slug)
   if (!photo) notFound()
 
+  const locale = getLocale()
+  const copy = messages(locale).photography
+  const text = copy.photos[photo.id as keyof typeof copy.photos]
+  const pageUrl = `${SITE_URL}/photography/${photo.id}`
+  const imageSchema = generateImageObjectSchema({
+    name: text.seoTitle,
+    description: text.title,
+    url: pageUrl,
+    contentUrl: `${SITE_URL}${photo.src}`,
+    width: photo.width,
+    height: photo.height,
+    datePublished: photo.date,
+  })
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: locale === "es" ? "Inicio" : "Home", url: SITE_URL },
+    { name: locale === "es" ? "Fotografía" : "Photography", url: `${SITE_URL}/photography` },
+    { name: text.seoTitle, url: pageUrl },
+  ])
+
   return (
     <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
       <PhotoLightbox photoId={photo.id} />
     </div>

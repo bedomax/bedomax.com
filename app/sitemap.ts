@@ -1,9 +1,10 @@
 import { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog"
 import { photos } from "@/lib/photography"
+import { SITE_URL } from "@/lib/site"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
+  const baseUrl = SITE_URL
 
   const routes = ["", "/about", "/projects", "/photography", "/blog", "/contact"]
 

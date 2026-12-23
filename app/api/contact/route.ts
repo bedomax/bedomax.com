@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { SITE_URL } from "@/lib/site"
 
 const TO = "i@bedomax.com"
 
@@ -27,8 +28,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false }, { status: 400 })
   }
 
-  const origin = request.headers.get("origin") || "https://bedomax.com"
-  const referer = request.headers.get("referer") || "https://bedomax.com/contact"
+  const origin = request.headers.get("origin") || SITE_URL
+  const referer = request.headers.get("referer") || `${SITE_URL}/contact`
 
   const response = await fetch(`https://sendm8.com/f/${TO}`, {
     method: "POST",

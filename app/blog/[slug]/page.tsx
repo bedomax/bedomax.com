@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { getPostBySlug, getAllPostSlugs } from "@/lib/blog"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
+import { SITE_URL } from "@/lib/site"
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -92,7 +93,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const excerpt = spanish ? post.excerptEs || translated?.excerpt || post.excerpt : post.excerpt
   const note = spanish ? post.noteEs || post.note : post.note
   const body = spanish && post.contentEs ? post.contentEs : post.content
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bedomax.com"
+  const siteUrl = SITE_URL
   const pageUrl = `${siteUrl}/blog/${slug}`
   const articleSchema = {
     "@context": "https://schema.org",

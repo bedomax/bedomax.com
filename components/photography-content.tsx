@@ -9,7 +9,6 @@ import { PhotoLightbox } from "@/components/photo-lightbox"
 import {
   formatPhotoDate,
   gallerySrc,
-  PHOTO_PAGE_SIZE,
   photoFilters,
   type Photo,
   type PhotoFilter,
@@ -20,12 +19,6 @@ const socialLinks = [
   { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
   { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
 ]
-
-type PhotoPage = {
-  photos: Photo[]
-  total: number
-  nextOffset: number | null
-}
 
 function photoIdFromPath(pathname: string) {
   const match = pathname.match(/^\/photography\/([^/]+)$/)
@@ -101,16 +94,11 @@ function PhotoFigure({
   )
 }
 
-export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) {
+export function PhotographyContent({ photos }: { photos: Photo[] }) {
   const { locale, m } = useLocale()
   const copy = m.photography
   const [filter, setFilter] = useState<PhotoFilter>("all")
-  const [items, setItems] = useState(initialPage.photos)
-  const [nextOffset, setNextOffset] = useState(initialPage.nextOffset)
-  const [loading, setLoading] = useState(false)
   const [activePhotoId, setActivePhotoId] = useState<string | null>(null)
-  const sentinelRef = useRef<HTMLDivElement>(null)
-  const requestId = useRef(0)
   const lastTriggerRef = useRef<HTMLElement | null>(null)
 
   const localize = useCallback(
@@ -119,27 +107,6 @@ export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) 
       return { ...photo, title: text.title }
     },
     [copy.photos],
-  )
-
-  const loadPage = useCallback(
-    async (nextFilter: PhotoFilter, offset: number, replace: boolean) => {
-      const currentRequest = requestId.current + 1
-      requestId.current = currentRequest
-      setLoading(true)
-      try {
-        const response = await fetch(
-          `/api/photography?filter=${nextFilter}&offset=${offset}&limit=${PHOTO_PAGE_SIZE}`,
-        )
-        if (!response.ok) return
-        const page = (await response.json()) as PhotoPage
-        if (requestId.current !== currentRequest) return
-        setItems((current) => (replace ? page.photos : [...current, ...page.photos]))
-        setNextOffset(page.nextOffset)
-      } finally {
-        if (requestId.current === currentRequest) setLoading(false)
-      }
-    },
-    [],
   )
 
   const openPhoto = useCallback((photoId: string) => {
@@ -169,36 +136,16 @@ export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) 
     return () => window.removeEventListener("popstate", onPopState)
   }, [])
 
-  useEffect(() => {
-    const sentinel = sentinelRef.current
-    if (!sentinel || nextOffset === null) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting) && !loading) {
-          void loadPage(filter, nextOffset, false)
-        }
-      },
-      { rootMargin: "600px 0px" },
-    )
-    observer.observe(sentinel)
-    return () => observer.disconnect()
-  }, [filter, loadPage, loading, nextOffset])
-
   function changeFilter(nextFilter: PhotoFilter) {
     if (nextFilter === filter) return
     setFilter(nextFilter)
-    setItems([])
-    setNextOffset(0)
     setActivePhotoId(null)
     if (photoIdFromPath(window.location.pathname)) {
       window.history.replaceState({ ...window.history.state, photographyModal: false }, "", "/photography")
     }
-    void loadPage(nextFilter, 0, true)
   }
 
-  const visible = items.map(localize)
-  const complete = nextOffset === null && !loading
+  const visible = (filter === "all" ? photos : photos.filter((photo) => photo.category === filter)).map(localize)
   const desktopGallery = useDesktopGallery()
   const columns = desktopGallery
     ? [visible.filter((_, index) => index % 2 === 0), visible.filter((_, index) => index % 2 === 1)]
@@ -274,58 +221,50 @@ export function PhotographyContent({ initialPage }: { initialPage: PhotoPage }) 
           ))}
         </div>
 
-        <div ref={sentinelRef} className="h-8" aria-hidden="true" />
-        {loading ? (
-          <p className="pb-4 font-sans text-xs text-white/80" aria-live="polite">
-            {copy.loadingMore}
-          </p>
-        ) : null}
       </div>
 
-      {complete ? (
-        <section className="mt-8 flex flex-col gap-5 px-4 pb-8 sm:px-6 lg:px-12">
-          <div>
-            <p className="max-w-[920px] font-serif text-[22px] leading-[1.3] tracking-[-0.3px] sm:text-[28px] lg:text-[31px] lg:leading-[40px] lg:tracking-[-0.45px]">
-              {copy.closing}
-            </p>
-            <a
-              href="https://instagram.com/bedomax"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mt-2 inline-flex flex-col gap-1"
-            >
-              <span className="font-sans text-base font-bold leading-5">{copy.instagram} ↗</span>
-              <span className="h-1 w-[164px] bg-brand-accent transition-opacity group-hover:opacity-70" />
-            </a>
-          </div>
+      <section className="mt-8 flex flex-col gap-5 px-4 pb-8 sm:px-6 lg:px-12">
+        <div>
+          <p className="max-w-[920px] font-serif text-[22px] leading-[1.3] tracking-[-0.3px] sm:text-[28px] lg:text-[31px] lg:leading-[40px] lg:tracking-[-0.45px]">
+            {copy.closing}
+          </p>
+          <a
+            href="https://instagram.com/bedomax"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-2 inline-flex flex-col gap-1"
+          >
+            <span className="font-sans text-base font-bold leading-5">{copy.instagram} ↗</span>
+            <span className="h-1 w-[164px] bg-brand-accent transition-opacity group-hover:opacity-70" />
+          </a>
+        </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <Link href="/" className="flex items-center gap-5">
-              <Image
-                src="/images/avatar.png"
-                alt="Bedo Maximiliano Cáceres"
-                width={44}
-                height={44}
-                className="size-11 rounded-full object-cover"
-              />
-              <span className="font-sans text-xs">@bedomax</span>
-            </Link>
-            <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </section>
-      ) : null}
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="flex items-center gap-5">
+            <Image
+              src="/images/avatar.png"
+              alt="Bedo Maximiliano Cáceres"
+              width={44}
+              height={44}
+              className="size-11 rounded-full object-cover"
+            />
+            <span className="font-sans text-xs">@bedomax</span>
+          </Link>
+          <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
+            {socialLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                {link.name}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
 
       {activePhotoId ? (
         <PhotoLightbox
