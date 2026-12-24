@@ -10,6 +10,7 @@ import type { Locale } from "@/lib/locale"
 const navHrefs = [
   { key: "home", href: "/" },
   { key: "about", href: "/about" },
+  { key: "services", href: "/services" },
   { key: "projects", href: "/projects" },
   { key: "photography", href: "/photography" },
   { key: "blog", href: "/blog" },

@@ -7,6 +7,7 @@ const en = {
     projects: "PROJECTS",
     photography: "PHOTOGRAPHY",
     blog: "BLOG",
+    services: "SERVICES",
     contact: "CONTACT ME",
     open: "Open menu",
     close: "Close menu",
@@ -238,8 +239,12 @@ const en = {
     pagination: "Blog pages",
     min: "min read",
     readTime: "min read",
-    back: "← All writing",
+    back: "← Back",
     by: "By",
+    like: "Like",
+    liked: "Liked",
+    share: "Share",
+    copied: "Link copied",
     posts: {
       "build-something-small": {
         title: "Build something small. Then make it matter.",
@@ -312,6 +317,93 @@ const en = {
     sent: "I'll review it soon.",
     error: "The message could not be sent. Write to i@bedomax.com.",
   },
+  services: {
+    eyebrow: "PRICING",
+    title: ["Plans and", "prices"],
+    intro: "Start with a free conversation. Then choose an hour, a monthly product plan, or a custom quote.",
+    currency:
+      "Prices in US dollars. They do not include VAT. VAT applies only in Chile; for other countries an export invoice is generated.",
+    discount: "If you have an NGO or a nonprofit project, a 40% discount applies.",
+    trust: {
+      clients:
+        "I currently work this way with several companies. On airline work, with [LATAM](https://www.latamairlines.com) and [Avianca](https://www.avianca.com). On agricultural work, with farmers around Latin America.",
+      terms:
+        "The work is technology advisory with AI and agents. An agent is configured and customized to work on your project, with my supervision and product validation. A confidentiality agreement is signed, and invoices go through Bedomax SpA, a Chilean company.",
+    },
+    plans: [
+      {
+        name: "Free advisory",
+        meta: "30 minutes",
+        price: "Free",
+        period: "30 minutes",
+        badge: "Start here",
+        summary: "A first conversation about your project, the product, and your users.",
+        features: [
+          "Talk through the project",
+          "Choose the technology that can solve it",
+          "Product advice",
+          "What your users may need",
+        ],
+        cta: "Book 30 minutes",
+        whatsapp: "Hi Bedo, I want to book the free 30-minute advisory.",
+      },
+      {
+        name: "Working session",
+        meta: "1 hour",
+        price: "$60",
+        period: "per hour",
+        badge: "",
+        summary: "Development help and practical training on a real technology problem.",
+        features: [
+          "Servers and deployment",
+          "Prompting",
+          "Using AI to build software",
+          "Versioning and workflow",
+        ],
+        cta: "Book an hour",
+        whatsapp: "Hi Bedo, I want to book the one-hour working session.",
+      },
+      {
+        name: "Monthly product",
+        meta: "6 hours a week",
+        price: "$999",
+        period: "per month",
+        badge: "",
+        summary: "We build the product with an AI agent made for your project.",
+        features: [
+          "Product advice",
+          "Interface and flow",
+          "Digital marketing",
+          "Pitch and a one-pager",
+        ],
+        cta: "Ask about the month",
+        whatsapp: "Hi Bedo, I want to ask about the monthly product plan.",
+      },
+      {
+        name: "Custom",
+        meta: "By quote",
+        price: "Quote",
+        period: "after a meeting",
+        badge: "",
+        summary: "Exclusive work, planned and quoted after we talk.",
+        features: [
+          "A meeting about the product",
+          "A written plan",
+          "A separate quote",
+          "Longer work on your project",
+        ],
+        cta: "Request a quote",
+        whatsapp: "Hi Bedo, I want to request a quote for custom work.",
+      },
+    ],
+    talks: {
+      note: "I also offer free talks to communities, schools, colleges, and institutes. Contact me if you want to talk about software development with AI.",
+      cta: "Contact me",
+      whatsapp: "Hi Bedo, I'm interested in a free talk about software development with AI.",
+    },
+    support:
+      "Or if you want to buy me a coffee ☕ or donate 💛 to my social project [Cheveramas](https://www.instagram.com/cheveramas/) 🎪, here is my PayPal: [paypal.me/bedomaxweb](https://paypal.me/bedomaxweb) 🙂",
+  },
 }
 
 const es: Dictionary = {
@@ -321,6 +413,7 @@ const es: Dictionary = {
     projects: "PROYECTOS",
     photography: "FOTOGRAFÍA",
     blog: "BLOG",
+    services: "SERVICIOS",
     contact: "CONTACTO",
     open: "Abrir menú",
     close: "Cerrar menú",
@@ -476,7 +569,7 @@ const es: Dictionary = {
     agrocertiva: { summary: "El primer agente de IA para certificar agricultores con diferentes normas. Ayudamos a los agricultores a ingresar a mercados más exigentes.", meta: "PRODUCTO · IA" },
     agrapp: { summary: "Un cuaderno de campo. Registramos labores agrícolas y optimizamos gastos.", meta: "PRODUCTO · AGRICULTURA" },
     cta: "¿Tienes algo en mente?",
-    talk: "Hablemos",
+    talk: "Conversemos",
   },
   photography: {
     eyebrow: "FOTOGRAFÍA",
@@ -552,8 +645,12 @@ const es: Dictionary = {
     pagination: "Páginas del blog",
     min: "min de lectura",
     readTime: "min de lectura",
-    back: "← Todo lo escrito",
+    back: "← Regresar",
     by: "Por",
+    like: "Me gusta",
+    liked: "Te gusta",
+    share: "Compartir",
+    copied: "Enlace copiado",
     posts: {
       "build-something-small": {
         title: "Construye algo pequeño. Después hazlo importar.",
@@ -625,6 +722,93 @@ const es: Dictionary = {
     sentTitle: "Correo enviado.",
     sent: "Lo revisaré pronto.",
     error: "No se pudo enviar. Escríbeme a i@bedomax.com.",
+  },
+  services: {
+    eyebrow: "PRECIOS",
+    title: ["Planes y", "precios"],
+    intro: "Partimos con una conversación gratuita. Después puedes elegir una hora, un plan mensual de producto o una cotización a la medida.",
+    currency:
+      "Precios en dólares. No incluyen IVA. El IVA solo aplica en Chile; para otros países se genera factura de exportación.",
+    discount: "Si tienes una ONG o un proyecto sin fines de lucro, se aplica un 40% de descuento.",
+    trust: {
+      clients:
+        "Actualmente trabajo así con varias empresas. En aerolíneas, con [LATAM](https://www.latamairlines.com) y [Avianca](https://www.avianca.com). En agricultura, con distintos agricultores en Latinoamérica.",
+      terms:
+        "Todo se basa en asesoría de tecnología con IA y uso de agentes. Se configura y personaliza un agente para trabajar en tu proyecto, con mi supervisión y validación de producto. Se firma un contrato de confidencialidad y se factura por medio de Bedomax SpA, una empresa chilena.",
+    },
+    plans: [
+      {
+        name: "Asesoría gratuita",
+        meta: "30 minutos",
+        price: "Gratis",
+        period: "30 minutos",
+        badge: "Empieza aquí",
+        summary: "Una primera conversación sobre tu proyecto, el producto y tus usuarios.",
+        features: [
+          "Conversamos de tu proyecto",
+          "Revisamos qué tecnología podemos usar",
+          "Asesoría de producto",
+          "Necesidades de tus usuarios",
+        ],
+        cta: "Agendar 30 minutos",
+        whatsapp: "Hola Bedo, quiero agendar la asesoría gratuita de 30 minutos.",
+      },
+      {
+        name: "Sesión de trabajo",
+        meta: "1 hora",
+        price: "$60",
+        period: "por hora",
+        badge: "",
+        summary: "Desarrollo y capacitación práctica sobre un problema real de tecnología.",
+        features: [
+          "Servidores",
+          "Prompting",
+          "Uso de IA para desarrollar software",
+          "Versionamiento y flujo de trabajo",
+        ],
+        cta: "Agendar una hora",
+        whatsapp: "Hola Bedo, quiero agendar la sesión de trabajo de una hora.",
+      },
+      {
+        name: "Producto mensual",
+        meta: "6 horas semanales",
+        price: "$999",
+        period: "por mes",
+        badge: "",
+        summary: "Construimos el producto con un agente de IA hecho para tu proyecto.",
+        features: [
+          "Asesoría de producto",
+          "Interfaz y flujo",
+          "Marketing digital",
+          "Pitch y un one pager",
+        ],
+        cta: "Consultar el mes",
+        whatsapp: "Hola Bedo, quiero consultar el plan mensual de producto.",
+      },
+      {
+        name: "A la medida",
+        meta: "Con cotización",
+        price: "Cotización",
+        period: "después de una reunión",
+        badge: "",
+        summary: "Trabajo exclusivo, con un plan y una cotización después de conversar.",
+        features: [
+          "Una reunión sobre el producto",
+          "Un plan por escrito",
+          "Una cotización aparte",
+          "Más tiempo en tu proyecto",
+        ],
+        cta: "Pedir cotización",
+        whatsapp: "Hola Bedo, quiero pedir una cotización a la medida.",
+      },
+    ],
+    talks: {
+      note: "También ofrezco charlas gratuitas a comunidades, escuelas, colegios e institutos. Contáctame si te interesa hablar de desarrollo de software con IA.",
+      cta: "Contáctame",
+      whatsapp: "Hola Bedo, me interesa una charla gratuita sobre desarrollo de software con IA.",
+    },
+    support:
+      "O si deseas invitarme un café ☕ o una donación 💛 para mi proyecto social [Cheveramas](https://www.instagram.com/cheveramas/) 🎪, dejo mi cuenta PayPal: [paypal.me/bedomaxweb](https://paypal.me/bedomaxweb) 🙂",
   },
 }
 

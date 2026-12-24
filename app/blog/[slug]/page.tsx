@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
+import { BlogActions } from "@/components/blog-actions"
 import { Header } from "@/components/header"
 import { getPostBySlug, getAllPostSlugs } from "@/lib/blog"
 import { getLocale } from "@/lib/locale"
@@ -186,6 +187,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             [&_code]:font-sans [&_code]:text-[0.92em]"
           dangerouslySetInnerHTML={{ __html: body }}
         />
+        <BlogActions slug={slug} title={title} />
       </article>
 
       <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pl-12 lg:pr-[200px]">

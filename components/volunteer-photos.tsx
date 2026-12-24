@@ -16,7 +16,7 @@ const photos = [
     width: 1800,
     height: 1012,
     collage: "col-span-2 row-span-2 col-start-1 row-start-1 md:col-start-1 md:row-start-1",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "baking",
@@ -24,7 +24,7 @@ const photos = [
     width: 1350,
     height: 1800,
     collage: "row-span-2 col-start-1 row-start-3 md:col-start-3 md:row-start-1",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "open-arms",
@@ -32,7 +32,7 @@ const photos = [
     width: 1350,
     height: 1800,
     collage: "row-span-2 col-start-2 row-start-3 md:col-start-4 md:row-start-1",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "projector",
@@ -40,7 +40,7 @@ const photos = [
     width: 1800,
     height: 1350,
     collage: "col-span-2 col-start-1 row-start-5 md:col-start-1 md:row-start-3",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "group",
@@ -48,7 +48,7 @@ const photos = [
     width: 1280,
     height: 853,
     collage: "col-start-1 row-start-6 md:col-start-3 md:row-start-3",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "classroom",
@@ -56,7 +56,7 @@ const photos = [
     width: 1024,
     height: 683,
     collage: "col-start-2 row-start-6 md:col-start-4 md:row-start-3",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "circus",
@@ -64,7 +64,7 @@ const photos = [
     width: 1440,
     height: 1800,
     collage: "row-span-2 col-start-1 row-start-7 md:col-start-1 md:row-start-4",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "nursing-home",
@@ -72,7 +72,7 @@ const photos = [
     width: 1024,
     height: 576,
     collage: "col-span-2 row-span-2 col-start-1 row-start-9 md:col-start-2 md:row-start-4",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "mujica",
@@ -80,7 +80,7 @@ const photos = [
     width: 1800,
     height: 1350,
     collage: "row-span-2 col-start-2 row-start-7 md:col-start-4 md:row-start-4",
-    sizes: "(min-width: 768px) 134px, 46vw",
+    sizes: "(min-width: 768px) 176px, 46vw",
   },
   {
     id: "lumber",
@@ -88,7 +88,7 @@ const photos = [
     width: 1800,
     height: 1350,
     collage: "col-span-2 row-span-2 col-start-1 row-start-11 md:col-start-1 md:row-start-6",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "formation",
@@ -96,7 +96,7 @@ const photos = [
     width: 1800,
     height: 1350,
     collage: "col-span-2 row-span-2 col-start-1 row-start-13 md:col-start-3 md:row-start-6",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "techo-camp",
@@ -104,7 +104,7 @@ const photos = [
     width: 1800,
     height: 1350,
     collage: "col-span-2 row-span-2 col-start-1 row-start-15 md:col-start-1 md:row-start-8",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "last-nail",
@@ -112,7 +112,7 @@ const photos = [
     width: 1350,
     height: 1800,
     collage: "col-span-2 row-span-2 col-start-1 row-start-17 md:col-start-3 md:row-start-8",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "stallman",
@@ -120,7 +120,7 @@ const photos = [
     width: 612,
     height: 453,
     collage: "col-span-2 row-span-2 col-start-1 row-start-19 md:col-span-2 md:col-start-1 md:row-start-10 md:row-span-2",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
   {
     id: "diabolo",
@@ -128,7 +128,7 @@ const photos = [
     width: 1024,
     height: 682,
     collage: "col-span-2 row-span-2 col-start-1 row-start-21 md:col-span-2 md:col-start-3 md:row-start-10 md:row-span-2",
-    sizes: "(min-width: 768px) 276px, 92vw",
+    sizes: "(min-width: 768px) 360px, 92vw",
   },
 ] as const
 
@@ -195,7 +195,7 @@ export function VolunteerPhotos() {
 
   return (
     <>
-      <ul className="mt-2 ml-auto grid w-full max-w-[560px] grid-cols-2 auto-rows-[18vw] gap-1.5 sm:auto-rows-[14vw] md:grid-cols-4 md:auto-rows-[68px] md:gap-1.5">
+      <ul className="mt-2 grid w-full grid-cols-2 auto-rows-[18vw] gap-1.5 sm:auto-rows-[14vw] md:grid-cols-4 md:auto-rows-[88px] md:gap-1.5">
         {photos.map((photo, index) => {
           const item = copy.photos[photo.id]
           return (

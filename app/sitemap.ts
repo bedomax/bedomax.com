@@ -6,7 +6,7 @@ import { SITE_URL } from "@/lib/site"
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
 
-  const routes = ["", "/about", "/projects", "/photography", "/blog", "/contact"]
+  const routes = ["", "/about", "/services", "/projects", "/photography", "/blog", "/contact"]
 
   const staticRoutes: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,
