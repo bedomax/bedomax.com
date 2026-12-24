@@ -196,9 +196,9 @@ export function ProjectsContent() {
           <h2 className="font-heading text-[32px] font-extrabold leading-[1.1] tracking-[-1px] sm:text-[40px] lg:text-[45px] lg:leading-[54px] lg:tracking-[-1.65px]">
             {copy.cta}
           </h2>
-          <Link href="/contact" className="group inline-flex flex-col gap-1">
+          <Link href="/contact" className="group inline-flex w-fit flex-col gap-1 self-start">
             <span className="font-sans text-[19px] font-bold leading-[23px]">{copy.talk} ↗</span>
-            <span className="h-1 w-[106px] bg-brand-accent transition-opacity group-hover:opacity-70" />
+            <span className="h-1 w-full bg-brand-accent transition-opacity group-hover:opacity-70" />
           </Link>
         </div>
 
