@@ -12,7 +12,7 @@ import { socialMetadata } from "@/lib/seo"
 
 const title = "About Me, Career, and Work"
 const description =
-  "I've spent more than 20 years building technology. Read my story, current work at Lexgo and Agrapp, and how I still solve real problems. Let's talk soon."
+  "I've spent more than 20 years building technology products. Read my story, current work at Lexgo and Agrapp, and how I still solve real problems. Let's talk soon."
 
 export const metadata: Metadata = {
   title,

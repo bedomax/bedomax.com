@@ -26,7 +26,7 @@ const en = {
   about: {
     eyebrow: "ABOUT ME",
     title: ["My story"],
-    intro: ["I've spent more than ", "20 years", " building technology. The tools have changed, but I still do the same thing: solve real problems."],
+    intro: ["I've spent more than ", "20 years", " building technology products. Everything has changed, but I still do the same thing: solve real problems."],
     milestones: [
       { year: "2003", title: "First code.", description: "I learned to program in school and started freelancing." },
       { year: "2006", title: "Professional start.", description: "I began working as a software developer." },
@@ -432,7 +432,7 @@ const es: Dictionary = {
   about: {
     eyebrow: "SOBRE MÍ",
     title: ["Mi historia"],
-    intro: ["Llevo más de ", "20 años", " construyendo tecnología. Han cambiado las herramientas, pero sigo haciendo lo mismo: resolver problemas reales."],
+    intro: ["Llevo más de ", "20 años", " construyendo productos de tecnología. Todo ha cambiado, pero sigo haciendo lo mismo: resolver problemas reales."],
     milestones: [
       { year: "2003", title: "Primer código.", description: "Aprendí a programar en el colegio y empecé como freelance." },
       { year: "2006", title: "Inicio profesional.", description: "Empecé a trabajar como desarrollador de software." },
