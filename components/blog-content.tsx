@@ -82,7 +82,7 @@ function TimelineItem({
 
 function ReadLink({ href, label }: { href: string; label: string }) {
   return (
-    <Link href={href} className="group inline-flex flex-col gap-1">
+    <Link href={href} className="group inline-flex min-h-11 flex-col justify-center gap-1">
       <span className="font-sans text-base font-bold leading-5">{label} ↗</span>
       <span className="h-1 w-full bg-brand-accent transition-opacity group-hover:opacity-70" />
     </Link>
@@ -416,7 +416,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
       </div>
 
       <footer className="flex flex-col gap-4 px-4 pb-6 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12">
-        <Link href="/" className="font-sans text-xs">
+        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
           @bedomax
         </Link>
         <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
@@ -426,7 +426,7 @@ export function BlogContent({ articles }: { articles: Article[] }) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
             >
               {link.name}
             </a>

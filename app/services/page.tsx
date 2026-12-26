@@ -5,13 +5,7 @@ import { Header } from "@/components/header"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
-import { SITE_URL } from "@/lib/site"
-
-const WHATSAPP_URL = "https://wa.me/56956134306"
-
-function whatsappHref(message: string) {
-  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`
-}
+import { ORGANIZATION_ID, PERSON_ID, PERSON_NAME, SITE_URL, whatsappHref } from "@/lib/site"
 
 function LinkedText({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g)
@@ -64,10 +58,12 @@ export default function ServicesPage() {
   const siteUrl = SITE_URL
   const provider = {
     "@type": "Person",
-    name: "Bedo Maximiliano Cáceres",
+    "@id": PERSON_ID,
+    name: PERSON_NAME,
     url: siteUrl,
     worksFor: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: "Bedomax SpA",
       url: siteUrl,
     },
@@ -112,7 +108,7 @@ export default function ServicesPage() {
         },
         price: "999",
         priceCurrency: "USD",
-        url: "https://calendly.com/bedomax",
+        url: whatsappHref("Hola Bedo, quiero consultar el plan mensual de producto."),
       },
       {
         "@type": "Offer",
@@ -122,7 +118,7 @@ export default function ServicesPage() {
           description: "Cotización después de una reunión",
           provider,
         },
-        url: "https://calendly.com/bedomax",
+        url: whatsappHref("Hola Bedo, quiero pedir una cotización a la medida."),
       },
     ],
   }
@@ -170,11 +166,11 @@ export default function ServicesPage() {
           ))}
         </h1>
 
-        <p className="mt-4 max-w-[40rem] font-serif text-[18px] leading-[1.45] sm:text-[20px] lg:text-[22px]">
+        <p className="mt-4 max-w-[56rem] font-serif text-[18px] leading-[1.45] sm:text-[20px] lg:text-[22px]">
           {copy.intro}
         </p>
 
-        <section className="mt-10 max-w-[40rem]">
+        <section className="mt-10 max-w-[56rem]">
           <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
             {copy.audienceTitle}
           </h2>
@@ -188,7 +184,7 @@ export default function ServicesPage() {
           </ul>
         </section>
 
-        <section className="mt-10 max-w-[40rem]">
+        <section className="mt-10 max-w-[56rem]">
           <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
             {copy.howTitle}
           </h2>
@@ -202,7 +198,7 @@ export default function ServicesPage() {
           </ol>
         </section>
 
-        <section className="mt-10 max-w-[40rem]">
+        <section className="mt-10 max-w-[56rem]">
           <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
             {copy.whyTitle}
           </h2>
@@ -210,9 +206,9 @@ export default function ServicesPage() {
         </section>
 
         <p className="mt-10 font-serif text-[15px] leading-6 text-white/75">{copy.currency}</p>
-        <p className="mt-2 max-w-[40rem] font-serif text-[15px] leading-6 text-white/75">{copy.discount}</p>
+        <p className="mt-2 max-w-[56rem] font-serif text-[15px] leading-6 text-white/75">{copy.discount}</p>
 
-        <div className="mt-8 max-w-[40rem] border-t border-white/20 pt-5">
+        <div className="mt-8 max-w-[56rem] border-t border-white/20 pt-5">
           <p className="font-serif text-[16px] leading-[1.5] sm:text-[18px]">
             <LinkedText text={copy.trust.clients} />
           </p>
@@ -268,7 +264,7 @@ export default function ServicesPage() {
           ))}
         </div>
 
-        <div className="mt-10 max-w-[40rem] border-t border-white/20 pt-5">
+        <div className="mt-10 max-w-[56rem] border-t border-white/20 pt-5">
           <p className="font-serif text-[16px] leading-[1.5] sm:text-[18px]">{copy.talks.note}</p>
           <a
             href={whatsappHref(copy.talks.whatsapp)}
@@ -280,27 +276,33 @@ export default function ServicesPage() {
           </a>
         </div>
 
-        <p className="mt-8 max-w-[40rem] font-serif text-[16px] leading-[1.5] text-white/85 sm:text-[18px]">
+        <p className="mt-8 max-w-[56rem] font-serif text-[16px] leading-[1.5] text-white/85 sm:text-[18px]">
           <LinkedText text={copy.support} />
         </p>
 
-        <section className="mt-12 max-w-[40rem] border-t border-white/20 pt-8">
+        <section className="mt-12 max-w-[56rem] border-t border-white/20 pt-8">
           <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
             {copy.faqTitle}
           </h2>
-          <dl className="mt-6 flex flex-col gap-6">
+          <div className="mt-6 border-t border-white/15">
             {copy.faq.map((item) => (
-              <div key={item.q}>
-                <dt className="font-heading text-[18px] font-bold leading-[1.3] tracking-[-0.3px]">{item.q}</dt>
-                <dd className="mt-2 font-serif text-[16px] leading-[1.5] text-white/90 sm:text-[18px]">{item.a}</dd>
-              </div>
+              <details key={item.q} className="group border-b border-white/15">
+                <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 py-4 font-heading text-[18px] font-bold leading-[1.3] tracking-[-0.3px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white [&::-webkit-details-marker]:hidden">
+                  <span>{item.q}</span>
+                  <span className="mt-0.5 shrink-0 font-sans text-[22px] font-normal leading-none text-brand-accent" aria-hidden="true">
+                    <span className="group-open:hidden">+</span>
+                    <span className="hidden group-open:inline">−</span>
+                  </span>
+                </summary>
+                <p className="pb-4 font-serif text-[16px] leading-[1.5] text-white/90 sm:text-[18px]">{item.a}</p>
+              </details>
             ))}
-          </dl>
+          </div>
         </section>
       </main>
 
       <footer className="relative z-10 px-4 pb-8 sm:px-6 lg:px-12">
-        <Link href="/" className="font-sans text-xs">
+        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
           @bedomax
         </Link>
       </footer>

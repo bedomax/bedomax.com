@@ -36,7 +36,7 @@ export function SelfieAvatar({ className, sizes = "58px" }: SelfieAvatarProps) {
         <Image
           key={src}
           src={src}
-          alt={photoIndex === 0 ? "Bedo Maximiliano Cáceres" : ""}
+          alt={photoIndex === 0 ? "Bedo Maximiliano Cáceres Bernal" : ""}
           fill
           sizes={sizes}
           className={`object-cover transition-opacity duration-700 motion-reduce:transition-none ${

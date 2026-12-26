@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { PhotoLightbox } from "@/components/photo-lightbox"
 import { getLocale } from "@/lib/locale"
@@ -31,7 +32,9 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
   const description = clipMeta(
     text.title.length >= 140
       ? text.title
-      : `${caption}. ${photo.alt} A photograph by Bedo Maximiliano Cáceres.`,
+      : locale === "es"
+        ? `${caption}. Fotografía de montaña y viaje de Bedo Maximiliano Cáceres Bernal.`
+        : `${caption}. ${photo.alt} A photograph by Bedo Maximiliano Cáceres Bernal.`,
   )
 
   return {
@@ -45,6 +48,7 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
       description,
       url: `/photography/${photo.id}`,
       type: "article",
+      locale: locale === "es" ? "es_LA" : "en_US",
       images: [{ url: photo.src, width: photo.width, height: photo.height, alt: photo.alt }],
     }),
   }
@@ -75,11 +79,14 @@ export default async function PhotographyPhotoPage({ params }: PhotoPageProps) {
   ])
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
-      <PhotoLightbox photoId={photo.id} />
+      <div className="flex-1">
+        <PhotoLightbox photoId={photo.id} />
+      </div>
+      <Footer />
     </div>
   )
 }

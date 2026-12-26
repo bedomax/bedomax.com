@@ -26,26 +26,30 @@ export function Hero() {
           {copy.subtitle}
         </p>
 
-        <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="mt-6 flex flex-col items-start gap-6 max-sm:pb-[13px] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-3">
           <a
             href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             {copy.primaryCta} ↗
           </a>
           <Link
             href="/blog"
-            className="inline-flex min-h-11 items-center font-sans text-[15px] font-bold text-white underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white"
+            className="inline-flex min-h-11 shrink-0 items-center font-sans text-[15px] font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-sm:-my-[13px] max-sm:w-full sm:w-auto sm:px-3"
           >
-            {copy.blogCta}
+            <span className="underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white">
+              {copy.blogCta}
+            </span>
           </Link>
           <Link
             href="/services"
-            className="inline-flex min-h-11 items-center font-sans text-[15px] font-bold text-white underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white"
+            className="inline-flex min-h-11 shrink-0 items-center font-sans text-[15px] font-bold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white max-sm:-my-[13px] max-sm:w-full sm:w-auto sm:px-3"
           >
-            {copy.servicesCta}
+            <span className="underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white">
+              {copy.servicesCta}
+            </span>
           </Link>
         </div>
       </div>

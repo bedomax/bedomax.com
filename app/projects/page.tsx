@@ -2,23 +2,30 @@ import { Metadata } from "next"
 import Image from "next/image"
 import { Header } from "@/components/header"
 import { ProjectsContent } from "@/components/projects-content"
+import { getLocale } from "@/lib/locale"
 import { socialMetadata } from "@/lib/seo"
 
-const title = "Legaltech and Agtech Projects"
-const description =
-  "Legaltech and agriculture products I'm building now, including Lexgo and Agrapp. See the work and get in touch if you want to build a product together."
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale()
+  const title = locale === "es" ? "Proyectos de legaltech y agtech" : "Legaltech and Agtech Projects"
+  const description =
+    locale === "es"
+      ? "Productos de legaltech y agricultura que construyo ahora: Lexgo, Agrocertiva y Agrapp. Mira el trabajo y conversemos si quieres construir un producto juntos."
+      : "Legaltech and agriculture products I build now, including Lexgo, Agrocertiva, and Agrapp. See the work and get in touch if you want to build together."
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/projects",
-  },
-  ...socialMetadata({
-    title: `${title} | Bedo`,
+  return {
+    title,
     description,
-    url: "/projects",
-  }),
+    alternates: {
+      canonical: "/projects",
+    },
+    ...socialMetadata({
+      title: `${title} | Bedo`,
+      description,
+      url: "/projects",
+      locale: locale === "es" ? "es_LA" : "en_US",
+    }),
+  }
 }
 
 export default function ProjectsPage() {

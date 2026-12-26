@@ -21,7 +21,7 @@ export function Footer({ variant = "default" }: FooterProps) {
     <footer
       className={
         home
-          ? "relative z-10 shrink-0 bg-brand-500 px-4 py-5 sm:px-6 lg:px-[70px] lg:py-0"
+          ? "relative z-10 shrink-0 bg-brand-700 px-4 py-5 sm:px-6 lg:px-[70px] lg:py-0"
           : "relative z-10 bg-brand-700 px-4 py-5 sm:px-6 md:px-14"
       }
     >
@@ -48,7 +48,7 @@ export function Footer({ variant = "default" }: FooterProps) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent ${
                 home ? "text-xs text-white/[0.64] sm:text-sm" : "text-xs text-white/50 sm:text-sm"
               }`}
             >

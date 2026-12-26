@@ -207,7 +207,7 @@ export function ProjectsContent() {
           <Link href="/" className="flex items-center gap-5">
             <Image
               src="/images/avatar.png"
-              alt="Bedo Maximiliano Cáceres"
+              alt="Bedo Maximiliano Cáceres Bernal"
               width={44}
               height={44}
               className="size-11 rounded-full object-cover"
@@ -221,7 +221,7 @@ export function ProjectsContent() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
               >
                 {link.name}
               </a>

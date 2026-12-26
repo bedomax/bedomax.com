@@ -10,6 +10,8 @@ category: "Life"
 minutes: 3
 featured: false
 published: true
+gptzero: "https://gptzero.me/share/s/32cc429c-c081-46a2-bca2-89bc494fa16e"
+gptzeroImage: "/images/gptzero/i-like-to-write.png"
 ---
 
 Since I started working with computers, I always liked reading blogs. They inspired me. I felt there was a lot of critical thinking in them. I learned a lot, and they made me want to write too.

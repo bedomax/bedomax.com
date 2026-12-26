@@ -172,7 +172,7 @@ export default function AboutPage() {
               {copy.body2}
             </p>
             <p className="font-serif text-[17px] font-semibold leading-[23px] text-white lg:text-[19px]">
-              <Link href="/contact" className="inline-flex items-center gap-3.5 underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white">
+              <Link href="/contact" className="inline-flex min-h-11 items-center gap-3.5 underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white">
                 <span className="inline-block h-1 w-[26px] origin-center -rotate-45 bg-brand-accent" aria-hidden="true" />
                 {copy.tagline}
               </Link>

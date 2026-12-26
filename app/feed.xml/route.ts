@@ -15,12 +15,14 @@ export async function GET() {
   const items = posts
     .map((post) => {
       const url = `${siteUrl}/blog/${post.slug}`
+      const title = post.titleEs || post.title
+      const excerpt = post.excerptEs || post.excerpt
       return `<item>
-        <title>${escapeXml(post.title)}</title>
+        <title>${escapeXml(title)}</title>
         <link>${url}</link>
         <guid>${url}</guid>
         <pubDate>${new Date(`${post.date}T00:00:00Z`).toUTCString()}</pubDate>
-        <description>${escapeXml(post.excerpt)}</description>
+        <description>${escapeXml(excerpt)}</description>
         <category>${escapeXml(post.categoryLabel)}</category>
       </item>`
     })
@@ -31,8 +33,8 @@ export async function GET() {
   <channel>
     <title>Bedo</title>
     <link>${siteUrl}/blog</link>
-    <description>Notes on building products, technology, and staying curious.</description>
-    <language>en</language>
+    <description>Notas sobre construir software, productos con IA, proyectos y la vida.</description>
+    <language>es</language>
     ${items}
   </channel>
 </rss>`

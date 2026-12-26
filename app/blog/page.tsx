@@ -3,11 +3,9 @@ import { Suspense } from "react"
 import { Header } from "@/components/header"
 import { BlogContent } from "@/components/blog-content"
 import { getAllPosts } from "@/lib/blog"
+import { getLocale } from "@/lib/locale"
 import { socialMetadata } from "@/lib/seo"
-import { SITE_URL } from "@/lib/site"
-
-const title = "Blog"
-const description = "Notas sobre construir software, productos con IA, proyectos y la vida."
+import { BLOG_ID, PERSON_ID, PERSON_NAME, SITE_URL } from "@/lib/site"
 
 interface BlogPageProps {
   searchParams: Promise<{
@@ -22,14 +20,31 @@ function blogCanonical(page?: string, query?: string) {
   return pageNumber > 1 ? `/blog?page=${pageNumber}` : "/blog"
 }
 
+function blogCopy(locale: "en" | "es") {
+  if (locale === "en") {
+    return {
+      title: "Blog",
+      description:
+        "Notes on building software, AI products, projects, and life. Read the latest stories and get in touch if you want to talk about a project soon.",
+    }
+  }
+  return {
+    title: "Blog",
+    description:
+      "Notas sobre construir software, productos con IA, proyectos y la vida. Lee las últimas historias y escríbeme si quieres conversar sobre un proyecto hoy.",
+  }
+}
+
 export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
   const params = await searchParams
+  const locale = getLocale()
+  const copy = blogCopy(locale)
   const canonical = blogCanonical(params.page, params.q)
   const searching = Boolean(params.q?.trim())
 
   return {
-    title,
-    description,
+    title: copy.title,
+    description: copy.description,
     alternates: {
       canonical,
       types: {
@@ -38,38 +53,43 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
     },
     robots: searching ? { index: false, follow: true } : undefined,
     ...socialMetadata({
-      title: `${title} | Bedo`,
-      description,
+      title: `${copy.title} | Bedo`,
+      description: copy.description,
       url: canonical,
-      locale: "es_LA",
+      locale: locale === "es" ? "es_LA" : "en_US",
     }),
   }
 }
 
 export default async function BlogPage() {
   const posts = await getAllPosts()
+  const locale = getLocale()
+  const copy = blogCopy(locale)
   const siteUrl = SITE_URL
   const schema = {
     "@context": "https://schema.org",
     "@type": "Blog",
+    "@id": BLOG_ID,
     name: "Blog | Bedo",
-    description,
+    description: copy.description,
     url: `${siteUrl}/blog`,
-    inLanguage: "es",
+    inLanguage: locale === "es" ? "es" : "en",
     author: {
       "@type": "Person",
-      name: "Bedo Maximiliano Cáceres",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
       url: siteUrl,
     },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
-      headline: post.titleEs || post.title,
-      description: post.excerptEs || post.excerpt,
+      headline: locale === "es" ? post.titleEs || post.title : post.title,
+      description: locale === "es" ? post.excerptEs || post.excerpt : post.excerpt,
       datePublished: post.date,
       url: `${siteUrl}/blog/${post.slug}`,
       author: {
         "@type": "Person",
-        name: post.author || "Bedo",
+        "@id": PERSON_ID,
+        name: PERSON_NAME,
       },
     })),
   }
