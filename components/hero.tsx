@@ -1,5 +1,8 @@
+import Link from "next/link"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
+
+const CALENDLY_URL = "https://calendly.com/bedomax"
 
 export function Hero() {
   const copy = messages(getLocale()).hero
@@ -18,18 +21,32 @@ export function Hero() {
 
         <div className="mt-4 h-1 w-[72px] bg-brand-accent lg:mt-5 lg:w-[90px]" aria-hidden="true" />
 
-        <p className="mt-4 max-w-[18rem] font-serif text-[26px] font-normal leading-[30px] tracking-[-0.6px] text-white sm:max-w-[24rem] sm:text-[32px] sm:leading-[36px] lg:mt-4 lg:max-w-none lg:text-[48px] lg:leading-[47px] lg:tracking-[-1.15px]">
-          <span className="block">
-            {copy.before}
-            <span className="relative inline-block">
-              {copy.word}
-              <span className="absolute -bottom-1 left-0 h-1 w-full bg-brand-accent" aria-hidden="true" />
-            </span>
-            {copy.after}
-          </span>
-          <span className="block">{copy.line3}</span>
-          <span className="block">{copy.line4}</span>
+        <p className="mt-4 max-w-[36rem] font-serif text-[18px] font-normal leading-[1.35] tracking-[-0.2px] text-white sm:text-[22px] lg:mt-5 lg:max-w-[42rem] lg:text-[26px] lg:leading-[1.3]">
+          {copy.subtitle}
         </p>
+
+        <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 items-center justify-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {copy.primaryCta} ↗
+          </a>
+          <Link
+            href="/blog"
+            className="inline-flex min-h-11 items-center font-sans text-[15px] font-bold text-white underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white"
+          >
+            {copy.blogCta}
+          </Link>
+          <Link
+            href="/services"
+            className="inline-flex min-h-11 items-center font-sans text-[15px] font-bold text-white underline decoration-brand-accent decoration-2 underline-offset-[3px] hover:decoration-white"
+          >
+            {copy.servicesCta}
+          </Link>
+        </div>
       </div>
     </main>
   )

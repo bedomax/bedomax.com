@@ -2,8 +2,8 @@
 title: "I like writing, why have a blog?"
 titleEs: "Me gusta escribir, ¿por qué tener un blog?"
 date: "2026-12-23"
-excerpt: "I have always liked reading blogs. I am starting this one to leave a record of my ideas, projects, and adventures."
-excerptEs: "Siempre me gustó leer blogs. Empiezo este para dejar registro de mis ideas, proyectos y aventuras."
+excerpt: "Since I started working with computers, I always liked reading blogs. They inspired me. I felt there was a lot of critical thinking in them. I learned a lot, and they made me want to write too."
+excerptEs: "Desde que empecé a trabajar con la computadora siempre me gustaba leer blogs. Me inspiraba. Sentía que había mucho pensamiento crítico de las cosas. Aprendía mucho y me inspiraba a poder escribir."
 author: "Bedo"
 tags: ["Life"]
 category: "Life"
