@@ -6,7 +6,15 @@ import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
 import { LocaleProvider } from "@/components/locale-provider"
 import { getLocale } from "@/lib/locale"
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site"
+import {
+  DEFAULT_OG_IMAGE,
+  ORGANIZATION_ID,
+  PERSON_ID,
+  PERSON_NAME,
+  SITE_NAME,
+  SITE_URL,
+  WEBSITE_ID,
+} from "@/lib/site"
 import "./globals.css"
 
 const lato = Lato({
@@ -53,25 +61,24 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   keywords: [
-    "Software Engineer",
-    "Software Developer",
-    "Entrepreneur",
-    "Growth Hacker",
-    "Web Development",
-    "Full Stack Developer",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Ruby on Rails",
     "Bedo",
+    "Bedo Maximiliano Cáceres Bernal",
+    "ingeniero de software",
+    "productos con IA",
+    "asesoría de IA",
+    "desarrollo de software",
+    "agentes de IA",
+    "LegalTech",
+    "AgTech",
     "bedomax",
   ],
-  authors: [{ name: "Bedo", url: siteUrl }],
-  creator: "Bedo",
-  publisher: "Bedo",
+  authors: [{ name: PERSON_NAME, url: siteUrl }],
+  creator: PERSON_NAME,
+  publisher: PERSON_NAME,
   alternates: {
     types: {
       "application/rss+xml": "/feed.xml",
+      "text/plain": "/llms.txt",
     },
   },
   formatDetection: {
@@ -136,9 +143,10 @@ export default function RootLayout({
   const personSchema = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Bedo Maximiliano Cáceres",
-    alternateName: "Bedo",
-    url: "https://www.bedomax.com",
+    "@id": PERSON_ID,
+    name: PERSON_NAME,
+    alternateName: ["Bedo", "Bedo Maximiliano Cáceres"],
+    url: SITE_URL,
     jobTitle: "Ingeniero de software y asesor de productos con IA",
     description:
       "Ingeniero de software con más de 20 años construyendo productos digitales. Asesoro a fundadores y equipos para llevar proyectos y prototipos de IA a productos reales.",
@@ -157,8 +165,9 @@ export default function RootLayout({
     ],
     worksFor: {
       "@type": "Organization",
+      "@id": ORGANIZATION_ID,
       name: "Bedomax SpA",
-      url: "https://www.bedomax.com",
+      url: SITE_URL,
     },
     areaServed: ["Latinoamérica", "España", "Ecuador", "Chile"],
     sameAs: [
@@ -167,20 +176,32 @@ export default function RootLayout({
       "https://x.com/bedomax",
       "https://instagram.com/bedomax",
     ],
-    image: "https://www.bedomax.com/images/about-avatar.png",
+    image: `${SITE_URL}/images/about-avatar.png`,
   }
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: "Bedo - Software, productos con IA y asesoría",
-    url: "https://www.bedomax.com",
+    url: SITE_URL,
     inLanguage: "es",
     description: "Sitio personal de Bedo. Software, productos con IA, blog y asesoría técnica y de producto.",
+    publisher: { "@id": PERSON_ID },
     author: {
       "@type": "Person",
-      name: "Bedo",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
     },
+  }
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORGANIZATION_ID,
+    name: "Bedomax SpA",
+    url: SITE_URL,
+    founder: { "@id": PERSON_ID },
   }
 
   return (
@@ -195,6 +216,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <link rel="describedby" href="/llms.txt" />
         <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
         <Analytics />
         </LocaleProvider>

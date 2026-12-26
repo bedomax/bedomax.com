@@ -22,6 +22,7 @@ category: "Building"
 minutes: 5
 featured: false
 published: true
+gptzero: "https://gptzero.me/share/s/example"
 ---
 
 Write the post in Markdown. Headings start at `##` because the page already has one title.
@@ -35,4 +36,4 @@ Write the post in Markdown. Headings start at `##` because the page already has 
 El cuerpo en español va después de este comentario. Si no está, la página en español usa el texto en inglés.
 ```
 
-`category` is one of `Building`, `Technology`, or `Life`, or a new label. `published: false` keeps a draft out of the site, the sitemap, and the feed. `featured: true` marks one story on the index. Each slug must be unique across every year and month folder.
+`category` is one of `Building`, `Technology`, or `Life`, or a new label. `published: false` keeps a draft out of the site, the sitemap, and the feed. `featured: true` marks one story on the index. Each slug must be unique across every year and month folder. `gptzero` is the share URL for that post’s GPTZero report. When it is present, the post shows a short link to that report.

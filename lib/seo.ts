@@ -3,7 +3,7 @@
  * Helper functions for SEO and structured data
  */
 
-import { DEFAULT_OG_IMAGE } from "@/lib/site"
+import { DEFAULT_OG_IMAGE, PERSON_ID, PERSON_NAME } from "@/lib/site"
 
 type SocialImage = {
   url: string
@@ -168,7 +168,8 @@ export function generateImageObjectSchema({
     ...(datePublished && { datePublished }),
     author: {
       "@type": "Person",
-      name: "Bedo Maximiliano Cáceres",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
     },
   }
 }

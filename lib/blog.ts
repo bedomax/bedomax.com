@@ -55,6 +55,8 @@ export interface BlogPost extends BlogListItem {
   note?: string
   noteEs?: string
   updated?: string
+  gptzero?: string
+  gptzeroImage?: string
 }
 
 function asDate(value: unknown): string {
@@ -238,6 +240,8 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     note: post.data.note ? String(post.data.note) : undefined,
     noteEs: post.data.noteEs ? String(post.data.noteEs) : undefined,
     updated: asDate(post.data.updated) || undefined,
+    gptzero: post.data.gptzero ? String(post.data.gptzero) : undefined,
+    gptzeroImage: post.data.gptzeroImage ? String(post.data.gptzeroImage) : undefined,
   }
 }
 

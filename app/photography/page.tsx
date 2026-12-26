@@ -1,24 +1,31 @@
 import { Metadata } from "next"
 import { Header } from "@/components/header"
 import { PhotographyContent } from "@/components/photography-content"
+import { getLocale } from "@/lib/locale"
 import { photos } from "@/lib/photography"
 import { socialMetadata } from "@/lib/seo"
 
-const title = "Mountain and City Photography"
-const description =
-  "Photographs from mountains, cities, and travel. Pause to keep the moment, open a photo to read the story behind it, and follow more work on Instagram."
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale()
+  const title = locale === "es" ? "Fotografía de montaña, ciudad y murales" : "Mountain, City, and Mural Photography"
+  const description =
+    locale === "es"
+      ? "Fotos de montañas, ciudades, murales y personas. Detente a guardar el momento, abre una foto para leer su historia y sigue más trabajo de Bedo en Instagram ahora."
+      : "Photographs from mountains, cities, murals, and people. Pause to keep the moment, open a photo to read the story behind it, and follow more work on Instagram."
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/photography",
-  },
-  ...socialMetadata({
-    title: `${title} | Bedo`,
+  return {
+    title,
     description,
-    url: "/photography",
-  }),
+    alternates: {
+      canonical: "/photography",
+    },
+    ...socialMetadata({
+      title: `${title} | Bedo`,
+      description,
+      url: "/photography",
+      locale: locale === "es" ? "es_LA" : "en_US",
+    }),
+  }
 }
 
 export default function PhotographyPage() {

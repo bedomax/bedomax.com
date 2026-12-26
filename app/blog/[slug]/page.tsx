@@ -6,7 +6,8 @@ import { Header } from "@/components/header"
 import { getPostBySlug, getAllPostSlugs } from "@/lib/blog"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
-import { SITE_URL } from "@/lib/site"
+import { socialMetadata } from "@/lib/seo"
+import { PERSON_ID, PERSON_NAME, SITE_URL } from "@/lib/site"
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -51,24 +52,27 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   return {
     title,
     description,
-    authors: [{ name: post.author || "Bedo" }],
+    authors: [{ name: PERSON_NAME }],
     alternates: {
       canonical: `/blog/${slug}`,
     },
+    ...socialMetadata({
+      title,
+      description,
+      url: `/blog/${slug}`,
+      type: "article",
+      locale: locale === "es" ? "es_LA" : "en_US",
+      images: [{ url: image }],
+    }),
     openGraph: {
       title,
       description,
       url: `/blog/${slug}`,
       type: "article",
+      locale: locale === "es" ? "es_LA" : "en_US",
       publishedTime: post.date,
       modifiedTime: post.updated || post.date,
-      authors: post.author ? [post.author] : undefined,
-      images: [image],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
+      authors: [PERSON_NAME],
       images: [image],
     },
   }
@@ -111,12 +115,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: post.image || `${siteUrl}/og-image.png`,
     author: {
       "@type": "Person",
-      name: post.author || "Bedo Maximiliano Cáceres",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
       url: siteUrl,
     },
     publisher: {
       "@type": "Person",
-      name: "Bedo Maximiliano Cáceres",
+      "@id": PERSON_ID,
+      name: PERSON_NAME,
       url: siteUrl,
     },
   }
@@ -139,7 +145,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <article className="relative z-10 px-4 pt-4 sm:px-6 lg:pl-12 lg:pr-[200px] lg:pt-[136px]">
         <header className="mt-5 lg:mt-8">
           <nav aria-label="Breadcrumb">
-            <Link href="/blog" className="inline-flex flex-col gap-1">
+            <Link href="/blog" className="inline-flex min-h-11 flex-col justify-center gap-1">
               <span className="font-sans text-[15px] font-bold leading-5">{blog.back}</span>
               <span className="h-1 w-full bg-brand-accent" />
             </Link>
@@ -162,12 +168,26 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             {category} · <time dateTime={post.date}>{formatDate(post.date, locale)}</time> · {post.minutes} {blog.min}
           </p>
 
-          <p className="mt-3 font-serif text-[16px] leading-6">
-            {blog.by}{" "}
-            <Link href="/about" rel="author" className="underline decoration-brand-accent underline-offset-4">
-              {post.author || "Bedo"}
-            </Link>
-          </p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="font-serif text-[16px] leading-6">
+              {blog.by}{" "}
+              <Link href="/about" rel="author" className="inline-flex min-h-11 items-center underline decoration-brand-accent underline-offset-4">
+                {post.author || "Bedo"}
+              </Link>
+            </p>
+            {post.gptzero ? (
+              <a
+                href={post.gptzero}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={blog.gptzero}
+                className="inline-flex min-h-11 flex-col justify-center gap-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              >
+                <span className="font-sans text-[15px] font-bold leading-5">{blog.gptzeroBadge} ↗</span>
+                <span className="h-1 w-full bg-brand-accent" />
+              </a>
+            ) : null}
+          </div>
           {note ? <p className="font-serif text-[15px] italic leading-6">{note}</p> : null}
         </header>
 
@@ -192,7 +212,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       </article>
 
       <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pl-12 lg:pr-[200px]">
-        <Link href="/" className="font-sans text-xs">
+        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
           @bedomax
         </Link>
         <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
@@ -202,7 +222,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
             >
               {link.name}
             </a>

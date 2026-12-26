@@ -60,7 +60,7 @@ export default function ContactPage() {
 
       <Header overlay />
 
-      <main className="relative z-10 flex-1 px-4 pb-16 pt-4 sm:px-6 lg:px-12 lg:pb-20 lg:pr-[150px] lg:pt-[108px]">
+      <main className="relative z-10 flex-1 px-4 pb-16 pt-4 sm:px-6 lg:px-12 lg:pb-20 lg:pr-[220px] lg:pt-[108px]">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-x-20">
           <div>
             <p className="mt-5 font-sans text-xs font-medium tracking-[2.35px] lg:mt-6">{copy.eyebrow}</p>
@@ -145,7 +145,7 @@ export default function ContactPage() {
 
       <div className="relative z-10 mt-8 border-t border-white px-4 py-4 sm:px-6 lg:px-12">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="font-sans text-xs">
+          <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
             @bedomax
           </Link>
           <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
@@ -155,7 +155,7 @@ export default function ContactPage() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
               >
                 {link.name}
               </a>

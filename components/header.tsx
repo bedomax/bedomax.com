@@ -39,12 +39,14 @@ function LanguageSwitch() {
             type="button"
             aria-pressed={selected}
             onClick={() => setLocale(code as Locale)}
-            className="flex flex-col items-end focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+            className="flex min-h-11 min-w-11 flex-col items-end justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
           >
-            <span className={`font-sans text-xs tracking-[1.6px] ${selected ? "text-white" : "text-white/50"}`}>
-              {code.toUpperCase()}
+            <span className="flex flex-col items-end">
+              <span className={`font-sans text-xs tracking-[1.6px] ${selected ? "text-white" : "text-white/50"}`}>
+                {code.toUpperCase()}
+              </span>
+              <span className={`mt-1 h-0.5 w-full bg-brand-accent ${selected ? "opacity-100" : "opacity-0"}`} />
             </span>
-            <span className={`mt-1 h-0.5 w-full bg-brand-accent ${selected ? "opacity-100" : "opacity-0"}`} />
           </button>
         )
       })}
@@ -93,7 +95,7 @@ export function Header({ overlay = false }: HeaderProps) {
           : "relative"
       }`}
     >
-      <Link href="/" className="relative z-50 flex shrink-0 items-end gap-[3px] lg:pointer-events-auto">
+      <Link href="/" className="relative z-50 flex min-h-11 shrink-0 items-end gap-[3px] lg:pointer-events-auto">
         <Image
           src="/images/logo-icon.svg"
           alt="Bedomax logo"
@@ -164,7 +166,7 @@ export function Header({ overlay = false }: HeaderProps) {
                   <Link
                     href={item.href}
                     aria-current={isActive && !(item.key === "blog" && category) ? "page" : undefined}
-                    className="group relative py-2 text-right font-sans text-sm font-medium tracking-[2px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                    className="group relative inline-flex min-h-11 items-center py-2 text-right font-sans text-sm font-medium tracking-[2px] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                     onClick={() => setOpen(false)}
                   >
                     {item.name}
@@ -183,7 +185,7 @@ export function Header({ overlay = false }: HeaderProps) {
                             key={entry.id}
                             href={entry.href}
                             aria-current={selected ? "page" : undefined}
-                            className="group relative py-1 text-right font-sans text-xs font-medium tracking-[1.6px] text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+                            className="group relative inline-flex min-h-11 min-w-11 items-center justify-end py-1 text-right font-sans text-xs font-medium tracking-[1.6px] text-white/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
                             onClick={() => setOpen(false)}
                           >
                             {entry.name}
