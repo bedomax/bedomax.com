@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     canonical: "/photography",
   },
   ...socialMetadata({
-    title: `${title} | Bedo - Software Engineer`,
+    title: `${title} | Bedo`,
     description,
     url: "/photography",
   }),

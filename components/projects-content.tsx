@@ -68,8 +68,9 @@ export function ProjectsContent() {
         </div>
 
         <h1 className="font-heading text-[40px] font-extrabold leading-[0.92] tracking-[-1.6px] sm:text-[56px] lg:text-[78px] lg:leading-[70px] lg:tracking-[-3.6px]">
-          {copy.title.map((line) => (
+          {copy.title.map((line, index) => (
             <span key={line} className="block">
+              {index > 0 ? " " : null}
               {line}
             </span>
           ))}

@@ -187,8 +187,9 @@ export function BlogContent({ articles }: { articles: Article[] }) {
           <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
         </div>
         <h1 className="mt-4 font-heading text-[42px] font-extrabold leading-[0.95] tracking-[-1.6px] sm:text-[60px] lg:text-[82px] lg:leading-[0.94] lg:tracking-[-3.2px]">
-          {copy.title.map((line) => (
+          {copy.title.map((line, index) => (
             <span key={line} className="block">
+              {index > 0 ? " " : null}
               {line}
             </span>
           ))}
@@ -252,8 +253,9 @@ export function BlogContent({ articles }: { articles: Article[] }) {
                               >
                                 <Link href={`/blog/${article.slug}`} className="transition-opacity hover:opacity-80">
                                   {featured
-                                    ? text.lines.map((line) => (
+                                    ? text.lines.map((line, index) => (
                                         <span key={line} className="block">
+                                          {index > 0 ? " " : null}
                                           {line}
                                         </span>
                                       ))

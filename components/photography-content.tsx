@@ -160,8 +160,9 @@ export function PhotographyContent({ photos }: { photos: Photo[] }) {
         </div>
 
         <h1 className="mt-4 font-heading text-[40px] font-extrabold leading-[0.9] tracking-[-1.6px] sm:text-[56px] lg:text-[78px] lg:leading-[68px] lg:tracking-[-3.6px]">
-          {copy.title.map((line) => (
+          {copy.title.map((line, index) => (
             <span key={line} className="block">
+              {index > 0 ? " " : null}
               {line}
             </span>
           ))}

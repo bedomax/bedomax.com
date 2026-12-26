@@ -43,7 +43,7 @@ const sourceSerif = localFont({
 const siteUrl = SITE_URL
 const siteName = SITE_NAME
 const siteDescription =
-  "Personal website of Bedo, a software engineer in Santiago. I build apps and platforms, and share projects, photography, and notes from the work."
+  "Sitio personal de Bedo. Software, productos con IA, blog y asesoría técnica y de producto."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "es_LA",
     url: siteUrl,
     siteName: siteName,
     title: siteName,
@@ -138,29 +138,45 @@ export default function RootLayout({
     "@type": "Person",
     name: "Bedo Maximiliano Cáceres",
     alternateName: "Bedo",
-    url: siteUrl,
-    jobTitle: "Software Engineer",
-    description: siteDescription,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Santiago",
-      addressCountry: "CL",
+    url: "https://www.bedomax.com",
+    jobTitle: "Ingeniero de software y asesor de productos con IA",
+    description:
+      "Ingeniero de software con más de 20 años construyendo productos digitales. Asesoro a fundadores y equipos para llevar proyectos y prototipos de IA a productos reales.",
+    inLanguage: ["es", "en"],
+    knowsLanguage: ["es", "en"],
+    knowsAbout: [
+      "Inteligencia Artificial",
+      "Desarrollo de software con IA",
+      "Agentes de IA",
+      "Vibe coding",
+      "Desarrollo de productos digitales",
+      "Arquitectura de software",
+      "Startups",
+      "AgTech",
+      "LegalTech",
+    ],
+    worksFor: {
+      "@type": "Organization",
+      name: "Bedomax SpA",
+      url: "https://www.bedomax.com",
     },
+    areaServed: ["Latinoamérica", "España", "Ecuador", "Chile"],
     sameAs: [
       "https://github.com/bedomax",
       "https://www.linkedin.com/in/bedomax/",
       "https://x.com/bedomax",
       "https://instagram.com/bedomax",
     ],
-    image: `${siteUrl}/images/about-avatar.png`,
+    image: "https://www.bedomax.com/images/about-avatar.png",
   }
 
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteName,
-    url: siteUrl,
-    description: siteDescription,
+    name: "Bedo - Software, productos con IA y asesoría",
+    url: "https://www.bedomax.com",
+    inLanguage: "es",
+    description: "Sitio personal de Bedo. Software, productos con IA, blog y asesoría técnica y de producto.",
     author: {
       "@type": "Person",
       name: "Bedo",

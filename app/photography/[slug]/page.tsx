@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
       canonical: `/photography/${photo.id}`,
     },
     ...socialMetadata({
-      title: `${title} | Bedo - Software Engineer`,
+      title: `${title} | Bedo`,
       description,
       url: `/photography/${photo.id}`,
       type: "article",

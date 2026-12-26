@@ -11,6 +11,7 @@ export function Hero() {
     <main className="relative z-10 flex flex-1 flex-col justify-center px-4 py-6 sm:px-6 lg:justify-start lg:px-[68px] lg:pb-16 lg:pt-[165px]">
       <h1 className="font-display text-[52px] font-black leading-[0.82] tracking-[-2px] text-white sm:text-[72px] sm:tracking-[-3px] lg:text-[148px] lg:leading-[122px] lg:tracking-[-5px]">
         <span className="block">{copy.line1}</span>
+        {" "}
         <span className="block">{copy.line2}</span>
       </h1>
 

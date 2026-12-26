@@ -34,6 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title,
       description,
       url: "/",
+      locale: locale === "es" ? "es_LA" : "en_US",
     }),
   }
 }

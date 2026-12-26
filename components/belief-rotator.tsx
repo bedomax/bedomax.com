@@ -35,8 +35,9 @@ export function BeliefRotator({ phrases }: { phrases: string[][] }) {
       className="mt-5 min-h-[7.2rem] font-heading text-[36px] font-extrabold leading-[0.98] tracking-[-1px] text-white sm:min-h-[8.5rem] sm:text-[48px] lg:min-h-[9.2rem] lg:text-[61px] lg:leading-[59px] lg:tracking-[-1.8px]"
     >
       <span className={`block transition-opacity duration-300 motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}>
-        {phrase.map((line) => (
+        {phrase.map((line, index) => (
           <span key={line} className="block">
+            {index > 0 ? " " : null}
             {line}
           </span>
         ))}

@@ -10,21 +10,27 @@ import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
 
-const title = "About Me, Career, and Work"
-const description =
-  "I've spent more than 20 years building technology products. Read my story, current work at Lexgo and Agrapp, and how I still solve real problems. Let's talk soon."
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale()
+  const title = locale === "es" ? "Mi historia" : "My story"
+  const description =
+    locale === "es"
+      ? "Más de 20 años construyendo software, startups y productos con IA. Conoce mi recorrido, los proyectos en los que trabajo hoy y cómo podemos conversar."
+      : "More than 20 years building software, startups, and AI products. Read my path, the projects I work on today, and how we can talk."
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/about",
-  },
-  ...socialMetadata({
-    title: `${title} | Bedo - Software Engineer`,
+  return {
+    title,
     description,
-    url: "/about",
-  }),
+    alternates: {
+      canonical: "/about",
+    },
+    ...socialMetadata({
+      title: `${title} | Bedo`,
+      description,
+      url: "/about",
+      locale: locale === "es" ? "es_LA" : "en_US",
+    }),
+  }
 }
 
 function LinkedText({ text }: { text: string }) {
