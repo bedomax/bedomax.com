@@ -351,7 +351,7 @@ export const photos: Photo[] = [
   },
   {
     id: "titicaca-family",
-    title: "Family by Lake Titicaca",
+    title: "Walking on Isla del Sol, Aymara families caught my attention. My grandmother was of Aymara origin, so I was excited to talk with them.",
     label: "MURALS",
     alt: "A woman, a child, and an older woman sitting by a stone wall, holding colorful woven textiles.",
     src: "/images/photo-titicaca-family.jpg",
