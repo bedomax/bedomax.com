@@ -22,9 +22,10 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/contact",
     },
     ...socialMetadata({
-      title: `${title} | Bedo - Software Engineer`,
+      title: `${title} | Bedo`,
       description,
       url: "/contact",
+      locale: locale === "es" ? "es_LA" : "en_US",
     }),
   }
 }
@@ -66,8 +67,9 @@ export default function ContactPage() {
             <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
 
             <h1 className="mt-4 font-heading text-[36px] font-extrabold leading-[0.95] tracking-[-1.2px] sm:text-[44px] lg:text-[48px] lg:leading-[46px] lg:tracking-[-1.8px]">
-              {copy.title.map((line) => (
+              {copy.title.map((line, index) => (
                 <span key={line} className="block">
+                  {index > 0 ? " " : null}
                   {line}
                 </span>
               ))}

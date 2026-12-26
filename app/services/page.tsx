@@ -5,6 +5,7 @@ import { Header } from "@/components/header"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
+import { SITE_URL } from "@/lib/site"
 
 const WHATSAPP_URL = "https://wa.me/56956134306"
 
@@ -49,18 +50,99 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: "/services",
     },
     ...socialMetadata({
-      title: `${title} | Bedo - Software Engineer`,
+      title: `${title} | Bedo`,
       description,
       url: "/services",
+      locale: locale === "es" ? "es_LA" : "en_US",
     }),
   }
 }
 
 export default function ServicesPage() {
-  const copy = messages(getLocale()).services
+  const locale = getLocale()
+  const copy = messages(locale).services
+  const siteUrl = SITE_URL
+  const provider = {
+    "@type": "Person",
+    name: "Bedo Maximiliano Cáceres",
+    url: siteUrl,
+    worksFor: {
+      "@type": "Organization",
+      name: "Bedomax SpA",
+      url: siteUrl,
+    },
+  }
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Asesoría para llevar tu proyecto de IA a un producto real",
+    url: `${siteUrl}/services`,
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Asesoría gratuita",
+          description: "30 minutos",
+          provider,
+        },
+        price: "0",
+        priceCurrency: "USD",
+        url: "https://calendly.com/bedomax",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Sesión de trabajo",
+          description: "1 hora",
+          provider,
+        },
+        price: "60",
+        priceCurrency: "USD",
+        url: "https://calendly.com/bedomax",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Producto mensual",
+          description: "6 horas semanales",
+          provider,
+        },
+        price: "999",
+        priceCurrency: "USD",
+        url: "https://calendly.com/bedomax",
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "A la medida",
+          description: "Cotización después de una reunión",
+          provider,
+        },
+        url: "https://calendly.com/bedomax",
+      },
+    ],
+  }
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: copy.faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  }
 
   return (
     <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden bg-brand-500 sm:h-[460px] lg:h-[520px]" aria-hidden="true">
         <Image
           src="/images/services-hero-background.jpg"
@@ -80,8 +162,9 @@ export default function ServicesPage() {
         <div className="mt-2 h-1 w-14 bg-brand-accent" aria-hidden="true" />
 
         <h1 className="mt-4 font-heading text-[36px] font-extrabold leading-[0.95] tracking-[-1.2px] sm:text-[52px] lg:text-[64px] lg:leading-[1.02] lg:tracking-[-2px]">
-          {copy.title.map((line) => (
+          {copy.title.map((line, index) => (
             <span key={line} className="block">
+              {index > 0 ? " " : null}
               {line}
             </span>
           ))}
@@ -200,6 +283,20 @@ export default function ServicesPage() {
         <p className="mt-8 max-w-[40rem] font-serif text-[16px] leading-[1.5] text-white/85 sm:text-[18px]">
           <LinkedText text={copy.support} />
         </p>
+
+        <section className="mt-12 max-w-[40rem] border-t border-white/20 pt-8">
+          <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
+            {copy.faqTitle}
+          </h2>
+          <dl className="mt-6 flex flex-col gap-6">
+            {copy.faq.map((item) => (
+              <div key={item.q}>
+                <dt className="font-heading text-[18px] font-bold leading-[1.3] tracking-[-0.3px]">{item.q}</dt>
+                <dd className="mt-2 font-serif text-[16px] leading-[1.5] text-white/90 sm:text-[18px]">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </main>
 
       <footer className="relative z-10 px-4 pb-8 sm:px-6 lg:px-12">

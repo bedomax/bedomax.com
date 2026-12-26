@@ -6,9 +6,8 @@ import { getAllPosts } from "@/lib/blog"
 import { socialMetadata } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
 
-const title = "Stories on Building and Tech"
-const description =
-  "Notes on building products, technology, and staying curious. Read stories about shipping work, choosing tools, and paying attention, then get in touch."
+const title = "Blog"
+const description = "Notas sobre construir software, productos con IA, proyectos y la vida."
 
 interface BlogPageProps {
   searchParams: Promise<{
@@ -39,9 +38,10 @@ export async function generateMetadata({ searchParams }: BlogPageProps): Promise
     },
     robots: searching ? { index: false, follow: true } : undefined,
     ...socialMetadata({
-      title: `${title} | Bedo - Software Engineer`,
+      title: `${title} | Bedo`,
       description,
       url: canonical,
+      locale: "es_LA",
     }),
   }
 }
@@ -55,7 +55,7 @@ export default async function BlogPage() {
     name: "Blog | Bedo",
     description,
     url: `${siteUrl}/blog`,
-    inLanguage: "en",
+    inLanguage: "es",
     author: {
       "@type": "Person",
       name: "Bedo Maximiliano Cáceres",
@@ -63,8 +63,8 @@ export default async function BlogPage() {
     },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
-      headline: post.title,
-      description: post.excerpt,
+      headline: post.titleEs || post.title,
+      description: post.excerptEs || post.excerpt,
       datePublished: post.date,
       url: `${siteUrl}/blog/${post.slug}`,
       author: {

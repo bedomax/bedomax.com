@@ -26,12 +26,14 @@ export function socialMetadata({
   url,
   type = "website",
   images = [DEFAULT_OG_IMAGE],
+  locale = "es_LA",
 }: {
   title: string
   description: string
   url: string
   type?: "website" | "article"
   images?: SocialImage[]
+  locale?: "es_LA" | "en_US"
 }) {
   return {
     openGraph: {
@@ -39,6 +41,7 @@ export function socialMetadata({
       description,
       url,
       type,
+      locale,
       images,
     },
     twitter: {

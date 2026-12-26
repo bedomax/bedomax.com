@@ -147,8 +147,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
           <h1 className="mt-5 max-w-[52rem] font-heading text-[36px] font-extrabold leading-[1.05] tracking-[-1.2px] sm:text-[52px] lg:text-[64px] lg:leading-[1.02] lg:tracking-[-2px]">
             {titleLines ? (
-              titleLines.map((line) => (
+              titleLines.map((line, index) => (
                 <span key={line} className="block">
+                  {index > 0 ? " " : null}
                   {line}
                 </span>
               ))

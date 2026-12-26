@@ -2,9 +2,9 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Bedo - Software Engineer',
+    name: 'Bedo',
     short_name: 'Bedo',
-    description: 'Personal website of Bedo - Software Engineer, Entrepreneur, and Growth Hacker',
+    description: 'Sitio personal de Bedo. Software, productos con IA, blog y asesoría técnica y de producto.',
     start_url: '/',
     display: 'standalone',
     background_color: '#1E3A8A',
@@ -27,7 +27,7 @@ export default function manifest(): MetadataRoute.Manifest {
       },
     ],
     categories: ['business', 'productivity', 'developer'],
-    lang: 'en',
+    lang: 'es',
     orientation: 'portrait-primary',
     scope: '/',
   }

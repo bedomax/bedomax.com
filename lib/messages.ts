@@ -441,6 +441,29 @@ const en = {
     },
     support:
       "Or if you want to buy me a coffee ☕ or donate 💛 to my social project [Cheveramas](https://www.instagram.com/cheveramas/) 🎪, here is my PayPal: [paypal.me/bedomaxweb](https://paypal.me/bedomaxweb) 🙂",
+    faqTitle: "Frequently asked questions",
+    faq: [
+      {
+        q: "What kind of projects is the advisory for?",
+        a: "Prototypes built with Cursor, Lovable, Bolt, v0, ChatGPT, or other AI tools, and live products that need architecture, security, and next steps put in order.",
+      },
+      {
+        q: "How do billing and VAT work?",
+        a: "Prices are in US dollars and do not include VAT. Invoices go through Bedomax SpA in Chile. VAT applies only in Chile; for other countries an export invoice is issued.",
+      },
+      {
+        q: "Do we sign a confidentiality agreement?",
+        a: "Yes. We sign an NDA before I review code or work on the project.",
+      },
+      {
+        q: "Is there a discount for NGOs?",
+        a: "Yes. NGOs and nonprofit projects get a 40% discount.",
+      },
+      {
+        q: "Where do you work from?",
+        a: "I work remotely from Ecuador and Chile with clients in Latin America and Spain.",
+      },
+    ],
   },
 }
 
@@ -885,6 +908,29 @@ const es: Dictionary = {
     },
     support:
       "O si deseas invitarme un café ☕ o una donación 💛 para mi proyecto social [Cheveramas](https://www.instagram.com/cheveramas/) 🎪, dejo mi cuenta PayPal: [paypal.me/bedomaxweb](https://paypal.me/bedomaxweb) 🙂",
+    faqTitle: "Preguntas frecuentes",
+    faq: [
+      {
+        q: "¿Para qué tipo de proyectos sirve la asesoría?",
+        a: "Para prototipos hechos con Cursor, Lovable, Bolt, v0, ChatGPT u otras herramientas de IA, y para productos en marcha que necesitan ordenar arquitectura, seguridad y siguientes pasos.",
+      },
+      {
+        q: "¿Cómo funciona la facturación y el IVA?",
+        a: "Los precios están en dólares y no incluyen IVA. Se factura por medio de Bedomax SpA en Chile. El IVA solo aplica en Chile; para otros países se emite factura de exportación.",
+      },
+      {
+        q: "¿Se firma acuerdo de confidencialidad?",
+        a: "Sí. Se firma un NDA antes de revisar código o trabajar en el proyecto.",
+      },
+      {
+        q: "¿Hay descuento para ONGs?",
+        a: "Sí. Hay un 40% de descuento para ONGs y proyectos sin fines de lucro.",
+      },
+      {
+        q: "¿Desde dónde trabajas?",
+        a: "Trabajo remoto desde Ecuador y Chile con clientes de Latinoamérica y España.",
+      },
+    ],
   },
 }
 
