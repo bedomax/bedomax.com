@@ -7,21 +7,26 @@ import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
 
-const title = "Contact Me to Work Together"
-const description =
-  "Have a project in mind, a question, or something to share? Write by email, WhatsApp, or the contact form, and let's work together on your next product."
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale()
+  const title = locale === "es" ? "Conversemos" : "Let's talk"
+  const description =
+    locale === "es"
+      ? "Agenda una reunión, escribe por WhatsApp o envíame un correo si quieres revisar un proyecto con IA o simplemente saludar."
+      : "Book a meeting, write on WhatsApp, or send an email if you want to review an AI project or just say hello."
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/contact",
-  },
-  ...socialMetadata({
-    title: `${title} | Bedo - Software Engineer`,
+  return {
+    title,
     description,
-    url: "/contact",
-  }),
+    alternates: {
+      canonical: "/contact",
+    },
+    ...socialMetadata({
+      title: `${title} | Bedo - Software Engineer`,
+      description,
+      url: "/contact",
+    }),
+  }
 }
 
 const elsewhere = [
@@ -71,6 +76,18 @@ export default function ContactPage() {
             <p className="mt-4 max-w-[420px] font-serif text-[18px] leading-[1.35] sm:text-[20px] lg:text-[22px] lg:leading-[30px]">
               {copy.intro}
             </p>
+
+            <div className="mt-8">
+              <p className="font-sans text-xs tracking-[1.8px]">{copy.calendly}</p>
+              <a
+                href="https://calendly.com/bedomax"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              >
+                {copy.calendlyAction} ↗
+              </a>
+            </div>
 
             <div className="mt-8">
               <p className="font-sans text-xs tracking-[1.8px]">{copy.email}</p>

@@ -175,6 +175,26 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-brand-500 px-4 py-14 sm:px-6 lg:px-[76px] lg:py-16">
+        <div className="max-w-[42rem]">
+          <div className="h-1.5 w-[69px] bg-brand-accent" aria-hidden="true" />
+          <p className="mt-5 font-serif text-[18px] font-normal leading-[1.4] text-white lg:text-[21px]">
+            {copy.close1}
+          </p>
+          <p className="mt-4 font-serif text-[18px] font-normal leading-[1.4] text-white lg:text-[21px]">
+            {copy.close2}
+          </p>
+          <a
+            href="https://calendly.com/bedomax"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex min-h-11 items-center justify-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          >
+            {copy.closeCta} ↗
+          </a>
+        </div>
+      </section>
+
       <Footer />
     </div>
   )

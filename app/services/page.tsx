@@ -31,21 +31,29 @@ function LinkedText({ text }: { text: string }) {
   })
 }
 
-const title = "Pricing and Plans to Work Together"
-const description =
-  "Free 30-minute advisory, a one-hour session for $60, a monthly product plan for $999, or a custom quote. Compare the plans and get in touch."
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = getLocale()
+  const title =
+    locale === "es"
+      ? "Asesoría para llevar tu proyecto de IA a un producto real"
+      : "Advisory to take your AI project to a real product"
+  const description =
+    locale === "es"
+      ? "Revisemos tu prototipo de IA, la parte técnica y los siguientes pasos para lanzar. Agenda 30 minutos gratis o una sesión de una hora."
+      : "Let's review your AI prototype, the technical side, and the next steps to launch. Book 30 free minutes or a one-hour session."
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: {
-    canonical: "/services",
-  },
-  ...socialMetadata({
-    title: `${title} | Bedo - Software Engineer`,
+  return {
+    title,
     description,
-    url: "/services",
-  }),
+    alternates: {
+      canonical: "/services",
+    },
+    ...socialMetadata({
+      title: `${title} | Bedo - Software Engineer`,
+      description,
+      url: "/services",
+    }),
+  }
 }
 
 export default function ServicesPage() {
@@ -82,7 +90,43 @@ export default function ServicesPage() {
         <p className="mt-4 max-w-[40rem] font-serif text-[18px] leading-[1.45] sm:text-[20px] lg:text-[22px]">
           {copy.intro}
         </p>
-        <p className="mt-3 font-serif text-[15px] leading-6 text-white/75">{copy.currency}</p>
+
+        <section className="mt-10 max-w-[40rem]">
+          <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
+            {copy.audienceTitle}
+          </h2>
+          <ul className="mt-4 flex flex-col gap-3">
+            {copy.audience.map((item) => (
+              <li key={item} className="flex gap-2 font-serif text-[16px] leading-[1.45] sm:text-[18px]">
+                <span className="mt-[0.45em] h-1.5 w-1.5 shrink-0 bg-brand-accent" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-10 max-w-[40rem]">
+          <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
+            {copy.howTitle}
+          </h2>
+          <ol className="mt-4 flex flex-col gap-3">
+            {copy.how.map((item, index) => (
+              <li key={item} className="flex gap-3 font-serif text-[16px] leading-[1.45] sm:text-[18px]">
+                <span className="font-sans text-[13px] font-bold tracking-[1.4px] text-brand-accent">{index + 1}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-10 max-w-[40rem]">
+          <h2 className="font-heading text-[24px] font-extrabold leading-none tracking-[-0.5px] sm:text-[28px]">
+            {copy.whyTitle}
+          </h2>
+          <p className="mt-4 font-serif text-[16px] leading-[1.5] sm:text-[18px]">{copy.why}</p>
+        </section>
+
+        <p className="mt-10 font-serif text-[15px] leading-6 text-white/75">{copy.currency}</p>
         <p className="mt-2 max-w-[40rem] font-serif text-[15px] leading-6 text-white/75">{copy.discount}</p>
 
         <div className="mt-8 max-w-[40rem] border-t border-white/20 pt-5">
@@ -129,7 +173,7 @@ export default function ServicesPage() {
 
               <div className="mt-auto pt-6">
                 <a
-                  href={whatsappHref(plan.whatsapp)}
+                  href={plan.href || whatsappHref(plan.whatsapp)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 w-full items-center justify-center bg-brand-accent px-4 py-2.5 text-center font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
