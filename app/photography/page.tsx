@@ -7,11 +7,11 @@ import { socialMetadata } from "@/lib/seo"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale()
-  const title = locale === "es" ? "Fotografía de montaña, ciudad y murales" : "Mountain, City, and Mural Photography"
+  const title = locale === "es" ? "Fotografía de montaña, escalada, ciudad y murales" : "Mountain, Climbing, City, and Mural Photography"
   const description =
     locale === "es"
-      ? "Fotos de montañas, ciudades, murales y personas. Detente a guardar el momento, abre una foto para leer su historia y sigue más trabajo de Bedo en Instagram ahora."
-      : "Photographs from mountains, cities, murals, and people. Pause to keep the moment, open a photo to read the story behind it, and follow more work on Instagram."
+      ? "Fotos de montañas, escalada, ciudades, murales y personas. Detente a guardar el momento, abre una foto para leer su historia y sigue más trabajo de Bedo en Instagram ahora."
+      : "Photographs from mountains, climbing, cities, murals, and people. Pause to keep the moment, open a photo to read the story behind it, and follow more work on Instagram."
 
   return {
     title,
