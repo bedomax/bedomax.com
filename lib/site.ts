@@ -9,9 +9,9 @@ export const CALENDLY_URL = "https://calendly.com/bedomax"
 export const WHATSAPP_URL = "https://wa.me/56956134306"
 export const DEFAULT_OG_IMAGE = {
   url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: SITE_NAME,
+  width: 1024,
+  height: 576,
+  alt: "Soy Bedo, AI software developer, product designer, and entrepreneur, over a blue mountain landscape.",
 }
 
 export function whatsappHref(message: string) {
