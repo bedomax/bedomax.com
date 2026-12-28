@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { BeliefRotator } from "@/components/belief-rotator"
 import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
 import { VolunteerPhotos } from "@/components/volunteer-photos"
 import { SelfieAvatar } from "@/components/selfie-avatar"
 import { getLocale } from "@/lib/locale"
@@ -55,7 +54,7 @@ function LinkedText({ text }: { text: string }) {
 export default function AboutPage() {
   const copy = messages(getLocale()).about
   return (
-    <div className="flex min-h-screen flex-col bg-brand-500">
+    <div className="flex flex-1 flex-col bg-brand-500">
       <section className="relative overflow-hidden bg-brand-500">
         <Image
           src="/images/about-hero-background.png"
@@ -200,8 +199,6 @@ export default function AboutPage() {
           </a>
         </div>
       </section>
-
-      <Footer />
     </div>
   )
 }

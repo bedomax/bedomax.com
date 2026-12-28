@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { PhotoLightbox } from "@/components/photo-lightbox"
 import { getLocale } from "@/lib/locale"
@@ -79,14 +78,13 @@ export default async function PhotographyPhotoPage({ params }: PhotoPageProps) {
   ])
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(imageSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
       <div className="flex-1">
         <PhotoLightbox photoId={photo.id} />
       </div>
-      <Footer />
     </div>
   )
 }

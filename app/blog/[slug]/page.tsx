@@ -15,12 +15,6 @@ interface BlogPostPageProps {
   }>
 }
 
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
-
 function formatDate(date: string, locale: "en" | "es") {
   return new Date(`${date.slice(0, 10)}T00:00:00`).toLocaleDateString(locale === "es" ? "es-CL" : "en-US", {
     month: "long",
@@ -137,7 +131,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
@@ -196,10 +190,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             [&_p]:mb-6
             [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-heading [&_h2]:text-[26px] [&_h2]:font-extrabold [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.4px] sm:[&_h2]:text-[30px]
             [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-bold
-            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[1.45]
+            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[1.45] [&_blockquote]:text-white/80
             [&_figure]:my-6
-            [&_img]:h-auto [&_img]:w-full
-            [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5
+            [&_img]:h-auto [&_img]:w-full [&_img]:border [&_img]:border-white/50
+            [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5 [&_figcaption]:text-white/80
             [&_a]:underline [&_a]:underline-offset-4
             [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5
             [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5
@@ -210,25 +204,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
         <BlogActions slug={slug} title={title} />
       </article>
-
-      <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pl-12 lg:pr-[200px]">
-        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
-          @bedomax
-        </Link>
-        <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
-          {socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-      </div>
     </div>
   )
 }

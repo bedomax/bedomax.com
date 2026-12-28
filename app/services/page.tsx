@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { Header } from "@/components/header"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
@@ -136,7 +135,7 @@ export default function ServicesPage() {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[420px] overflow-hidden bg-brand-500 sm:h-[460px] lg:h-[520px]" aria-hidden="true">
@@ -300,12 +299,6 @@ export default function ServicesPage() {
           </div>
         </section>
       </main>
-
-      <footer className="relative z-10 px-4 pb-8 sm:px-6 lg:px-12">
-        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
-          @bedomax
-        </Link>
-      </footer>
     </div>
   )
 }

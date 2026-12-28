@@ -4,6 +4,7 @@ import { Inter, Lato, Montserrat } from "next/font/google"
 import localFont from "next/font/local"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+import { Footer } from "@/components/footer"
 import { LocaleProvider } from "@/components/locale-provider"
 import { getLocale } from "@/lib/locale"
 import {
@@ -221,7 +222,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <link rel="describedby" href="/llms.txt" />
-        <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+        <div className="flex min-h-screen flex-col">
+          <div className="flex flex-1 flex-col">
+            <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+          </div>
+          <Footer />
+        </div>
         <Analytics />
         </LocaleProvider>
       </body>

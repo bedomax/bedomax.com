@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import Image from "next/image"
-import Link from "next/link"
 import { Header } from "@/components/header"
 import { ContactForm } from "@/components/contact-form"
 import { getLocale } from "@/lib/locale"
@@ -36,17 +35,11 @@ const elsewhere = [
   { name: "Instagram", href: "https://instagram.com/bedomax" },
 ]
 
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
-
 export default function ContactPage() {
   const copy = messages(getLocale()).contact
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[150px] overflow-hidden bg-brand-500" aria-hidden="true">
         <Image
           src="/images/hero-background.png"
@@ -142,27 +135,6 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-
-      <div className="relative z-10 mt-8 border-t border-white px-4 py-4 sm:px-6 lg:px-12">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
-            @bedomax
-          </Link>
-          <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
-            {socialLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
     </div>
   )
 }
