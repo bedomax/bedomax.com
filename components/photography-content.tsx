@@ -1,6 +1,5 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react"
 import { LoadingPhoto } from "@/components/loading-photo"
@@ -13,12 +12,6 @@ import {
   type Photo,
   type PhotoFilter,
 } from "@/lib/photography"
-
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
 
 function photoIdFromPath(pathname: string) {
   const match = pathname.match(/^\/photography\/([^/]+)$/)
@@ -238,32 +231,6 @@ export function PhotographyContent({ photos }: { photos: Photo[] }) {
             <span className="font-sans text-base font-bold leading-5">{copy.instagram} ↗</span>
             <span className="h-1 w-[164px] bg-brand-accent transition-opacity group-hover:opacity-70" />
           </a>
-        </div>
-
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="flex items-center gap-5">
-            <Image
-              src="/images/avatar.png"
-              alt="Bedo Maximiliano Cáceres Bernal"
-              width={44}
-              height={44}
-              className="size-11 rounded-full object-cover"
-            />
-            <span className="font-sans text-xs">@bedomax</span>
-          </Link>
-          <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
-            {socialLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
 

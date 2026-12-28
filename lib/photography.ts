@@ -111,7 +111,7 @@ export const photos: Photo[] = [
   },
   {
     id: "detroit-skyline",
-    title: "Detroit from the river. I have been to the United States five times, but my ESTA was canceled because of my remote work. I went to Windsor to visit my beautiful Kayla. This was the view from a place where I was, and now I cannot go back.",
+    title: "Detroit from the river. I have been to the United States five times, but my ESTA was canceled because of my remote work. I went to Windsor, Canada to visit my beautiful Kayla. This was the view from a place where I was, and now I cannot go back.",
     label: "CITIES",
     alt: "The Detroit skyline across the river under a blue sky with scattered clouds.",
     src: "/images/photo-detroit-skyline.jpg",
