@@ -70,10 +70,10 @@ export default async function Home() {
           alt=""
           fill
           sizes="100vw"
-          className="pointer-events-none object-cover object-right"
+          className="pointer-events-none hidden object-cover object-right sm:block"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-brand-500/42 sm:bg-[linear-gradient(to_right,rgb(24_71_191/0.55)_0%,rgb(24_71_191/0.22)_48%,rgb(24_71_191/0)_100%)] lg:bg-[linear-gradient(to_right,rgb(24_71_191/0.52)_0%,rgb(24_71_191/0.22)_42%,rgb(24_71_191/0.02)_68%,rgb(24_71_191/0)_100%)]"
+          className="pointer-events-none absolute inset-0 hidden bg-brand-500/42 sm:block sm:bg-[linear-gradient(to_right,rgb(24_71_191/0.55)_0%,rgb(24_71_191/0.22)_48%,rgb(24_71_191/0)_100%)] lg:bg-[linear-gradient(to_right,rgb(24_71_191/0.52)_0%,rgb(24_71_191/0.22)_42%,rgb(24_71_191/0.02)_68%,rgb(24_71_191/0)_100%)]"
           aria-hidden="true"
         />
         <div className="relative z-10">
