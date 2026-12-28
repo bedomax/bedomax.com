@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
@@ -18,7 +17,7 @@ export default function NotFound() {
   const copy = messages(locale).notFound
 
   return (
-    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <Header overlay />
       <main className="relative z-10 flex flex-1 flex-col justify-center px-4 pb-16 pt-28 sm:px-6 lg:px-12 lg:pt-[160px]">
         <p className="font-sans text-xs font-medium tracking-[2.35px]">404</p>
@@ -34,7 +33,6 @@ export default function NotFound() {
           {copy.home}
         </Link>
       </main>
-      <Footer />
     </div>
   )
 }

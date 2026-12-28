@@ -13,12 +13,6 @@ const filters = [
 
 type FilterId = (typeof filters)[number]["id"]
 
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
-
 function ProjectIndex({ number, label }: { number: string; label: string }) {
   return (
     <p className="flex items-center gap-2 text-xs leading-4 tracking-[1.6px]">
@@ -201,32 +195,6 @@ export function ProjectsContent() {
             <span className="font-sans text-[19px] font-bold leading-[23px]">{copy.talk} ↗</span>
             <span className="h-1 w-full bg-brand-accent transition-opacity group-hover:opacity-70" />
           </Link>
-        </div>
-
-        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <Link href="/" className="flex items-center gap-5">
-            <Image
-              src="/images/avatar.png"
-              alt="Bedo Maximiliano Cáceres Bernal"
-              width={44}
-              height={44}
-              className="size-11 rounded-full object-cover"
-            />
-            <span className="font-sans text-xs text-white">@bedomax</span>
-          </Link>
-          <nav aria-label="Social links" className="flex gap-9 font-sans text-xs tracking-[1.45px]">
-            {socialLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-              >
-                {link.name}
-              </a>
-            ))}
-          </nav>
         </div>
       </section>
     </div>

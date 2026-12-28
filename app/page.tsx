@@ -3,7 +3,6 @@ import Image from "next/image"
 import Link from "next/link"
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { Footer } from "@/components/footer"
 import { getAllPosts } from "@/lib/blog"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
@@ -50,7 +49,7 @@ export default async function Home() {
     : null
 
   return (
-    <div className="relative flex min-h-screen flex-col bg-brand-500">
+    <div className="relative flex flex-1 flex-col bg-brand-500">
       <section className="relative flex min-h-screen flex-col overflow-hidden bg-brand-500">
         <Image
           src="/images/hero-background.png"
@@ -136,8 +135,6 @@ export default async function Home() {
           </li>
         </ul>
       </section>
-
-      <Footer variant="home" />
     </div>
   )
 }

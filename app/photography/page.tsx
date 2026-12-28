@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function PhotographyPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <Header overlay />
       <PhotographyContent photos={photos} />
     </div>

@@ -9,12 +9,6 @@ import type { BlogListItem } from "@/lib/blog"
 type Article = BlogListItem
 const BLOG_PAGE_SIZE = 5
 
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
-
 function formatPostDate(date: string, locale: "en" | "es") {
   const formatted = new Date(`${date}T00:00:00`).toLocaleDateString(locale === "es" ? "es-CL" : "en-US", {
     month: "long",
@@ -414,25 +408,6 @@ export function BlogContent({ articles }: { articles: Article[] }) {
           </aside>
         </div>
       </div>
-
-      <footer className="flex flex-col gap-4 px-4 pb-6 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-12">
-        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
-          @bedomax
-        </Link>
-        <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
-          {socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-      </footer>
     </main>
   )
 }

@@ -15,12 +15,6 @@ interface BlogPostPageProps {
   }>
 }
 
-const socialLinks = [
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-]
-
 function formatDate(date: string, locale: "en" | "es") {
   return new Date(`${date.slice(0, 10)}T00:00:00`).toLocaleDateString(locale === "es" ? "es-CL" : "en-US", {
     month: "long",
@@ -137,7 +131,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <Header overlay />
@@ -210,25 +204,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         />
         <BlogActions slug={slug} title={title} />
       </article>
-
-      <div className="relative z-10 mt-10 flex flex-col gap-4 px-4 pb-8 pt-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:pl-12 lg:pr-[200px]">
-        <Link href="/" className="inline-flex min-h-11 items-center font-sans text-xs">
-          @bedomax
-        </Link>
-        <nav aria-label="Social links" className="flex gap-8 font-sans text-xs tracking-[1.45px]">
-          {socialLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-11 items-center justify-center transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
-            >
-              {link.name}
-            </a>
-          ))}
-        </nav>
-      </div>
     </div>
   )
 }

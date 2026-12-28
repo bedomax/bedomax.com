@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function ProjectsPage() {
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-brand-500 text-white">
+    <div className="relative flex flex-1 flex-col overflow-x-clip bg-brand-500 text-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[360px] overflow-hidden bg-brand-500 sm:h-[400px] lg:h-[428px]" aria-hidden="true">
         <Image
           src="/images/projects-volcano.jpg"
