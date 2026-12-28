@@ -222,7 +222,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
         <link rel="describedby" href="/llms.txt" />
-        <div className="flex min-h-screen flex-col">
+        <div className="flex min-h-screen flex-col bg-brand-500">
           <div className="flex flex-1 flex-col">
             <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
           </div>
