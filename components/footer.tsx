@@ -12,7 +12,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative z-10 shrink-0 bg-brand-700 px-4 py-5 sm:px-6 lg:px-[70px] lg:py-0">
+    <footer className="relative z-10 mt-12 shrink-0 bg-brand-700 px-4 py-5 sm:px-6 lg:px-[70px] lg:py-0">
       <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:h-[92px] lg:flex-nowrap lg:gap-0">
         <SelfieAvatar className="size-10 sm:size-12 lg:size-[58px]" />
 
