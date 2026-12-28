@@ -11,6 +11,7 @@ minutes: 3
 featured: false
 published: true
 image: "/images/are-saas-going-to-die.jpg"
+gptzero: "https://gptzero.me/share/s/6077a875-330e-4a95-a58b-4f66d5ea0034"
 ---
 
 ![A person at a laptop, thinking about code, data, and a cloud service](/images/are-saas-going-to-die.jpg)
