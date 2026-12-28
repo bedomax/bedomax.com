@@ -196,10 +196,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             [&_p]:mb-6
             [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:font-heading [&_h2]:text-[26px] [&_h2]:font-extrabold [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.4px] sm:[&_h2]:text-[30px]
             [&_h3]:mb-2 [&_h3]:mt-8 [&_h3]:font-heading [&_h3]:text-[22px] [&_h3]:font-bold
-            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[1.45]
+            [&_blockquote]:my-6 [&_blockquote]:border-l-4 [&_blockquote]:border-brand-accent [&_blockquote]:pl-4 [&_blockquote]:text-[22px] [&_blockquote]:leading-[1.45] [&_blockquote]:text-white/80
             [&_figure]:my-6
-            [&_img]:h-auto [&_img]:w-full
-            [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5
+            [&_img]:h-auto [&_img]:w-full [&_img]:border [&_img]:border-white/50
+            [&_figcaption]:mt-2 [&_figcaption]:font-sans [&_figcaption]:text-[13px] [&_figcaption]:not-italic [&_figcaption]:leading-5 [&_figcaption]:text-white/80
             [&_a]:underline [&_a]:underline-offset-4
             [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5
             [&_ol]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5

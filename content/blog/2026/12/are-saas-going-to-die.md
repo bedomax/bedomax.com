@@ -14,7 +14,10 @@ image: "/images/are-saas-going-to-die.jpg"
 gptzero: "https://gptzero.me/share/s/6077a875-330e-4a95-a58b-4f66d5ea0034"
 ---
 
-![A person at a laptop, thinking about code, data, and a cloud service](/images/are-saas-going-to-die.jpg)
+<figure>
+  <img src="/images/are-saas-going-to-die.jpg" alt="A person at a laptop, thinking about code, data, and a cloud service" />
+  <figcaption>Image generated with AI</figcaption>
+</figure>
 
 The other day I read a post on X by [@aplusk](https://x.com/aplusk/status/2135547173458911373), yes, the movie celebrity who has invested in startups. He says this explicitly:
 
@@ -38,7 +41,10 @@ I'm writing this post at the end of 2026. Let's see what happens through 2028, b
 
 <!-- es -->
 
-![Una persona frente al computador, pensando en código, datos y un servicio en la nube](/images/are-saas-going-to-die.jpg)
+<figure>
+  <img src="/images/are-saas-going-to-die.jpg" alt="Una persona frente al computador, pensando en código, datos y un servicio en la nube" />
+  <figcaption>Imagen generada con AI</figcaption>
+</figure>
 
 El otro día leí un post en X [@aplusk](https://x.com/aplusk/status/2135547173458911373), sí, la celebridad de cine que ha invertido en startups, dice explícitamente esto:
 
