@@ -10,7 +10,10 @@ category: "Technology"
 minutes: 3
 featured: false
 published: true
+image: "/images/are-saas-going-to-die.jpg"
 ---
+
+![A person at a laptop, thinking about code, data, and a cloud service](/images/are-saas-going-to-die.jpg)
 
 The other day I read a post on X by [@aplusk](https://x.com/aplusk/status/2135547173458911373), yes, the movie celebrity who has invested in startups. He says this explicitly:
 
@@ -33,6 +36,8 @@ SaaS will lose market, yes, but they will have more opportunities from all the s
 I'm writing this post at the end of 2026. Let's see what happens through 2028, but I can smell that this is going to happen and I'm seeing many vibecoders in this situation.
 
 <!-- es -->
+
+![Una persona frente al computador, pensando en código, datos y un servicio en la nube](/images/are-saas-going-to-die.jpg)
 
 El otro día leí un post en X [@aplusk](https://x.com/aplusk/status/2135547173458911373), sí, la celebridad de cine que ha invertido en startups, dice explícitamente esto:
 
