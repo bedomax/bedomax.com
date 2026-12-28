@@ -7,8 +7,7 @@ import { getAllPosts } from "@/lib/blog"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
-
-const CALENDLY_URL = "https://calendly.com/bedomax"
+import { CALENDLY_URL } from "@/lib/site"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale()

@@ -6,7 +6,7 @@ import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { getPhotoById, photos } from "@/lib/photography"
 import { clipMeta, generateBreadcrumbSchema, generateImageObjectSchema, socialMetadata } from "@/lib/seo"
-import { SITE_URL } from "@/lib/site"
+import { PERSON_NAME, SITE_URL } from "@/lib/site"
 
 type PhotoPageProps = {
   params: Promise<{ slug: string }>
@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: PhotoPageProps): Promise<Meta
     text.title.length >= 140
       ? text.title
       : locale === "es"
-        ? `${caption}. Fotografía de montaña y viaje de Bedo Maximiliano Cáceres Bernal.`
-        : `${caption}. ${photo.alt} A photograph by Bedo Maximiliano Cáceres Bernal.`,
+        ? `${caption}. Fotografía de montaña y viaje de ${PERSON_NAME}.`
+        : `${caption}. ${photo.alt} A photograph by ${PERSON_NAME}.`,
   )
 
   return {

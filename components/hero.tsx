@@ -1,8 +1,7 @@
 import Link from "next/link"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
-
-const CALENDLY_URL = "https://calendly.com/bedomax"
+import { CALENDLY_URL } from "@/lib/site"
 
 export function Hero() {
   const copy = messages(getLocale()).hero

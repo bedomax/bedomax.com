@@ -8,6 +8,7 @@ import { SelfieAvatar } from "@/components/selfie-avatar"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
+import { CALENDLY_URL } from "@/lib/site"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale()
@@ -190,7 +191,7 @@ export default function AboutPage() {
             {copy.close2}
           </p>
           <a
-            href="https://calendly.com/bedomax"
+            href={CALENDLY_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex min-h-11 items-center justify-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"

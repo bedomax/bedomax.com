@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/locale"
+import { CALENDLY_URL, CONTACT_EMAIL } from "@/lib/site"
 
 const en = {
   nav: {
@@ -362,7 +363,7 @@ const en = {
     reply: "I'll get back to you by email.",
     sentTitle: "Email sent.",
     sent: "I'll review it soon.",
-    error: "The message could not be sent. Write to i@bedomax.com.",
+    error: `The message could not be sent. Write to ${CONTACT_EMAIL}.`,
   },
   services: {
     eyebrow: "ADVISORY",
@@ -409,7 +410,7 @@ const en = {
           "What your users may need",
         ],
         cta: "Book on Calendly",
-        href: "https://calendly.com/bedomax",
+        href: CALENDLY_URL,
         whatsapp: "Hi Bedo, I want to book the free 30-minute advisory.",
       },
       {
@@ -426,7 +427,7 @@ const en = {
           "Versioning and workflow",
         ],
         cta: "Book on Calendly",
-        href: "https://calendly.com/bedomax",
+        href: CALENDLY_URL,
         whatsapp: "Hi Bedo, I want to book the one-hour working session.",
       },
       {
@@ -864,7 +865,7 @@ const es: Dictionary = {
     reply: "Te respondo por correo.",
     sentTitle: "Correo enviado.",
     sent: "Lo revisaré pronto.",
-    error: "No se pudo enviar. Escríbeme a i@bedomax.com.",
+    error: `No se pudo enviar. Escríbeme a ${CONTACT_EMAIL}.`,
   },
   services: {
     eyebrow: "ASESORÍA",
@@ -911,7 +912,7 @@ const es: Dictionary = {
           "Necesidades de tus usuarios",
         ],
         cta: "Agendar en Calendly",
-        href: "https://calendly.com/bedomax",
+        href: CALENDLY_URL,
         whatsapp: "Hola Bedo, quiero agendar la asesoría gratuita de 30 minutos.",
       },
       {
@@ -928,7 +929,7 @@ const es: Dictionary = {
           "Versionamiento y flujo de trabajo",
         ],
         cta: "Agendar en Calendly",
-        href: "https://calendly.com/bedomax",
+        href: CALENDLY_URL,
         whatsapp: "Hola Bedo, quiero agendar la sesión de trabajo de una hora.",
       },
       {

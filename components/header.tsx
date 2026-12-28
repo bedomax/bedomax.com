@@ -6,6 +6,7 @@ import { useEffect, useState } from "react"
 import { usePathname } from "next/navigation"
 import { useLocale } from "@/components/locale-provider"
 import type { Locale } from "@/lib/locale"
+import { SITE_HANDLE } from "@/lib/site"
 
 const navHrefs = [
   { key: "home", href: "/" },
@@ -104,7 +105,7 @@ export function Header({ overlay = false }: HeaderProps) {
           priority
           className="h-9 w-auto sm:h-[46px]"
         />
-        <span className="text-sm text-white/[0.86]">@bedomax</span>
+        <span className="text-sm text-white/[0.86]">{SITE_HANDLE}</span>
       </Link>
 
       <div className="hidden flex-col items-end lg:pointer-events-auto lg:flex">
