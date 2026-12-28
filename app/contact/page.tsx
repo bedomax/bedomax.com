@@ -5,6 +5,13 @@ import { ContactForm } from "@/components/contact-form"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
+import {
+  CALENDLY_URL,
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_SOCIAL_LINKS,
+  WHATSAPP_URL,
+} from "@/lib/site"
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = getLocale()
@@ -29,11 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-const elsewhere = [
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "GitHub", href: "https://github.com/bedomax" },
-  { name: "Instagram", href: "https://instagram.com/bedomax" },
-]
+const elsewhere = CONTACT_SOCIAL_LINKS
 
 export default function ContactPage() {
   const copy = messages(getLocale()).contact
@@ -75,7 +78,7 @@ export default function ContactPage() {
             <div className="mt-8">
               <p className="font-sans text-xs tracking-[1.8px]">{copy.calendly}</p>
               <a
-                href="https://calendly.com/bedomax"
+                href={CALENDLY_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-11 items-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
@@ -86,8 +89,8 @@ export default function ContactPage() {
 
             <div className="mt-8">
               <p className="font-sans text-xs tracking-[1.8px]">{copy.email}</p>
-              <a href="mailto:i@bedomax.com" className="mt-2 inline-flex flex-col gap-1">
-                <span className="font-serif text-[28px] leading-8 sm:text-[32px]">i@bedomax.com</span>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="mt-2 inline-flex flex-col gap-1">
+                <span className="font-serif text-[28px] leading-8 sm:text-[32px]">{CONTACT_EMAIL}</span>
                 <span className="h-1 w-full bg-brand-accent" />
               </a>
             </div>
@@ -95,14 +98,14 @@ export default function ContactPage() {
             <div className="mt-8">
               <p className="font-sans text-xs tracking-[1.8px]">{copy.whatsapp}</p>
               <a
-                href="https://wa.me/56956134306"
+                href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-3 inline-flex min-h-11 items-center bg-brand-accent px-4 py-2.5 font-sans text-[15px] font-bold text-brand-navy transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 {copy.whatsappAction} ↗
               </a>
-              <p className="mt-2 font-serif text-[18px] leading-6">+56 9 5613 4306</p>
+              <p className="mt-2 font-serif text-[18px] leading-6">{CONTACT_PHONE_DISPLAY}</p>
             </div>
 
             <div className="mt-8">

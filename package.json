@@ -2,8 +2,9 @@
   "name": "bedomax-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal website of Bedo - Software Developer, Entrepreneur, and Growth Hacker",
-  "author": "Bedo",
+  "license": "MIT",
+  "description": "Personal website of Bedo Maximiliano Cáceres. The design and source code are open source.",
+  "author": "Bedo Maximiliano Cáceres",
   "homepage": "https://www.bedomax.com",
   "scripts": {
     "build": "next build",

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server"
-import { SITE_URL } from "@/lib/site"
+import { CONTACT_EMAIL, SITE_URL } from "@/lib/site"
 
-const TO = "i@bedomax.com"
+const TO = CONTACT_EMAIL
 
 function clean(value: unknown, max: number) {
   if (typeof value !== "string") return ""
@@ -43,9 +43,9 @@ export async function POST(request: Request) {
       name,
       email,
       message,
-      _subject: `Contacto desde bedomax.com: ${name}`,
+      _subject: `Contacto desde ${new URL(SITE_URL).host}: ${name}`,
       _replyto: email,
-      _site: "bedomax.com",
+      _site: new URL(SITE_URL).host,
     }),
     signal: AbortSignal.timeout(15000),
   }).catch(() => null)

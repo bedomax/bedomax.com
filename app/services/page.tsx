@@ -4,7 +4,7 @@ import { Header } from "@/components/header"
 import { getLocale } from "@/lib/locale"
 import { messages } from "@/lib/messages"
 import { socialMetadata } from "@/lib/seo"
-import { ORGANIZATION_ID, PERSON_ID, PERSON_NAME, SITE_URL, whatsappHref } from "@/lib/site"
+import { CALENDLY_URL, ORGANIZATION_ID, PERSON_ID, PERSON_NAME, SITE_URL, whatsappHref } from "@/lib/site"
 
 function LinkedText({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g)
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         },
         price: "0",
         priceCurrency: "USD",
-        url: "https://calendly.com/bedomax",
+        url: CALENDLY_URL,
       },
       {
         "@type": "Offer",
@@ -95,7 +95,7 @@ export default function ServicesPage() {
         },
         price: "60",
         priceCurrency: "USD",
-        url: "https://calendly.com/bedomax",
+        url: CALENDLY_URL,
       },
       {
         "@type": "Offer",

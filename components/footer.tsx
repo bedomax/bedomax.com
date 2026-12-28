@@ -1,14 +1,6 @@
 import Image from "next/image"
 import { SelfieAvatar } from "@/components/selfie-avatar"
-
-const socialLinks = [
-  { name: "INSTAGRAM", href: "https://instagram.com/bedomax" },
-  { name: "X", href: "https://x.com/bedomax" },
-  { name: "FACEBOOK", href: "https://facebook.com/bedomax" },
-  { name: "LINKEDIN", href: "https://www.linkedin.com/in/bedomax/" },
-  { name: "GITHUB", href: "https://github.com/bedomax" },
-  { name: "SPOTIFY", href: "https://open.spotify.com/user/bedomax" },
-]
+import { FOOTER_SOCIAL_LINKS } from "@/lib/site"
 
 export function Footer() {
   return (
@@ -20,7 +12,7 @@ export function Footer() {
           aria-label="Social links"
           className="flex flex-1 flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-8 lg:ml-[82px] lg:gap-x-[52px]"
         >
-          {socialLinks.map((link) => (
+          {FOOTER_SOCIAL_LINKS.map((link) => (
             <a
               key={link.name}
               href={link.href}

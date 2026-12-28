@@ -10,8 +10,12 @@ import { getLocale } from "@/lib/locale"
 import {
   DEFAULT_OG_IMAGE,
   ORGANIZATION_ID,
+  ORGANIZATION_NAME,
   PERSON_ID,
   PERSON_NAME,
+  PERSON_SHORT_NAME,
+  SAME_AS,
+  SITE_HANDLE,
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
@@ -63,7 +67,7 @@ export const metadata: Metadata = {
   description: siteDescription,
   keywords: [
     "Bedo",
-    "Bedo Maximiliano Cáceres Bernal",
+    PERSON_NAME,
     "ingeniero de software",
     "productos con IA",
     "asesoría de IA",
@@ -100,7 +104,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteName,
     description: siteDescription,
-    creator: "@bedomax",
+    creator: SITE_HANDLE,
     images: [DEFAULT_OG_IMAGE.url],
   },
   robots: {
@@ -146,7 +150,7 @@ export default function RootLayout({
     "@type": "Person",
     "@id": PERSON_ID,
     name: PERSON_NAME,
-    alternateName: ["Bedo", "Bedo Maximiliano Cáceres"],
+    alternateName: [SITE_NAME, PERSON_SHORT_NAME],
     url: SITE_URL,
     jobTitle: "Ingeniero de software y asesor de productos con IA",
     description:
@@ -167,16 +171,11 @@ export default function RootLayout({
     worksFor: {
       "@type": "Organization",
       "@id": ORGANIZATION_ID,
-      name: "Bedomax SpA",
+      name: ORGANIZATION_NAME,
       url: SITE_URL,
     },
     areaServed: ["Latinoamérica", "España", "Ecuador", "Chile"],
-    sameAs: [
-      "https://github.com/bedomax",
-      "https://www.linkedin.com/in/bedomax/",
-      "https://x.com/bedomax",
-      "https://instagram.com/bedomax",
-    ],
+    sameAs: [...SAME_AS],
     image: `${SITE_URL}/images/about-avatar.png`,
   }
 

@@ -1,87 +1,81 @@
 # CLAUDE.md — Context for AI Agents
 
-This file gives AI assistants (Claude, Cursor, etc.) the context needed to work on this project. Keep it updated when the vision or stack changes.
+This file gives AI assistants the context needed to work on this project. Keep it updated when the vision or stack changes.
 
 ## What This Project Is
 
-**bedomax.com** is the personal website of **Bedo Maximiliano Cáceres** — Software Engineer, entrepreneur, and photographer based in Santiago, Chile.
+**bedomax.com** is the personal website of **Bedo Maximiliano Cáceres** — Software Engineer, entrepreneur, and photographer.
 
 The site has two goals:
 
-1. **Capture clients**: showcase Bedo's work building apps and platforms so potential clients reach out.
+1. **Capture clients**: showcase Bedo's work so potential clients reach out.
 2. **Tell stories**: a personal blog about projects, technology, travel, and life.
+
+The design and source code are open source. Personal photographs, writing, name, and likeness stay reserved. See `README.md` and `LICENSE`.
 
 ## About Bedo (Owner Profile)
 
 - **Name**: Bedo Maximiliano Cáceres
 - **Role**: Software Engineer — builds apps and platforms
-- **Location**: Santiago, Chile (works remotely)
-- **Current work**:
-  - Software Engineer at **Lexgo** (lexgo.cl) — legaltech for Chile and LATAM; Ruby on Rails stack
-  - Co-founder & CTO of **Agrapp** (agrapp.cl) — agtech startup
-  - Founder of **Bedomax** — software factory (web, mobile, platforms)
-- **Tech background**: Ruby on Rails, React Native, TypeScript/Next.js, AI integrations (OpenAI, MCP servers — see `agromcp` and `ecuadorgpt` on GitHub)
-- **Startup programs**: StartupChile, ChileVentures, 500 Startups
-- **Outside work**: alpinism, rock climbing, photography, volunteering in social projects
 - **Links**:
   - GitHub: https://github.com/bedomax
   - LinkedIn: https://www.linkedin.com/in/bedomax/
   - Email: i@bedomax.com
+  - Identity and contact constants: `lib/site.ts`
 
 ## Site Vision
 
 - **Minimalist design**: clean typography, generous whitespace, few colors, no visual noise. Content first.
-- **Bilingual**: all content in **English and Spanish** (i18n). English is the default; Spanish must be a first-class experience, not an afterthought.
-- **Client-oriented**: clear CTAs ("Work with me" / "Trabajemos juntos"), an easy contact path, and projects presented as proof of capability.
+- **Bilingual**: English and Spanish. Spanish is the default. Locale lives in the `locale` cookie. Do not add `/es` routes.
+- **Client-oriented**: clear contact path, services, and projects as proof of capability.
 
 ### Core Sections
 
 | Section | Purpose |
 |---|---|
-| Home | Minimal hero: who Bedo is, what he builds, CTA to contact |
-| About | Profile, experience (Lexgo, Agrapp, Bedomax), skills |
-| Projects | New and notable projects — apps, platforms, AI experiments |
-| Photography | Photo gallery (mountains, climbing, travel) |
-| Blog | Stories in Markdown — projects, tech, personal narratives |
-| Contact | Simple form / email to capture client leads |
+| Home | Who Bedo is, what he builds, CTA to contact |
+| About | Profile and experience |
+| Services | Advisory and pricing |
+| Projects | Selected projects |
+| Photography | Gallery: mountains, climbing, cities, people |
+| Blog | Stories in Markdown |
+| Contact | Calendly, WhatsApp, email, and form |
 
 ## Tech Stack
 
 - **Next.js 14** (App Router) + **React 18** + **TypeScript 5**
-- **Tailwind CSS 4** + Radix UI + Lucide icons
-- **Blog**: file-based CMS — Markdown files in `content/blog/` parsed with gray-matter + remark
-- **Deploy**: Vercel (auto-deploy on push), Vercel Analytics
+- **Tailwind CSS 4**
+- **Blog**: Markdown in `content/blog/YYYY/MM/`
+- **Deploy**: Vercel
 
 ## Project Structure
 
 ```
-app/            # App Router pages: /, /about, /projects, /blog, /contact
-components/     # header, footer, hero, theme-provider
-content/blog/   # Markdown blog posts in YYYY/MM/ (frontmatter: title, date, excerpt, tags, published)
-lib/            # blog.ts (post loading), seo.ts, utils.ts
-public/         # static assets
+app/                 App Router pages and API routes
+components/          header, footer, hero, gallery, forms
+lib/site.ts          identity, contact, social links
+lib/messages.ts      English and Spanish UI copy
+lib/photography.ts   gallery catalog
+content/blog/        Markdown posts in YYYY/MM/
+public/              static assets
 ```
 
 ## Commands
 
 ```bash
-npm run dev     # dev server at http://localhost:3000
-npm run build   # production build
-npm run lint    # lint
+npm run dev
+npm run build
+npx tsc --noEmit
 ```
+
+`npm run lint` is interactive. Use `npx tsc --noEmit` for type-check.
 
 ## Conventions for AI Agents
 
-- Keep the design **minimalist** — resist adding visual complexity, animations, or extra UI libraries.
-- All user-facing copy must exist in **both English and Spanish** once i18n is in place.
-- Blog posts live in `content/blog/YYYY/MM/*.md` with frontmatter (`title`, `date`, `excerpt`, `author`, `tags`, `published`). The year and month folders must match the post date. The filename is the `/blog/[slug]` URL.
-- Preserve SEO setup: metadata, sitemap, robots, Open Graph (see `lib/seo.ts`, `app/sitemap.ts`).
-- Prefer server components and SSG; the site should stay fast and static where possible.
-
-## Roadmap
-
-- [ ] i18n (English/Spanish) for all pages
-- [ ] Redesign toward a more minimalist look
-- [ ] Photography section with gallery
-- [ ] Client-capture CTAs and improved contact flow
-- [ ] Blog: more stories, RSS feed, categories
+- Keep the design minimalist.
+- All user-facing copy must exist in both English and Spanish.
+- Put identity and links in `lib/site.ts`. Put interface copy in `lib/messages.ts`.
+- Blog posts live in `content/blog/YYYY/MM/*.md`. The year and month folders must match the post date. The filename is the `/blog/[slug]` URL.
+- Preserve SEO setup: metadata, sitemap, robots, Open Graph.
+- Prefer server components and SSG.
+- The shared footer is rendered from the root layout and has a 3 rem top margin.

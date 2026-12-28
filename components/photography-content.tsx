@@ -12,6 +12,7 @@ import {
   type Photo,
   type PhotoFilter,
 } from "@/lib/photography"
+import { SOCIAL } from "@/lib/site"
 
 function photoIdFromPath(pathname: string) {
   const match = pathname.match(/^\/photography\/([^/]+)$/)
@@ -223,7 +224,7 @@ export function PhotographyContent({ photos }: { photos: Photo[] }) {
             {copy.closing}
           </p>
           <a
-            href="https://instagram.com/bedomax"
+            href={SOCIAL.instagram}
             target="_blank"
             rel="noopener noreferrer"
             className="group mt-2 inline-flex flex-col gap-1"
