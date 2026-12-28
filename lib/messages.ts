@@ -64,7 +64,9 @@ const en = {
         range: "2025 — Today",
         paragraphs: [
           "In 2024 I started testing what could be done with artificial intelligence, and in 2025 it completely changed the way I work.",
-          "It also coincided with big personal changes: I got married and my son was born. Making better use of time stopped being optional, both to be with my family and to keep growing professionally.",
+          "Before that I fell into a programmer's depression. I was about to stop programming, worried about my future and how I could adapt. It hit hard because I had planned to get married and have a family.",
+          "I researched and started looking at how other colleagues were working, and that is how I began to use my product designer skills and my experience starting companies.",
+          "It also coincided with big personal changes: that stage arrived and my son was born. Making better use of time stopped being optional, both to be with my family and to keep growing professionally.",
           "Today the work is no longer only programming. It is understanding the problem well, talking with users, prototyping, testing quickly, and getting to market in less time. I combine different AI models, design tools, and specialized agents, always starting with research, interviews, and testing.",
           "Still, building faster does not mean building better. AI still needs good context, clear instructions, and technical judgment so the code stays maintainable and secure. Architecture, prompting, security, and code review remain key. I also learned that making the product is only half the work: knowing how to explain it, sell it, and understand the market matters just as much.",
           "In this stage I am developing an AI product for agriculture with partners and investment from Guatemala. It is a return to a sector where I already started a company, but with completely different tools and processes. After more than 20 years building software, I am learning to do it again, with the same goal: create technology that improves people's lives.",
@@ -554,7 +556,9 @@ const es: Dictionary = {
         range: "2025 — Hoy",
         paragraphs: [
           "En 2024 empecé a probar qué se podía hacer con inteligencia artificial y en 2025 cambió por completo mi forma de trabajar.",
-          "Coincidió también con cambios grandes en lo personal: me casé y nació mi hijo. Aprovechar mejor el tiempo dejó de ser opcional, tanto para estar con mi familia como para seguir creciendo profesionalmente.",
+          "Antes caí en una depresión de programador, estaba a punto de dejar de programar, preocupado por mi futuro y cómo podía adaptarme. Fue fuerte ya que tenía visto casarme y tener una familia.",
+          "Investigué y empecé a ver cómo estaban trabajando otros colegas, y así empecé a explotar mis habilidades de product designer y la experiencia de emprender.",
+          "Coincidió también con cambios grandes en lo personal: llegó esa etapa y nació mi hijo. Aprovechar mejor el tiempo dejó de ser opcional, tanto para estar con mi familia como para seguir creciendo profesionalmente.",
           "Hoy el trabajo ya no es solo programar. Es entender bien el problema, hablar con los usuarios, prototipar, probar rápido y salir al mercado en menos tiempo. Combino distintos modelos de IA, herramientas de diseño y agentes especializados, partiendo siempre por investigación, entrevistas y pruebas.",
           "Igual, construir más rápido no significa construir mejor. La IA sigue necesitando buen contexto, instrucciones claras y criterio técnico para que el código sea mantenible y seguro. Arquitectura, prompting, seguridad y revisión de código siguen siendo clave. También aprendí que hacer el producto es solo la mitad: saber explicarlo, venderlo y entender el mercado pesa igual.",
           "En esta etapa estoy desarrollando un producto de IA para agricultura junto a socios e inversión de Guatemala. Es volver a un sector donde ya emprendí, pero con herramientas y procesos completamente distintos. Después de más de 20 años haciendo software, estoy aprendiendo a hacerlo de nuevo, con el mismo objetivo: crear tecnología que mejore la vida de las personas.",
