@@ -17,7 +17,7 @@ const en = {
   hero: {
     line1: "I'm",
     line2: "Bedo",
-    eyebrow: "AI SOFTWARE DEVELOPER · PRODUCT DESIGNER · ENTREPRENEUR",
+    eyebrow: "FORWARD DEPLOYED ENGINEER · PRODUCT DESIGNER · ENTREPRENEUR",
     subtitle:
       "I build software and AI products. I've spent more than 20 years programming, starting companies, and supporting projects in Latin America. Here I share what I build, what I write, and how I can help.",
     primaryCta: "Book a meeting",
@@ -30,7 +30,7 @@ const en = {
     advisoryAlt: "Or book 30 free minutes",
     nowTitle: "What I'm up to",
     nowIntro:
-      "I'm a software engineer and AI product advisor. I advise different clients in Latin America and Spain from Ecuador and Chile, and I manage all of that through my Chilean company Bedomax SpA.",
+      "I'm a Forward Deployed Engineer and AI product advisor. I advise different clients in Latin America and Spain from Ecuador and Chile, and I manage all of that through my Chilean company Bedomax SpA.",
     nowProjects: "Projects: Lexgo, Agrocertiva, Agrapp, and AI products.",
     nowBlog: "Blog: I write about technology, projects, and learning.",
     nowPhoto: "Photography: photos from trips and moments.",
@@ -519,7 +519,7 @@ const es: Dictionary = {
   hero: {
     line1: "Soy",
     line2: "Bedo",
-    eyebrow: "AI SOFTWARE DEVELOPER · PRODUCT DESIGNER · EMPRENDEDOR",
+    eyebrow: "FORWARD DEPLOYED ENGINEER · PRODUCT DESIGNER · EMPRENDEDOR",
     subtitle:
       "Construyo software y productos con IA. Llevo más de 20 años programando, emprendiendo y acompañando proyectos en Latinoamérica. Aquí comparto lo que construyo, lo que escribo y cómo te puedo ayudar.",
     primaryCta: "Agenda una reunión",
@@ -532,7 +532,7 @@ const es: Dictionary = {
     advisoryAlt: "O agenda directo 30 minutos gratis",
     nowTitle: "En qué ando",
     nowIntro:
-      "Soy ingeniero de software y asesor de productos con IA. Hago asesorías para diferentes clientes de Latinoamérica y España desde Ecuador y Chile, todo lo gestiono con mi empresa chilena Bedomax SpA.",
+      "Soy Forward Deployed Engineer y asesor de productos con IA. Hago asesorías para diferentes clientes de Latinoamérica y España desde Ecuador y Chile, todo lo gestiono con mi empresa chilena Bedomax SpA.",
     nowProjects: "Proyectos: Lexgo, Agrocertiva, Agrapp y productos con IA.",
     nowBlog: "Blog: escribo sobre tecnología, proyectos y aprendizajes.",
     nowPhoto: "Fotografía: fotos de viajes y momentos.",

@@ -69,6 +69,7 @@ export const metadata: Metadata = {
     "Bedo",
     PERSON_NAME,
     "ingeniero de software",
+    "forward deployed engineer",
     "productos con IA",
     "asesoría de IA",
     "desarrollo de software",
@@ -152,9 +153,9 @@ export default function RootLayout({
     name: PERSON_NAME,
     alternateName: [SITE_NAME, PERSON_SHORT_NAME],
     url: SITE_URL,
-    jobTitle: "Ingeniero de software y asesor de productos con IA",
+    jobTitle: "Forward Deployed Engineer y asesor de productos con IA",
     description:
-      "Ingeniero de software con más de 20 años construyendo productos digitales. Asesoro a fundadores y equipos para llevar proyectos y prototipos de IA a productos reales.",
+      "Forward Deployed Engineer con más de 20 años construyendo productos digitales. Asesoro a fundadores y equipos para llevar proyectos y prototipos de IA a productos reales.",
     inLanguage: ["es", "en"],
     knowsLanguage: ["es", "en"],
     knowsAbout: [

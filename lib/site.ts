@@ -44,7 +44,7 @@ export const DEFAULT_OG_IMAGE = {
   url: "/og-image.png",
   width: 1024,
   height: 576,
-  alt: "Soy Bedo, AI software developer, product designer, and entrepreneur, over a blue mountain landscape.",
+  alt: "Soy Bedo, Forward Deployed Engineer, product designer, and entrepreneur, over a blue mountain landscape.",
 }
 
 export function whatsappHref(message: string) {

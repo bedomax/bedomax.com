@@ -1,6 +1,6 @@
 # Bedo (Bedo Maximiliano Cáceres Bernal)
 
-> Ingeniero de software y asesor de productos con IA. Lleva más de 20 años construyendo productos digitales y ayuda a fundadores y equipos a llevar prototipos de IA a productos reales. Trabaja remoto desde Ecuador y Chile con clientes de Latinoamérica y España, y factura vía Bedomax SpA.
+> Forward Deployed Engineer y asesor de productos con IA. Lleva más de 20 años construyendo productos digitales y ayuda a fundadores y equipos a llevar prototipos de IA a productos reales. Trabaja remoto desde Ecuador y Chile con clientes de Latinoamérica y España, y factura vía Bedomax SpA.
 
 Precios en dólares, sin IVA. El IVA solo aplica en Chile; para otros países se emite factura de exportación. Se firma NDA antes de revisar código. Hay 40% de descuento para ONGs y proyectos sin fines de lucro.
 

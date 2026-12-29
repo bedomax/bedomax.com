@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-- **bedomax.com** — personal site of **Bedo Maximiliano Cáceres**, Software Engineer (Santiago, Chile). Builds apps and platforms: Lexgo (legaltech), Agrapp (agtech, co-founder/CTO), Bedomax (software factory).
+- **bedomax.com** — personal site of **Bedo Maximiliano Cáceres**, Forward Deployed Engineer (Santiago, Chile). Builds apps and platforms: Lexgo (legaltech), Agrapp (agtech, co-founder/CTO), Bedomax (software factory).
 - **Goal**: capture clients + tell stories through a blog.
 - **Style**: minimalist, content-first, bilingual (English/Spanish).
 - **Sections**: Home, About, Projects, Photography, Blog, Contact.
