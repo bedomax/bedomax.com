@@ -4,7 +4,7 @@ This file gives AI assistants the context needed to work on this project. Keep i
 
 ## What This Project Is
 
-**bedomax.com** is the personal website of **Bedo Maximiliano Cáceres** — Software Engineer, entrepreneur, and photographer.
+**bedomax.com** is the personal website of **Bedo Maximiliano Cáceres** — Forward Deployed Engineer, entrepreneur, and photographer.
 
 The site has two goals:
 
@@ -16,7 +16,7 @@ The design and source code are open source. Personal photographs, writing, name,
 ## About Bedo (Owner Profile)
 
 - **Name**: Bedo Maximiliano Cáceres
-- **Role**: Software Engineer — builds apps and platforms
+- **Role**: Forward Deployed Engineer — builds apps and platforms
 - **Links**:
   - GitHub: https://github.com/bedomax
   - LinkedIn: https://www.linkedin.com/in/bedomax/
